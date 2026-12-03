@@ -20,6 +20,7 @@ import {
   HeadsetCallControl,
   HidDeviceLike,
 } from '../lib/headset/hidTelephony'
+import { AudioDeviceLike, chooseHeadsets } from '../lib/headset/selection'
 
 // { enabled: boolean }, the call controls of the headsets are used unless turned off
 const STORAGE_KEY = 'phone-island-headset-control'
@@ -42,6 +43,31 @@ const ACTIONS: Record<HeadsetAction, () => void> = {
   unmute: unmuteCurrentCall,
   hold: pauseCurrentCall,
   unhold: unpauseCurrentCall,
+}
+
+function loadDeviceId(key: string): string | null {
+  try {
+    return JSON.parse(localStorage.getItem(key) || 'null')?.deviceId || null
+  } catch {
+    return null
+  }
+}
+
+// the audio devices and the ones chosen for the calls: tell which headset is in use
+async function loadAudio() {
+  let devices: AudioDeviceLike[] = []
+  try {
+    devices = (await navigator.mediaDevices?.enumerateDevices()) ?? []
+  } catch {
+    // without the list every headset is used
+  }
+  return {
+    devices,
+    selected: {
+      input: loadDeviceId('phone-island-audio-input-device'),
+      output: loadDeviceId('phone-island-audio-output-device'),
+    },
+  }
 }
 
 function loadEnabled(): boolean {
@@ -110,7 +136,6 @@ export const HeadsetEvents: FC = () => {
 
     const attach = async (device: HidDeviceLike) => {
       if (!enabled || !holding || controls.current.has(device)) return
-      if (!HeadsetCallControl.supports(device)) return
       const control = new HeadsetCallControl(
         device,
         (action) => {
@@ -140,8 +165,12 @@ export const HeadsetEvents: FC = () => {
       notify()
     }
 
-    const onConnect = (e: Event) => attach((e as any).device)
-    const onDisconnect = (e: Event) => detach((e as any).device)
+    const onConnect = () => attachAllowed()
+    const onDisconnect = (e: Event) => {
+      detach((e as any).device)
+      // a headset left aside is used when the one in use is unplugged
+      attachAllowed()
+    }
 
     // navigator.hid is read when needed: a test can replace it after the start
     const watch = () => {
@@ -155,11 +184,20 @@ export const HeadsetEvents: FC = () => {
       return hid
     }
 
-    // the devices the page is already allowed to use
+    // among the devices the page is already allowed to use, the ones that
+    // belong to the audio of the calls: see chooseHeadsets
     const attachAllowed = async () => {
       try {
-        const devices = (await watch()?.getDevices()) ?? []
-        await Promise.all(devices.map(attach))
+        const allowed = ((await watch()?.getDevices()) ?? []).filter((device) =>
+          HeadsetCallControl.supports(device),
+        )
+        const audio = await loadAudio()
+        if (!enabled || !holding) return
+        const chosen = chooseHeadsets(allowed, audio.devices, audio.selected)
+        Array.from(controls.current.keys())
+          .filter((device) => chosen.indexOf(device) === -1)
+          .forEach(detach)
+        await Promise.all(chosen.map(attach))
       } catch (e) {
         console.warn('[headset] unable to list the devices', e)
       }
@@ -199,9 +237,9 @@ export const HeadsetEvents: FC = () => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ enabled }))
       try {
         // in a browser this opens the chooser, and must come from a click
-        const devices = (await watch()?.requestDevice({ filters: TELEPHONY_FILTER })) ?? []
-        start()
-        await Promise.all(devices.map(attach))
+        await watch()?.requestDevice({ filters: TELEPHONY_FILTER })
+        if (holding) await attachAllowed()
+        else start()
       } catch (e) {
         console.warn('[headset] no device chosen', e)
       }
@@ -228,19 +266,28 @@ export const HeadsetEvents: FC = () => {
       if (holding) attachAllowed()
     }
 
+    // another microphone or speaker chosen, or an audio device plugged in
+    const onAudioChange = () => {
+      if (holding) attachAllowed()
+    }
+
     const listeners: [string, (e: Event) => void][] = [
       ['phone-island-headset-connect', onConnectRequest],
       ['phone-island-headset-disconnect', onDisconnectRequest],
       ['phone-island-headset-enabled-change', onEnabledChange],
       ['phone-island-headset-status', notify],
       ['focus', onFocus],
+      ['phone-island-audio-input-changed', onAudioChange],
+      ['phone-island-audio-output-changed', onAudioChange],
     ]
     listeners.forEach(([name, listener]) => window.addEventListener(name, listener))
+    navigator.mediaDevices?.addEventListener?.('devicechange', onAudioChange)
     start()
     notify()
 
     return () => {
       unmounted = true
+      navigator.mediaDevices?.removeEventListener?.('devicechange', onAudioChange)
       listeners.forEach(([name, listener]) => window.removeEventListener(name, listener))
       watched?.removeEventListener('connect', onConnect)
       watched?.removeEventListener('disconnect', onDisconnect)
