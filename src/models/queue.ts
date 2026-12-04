@@ -95,6 +95,19 @@ export const queue = createModel<RootModel>()({
         lastUpdatedAt: Date.now(),
       }
     },
+    // Applies several member updates with a single store update, see the
+    // queueMemberUpdate batching
+    updateQueueMembers: (state, payload: QueueUpdateMemberTypes[]) => {
+      const byMember = { ...state.byMember }
+      payload.forEach((member) => {
+        byMember[member.member] = member
+      })
+      return {
+        ...state,
+        byMember,
+        lastUpdatedAt: Date.now(),
+      }
+    },
     reset: () => {
       return defaultState
     },
