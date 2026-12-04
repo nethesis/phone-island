@@ -27,7 +27,7 @@ import {
   dispatchVideoCallStarted,
 } from '../events'
 import { store } from '../store'
-import { dispatchSummaryReady, eventDispatch, useEventListener, withTimeout } from '../utils'
+import { dispatchSummaryReady, eventDispatch, useEventListener } from '../utils'
 import type {
   ConversationTypes,
   ExtensionTypes,
@@ -48,6 +48,24 @@ import { subscribe } from '../services/user'
 import { isFromTrunk } from '../lib/user/extensions'
 import { getCurrentCallQueueContext } from '../lib/phone/queue'
 import { releaseStreamingSource } from '../lib/phone/call'
+import {
+  SOCKET_PING_INTERVAL_MS,
+  SOCKET_PING_ACK_TIMEOUT_MS,
+  SOCKET_HEALTH_CHECK_INTERVAL_MS,
+  SOCKET_DEGRADED_AFTER_MS,
+  SOCKET_LOGIN_PENDING_GRACE_MS,
+  SOCKET_RECONNECTION_DELAY_MS,
+  SOCKET_RECONNECTION_DELAY_MAX_MS,
+  SOCKET_RANDOMIZATION_FACTOR,
+  SOCKET_FORCED_RECONNECT_BACKOFF,
+  SOCKET_MANUAL_RECONNECT_DELAY,
+  SOCKET_EVENT_BATCH_DELAY_MS,
+  backoffDelay,
+  createPriorityBatcher,
+  evaluateSocketHealth,
+  type PriorityBatcher,
+} from '../lib/connection/resilience'
+import { UserExtensionIndex } from '../lib/connection/extensionIndex'
 
 interface SocketProps {
   children: ReactNode
@@ -79,10 +97,33 @@ export const Socket: FC<SocketProps> = ({
   const dispatch = useDispatch<Dispatch>()
   // API mode decided by the RestAPI probe of the current session
   const { apiMode } = useSelector((state: RootState) => state.fetchDefaults)
+  // App-level ping interval, started after the login
   const connectionCheckInterval = useRef<any>()
+  // Health watchdog interval, runs for the whole life of the socket
+  const healthCheckInterval = useRef<any>()
   const socket = useRef<any>()
   const isUpdatingUserInfo = useRef(false)
+  // Ping acks slower than SOCKET_PING_ACK_TIMEOUT_MS in a row: informative only
   const consecutivePingTimeouts = useRef(0)
+  // Last frame of any kind received from the server (event, ack, engine.io ping)
+  const lastInboundAt = useRef<number>(Date.now())
+  // When the last established connection was lost, null while connected
+  const disconnectedAt = useRef<number | null>(null)
+  // Whether the current connection completed the login
+  const isAuthenticated = useRef(false)
+  // Reconnects forced by the widget: backoff so they never run in a loop
+  const forcedReconnectAttempts = useRef(0)
+  const forcedReconnectNotBefore = useRef(0)
+  // Pending (jittered) connect of a reconnect forced by the widget
+  const manualReconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Whether this component opened the socket_down alert/popup
+  const socketDownAlertShown = useRef(false)
+  // username -> extensions, maintained incrementally on extenUpdate
+  const extensionIndex = useRef(new UserExtensionIndex())
+  // Coalescing buffers of the events about other users
+  const extenUpdateBatcher = useRef<PriorityBatcher<ExtensionTypes> | null>(null)
+  const presenceBatcher = useRef<PriorityBatcher<MainPresenceTypes> | null>(null)
+  const queueMemberBatcher = useRef<PriorityBatcher<QueueUpdateMemberTypes> | null>(null)
   const currentUserQueueCallPhase = useRef<{
     conversationId: string
     phase: 'waiting' | 'connected'
@@ -96,12 +137,11 @@ export const Socket: FC<SocketProps> = ({
   // Conversation ids for which a fallback lookup has already been issued, to
   // avoid firing the same request on every socket event.
   const contactLookupConversationsRef = useRef<Set<string>>(new Set())
-  const STALE_CONNECTION_THRESHOLD = 3 // Force reconnect after 3 consecutive ping timeouts
-  // Timestamp of the last login emitted and not yet answered by authe_ok
+  // Timestamp of the last login emitted and not yet answered by authe_ok.
+  // The server can take several seconds to answer the login: a connected
+  // socket that is still authenticating within SOCKET_LOGIN_PENDING_GRACE_MS
+  // is not torn down
   const loginPendingSince = useRef<number | null>(null)
-  // The server can take several seconds to answer the login: don't tear down
-  // a connected socket that is still authenticating within this window
-  const LOGIN_PENDING_GRACE = 30 * 1000
   // Whether the socket got disconnected after its last successful login
   const disconnectedSinceAuth = useRef(false)
   // Identifiers of the transcription the user currently has open. Incoming
@@ -187,6 +227,139 @@ export const Socket: FC<SocketProps> = ({
     // Stop the local audio element ringing
     store.dispatch.player.stopAudioPlayer()
     store.dispatch.player.setAudioPlayerLoop(false)
+  }
+
+  // Established call whose media is still flowing: the socket health must never
+  // disturb it (no alert, no forced reconnect), ICE recovers on its own
+  const hasActiveCallWithIce = () => {
+    const { sipcall }: { sipcall: any } = store.getState().webrtc
+    const { accepted, outgoing } = store.getState().currentCall
+    const iceState = sipcall?.webrtcStuff?.pc?.iceConnectionState
+    return !!((accepted || outgoing) && (iceState === 'connected' || iceState === 'completed'))
+  }
+
+  // Show the socket_down alert (async to avoid React error #300 with framer-motion).
+  // Only the alert: the socket recovery is driven by the health watchdog and
+  // socket.io, not by the automatic reload of App
+  const showSocketDownAlert = () => {
+    setTimeout(() => {
+      if (socketDownAlertShown.current && store.getState().alerts.data.socket_down?.active) return
+      socketDownAlertShown.current = true
+      dispatch.alerts.setAlert('socket_down')
+      eventDispatch('phone-island-socket-disconnected-popup-open', {})
+      console.error('Socket is unreachable!')
+    }, 0)
+  }
+
+  // Remove the socket_down alert (async to avoid React error #300 with framer-motion).
+  // `always` also notifies when the alert is not active: done after every
+  // login, as before, so a host app that opened its popup on a disconnection
+  // event always gets the close event
+  const removeSocketDownAlert = (always = false) => {
+    setTimeout(() => {
+      if (
+        !always &&
+        !socketDownAlertShown.current &&
+        !store.getState().alerts.data.socket_down?.active
+      )
+        return
+      socketDownAlertShown.current = false
+      dispatch.alerts.removeAlert('socket_down')
+      eventDispatch('phone-island-alert-removed', {
+        type: 'socket_down',
+      })
+      eventDispatch('phone-island-socket-disconnected-popup-close', {})
+    }, 0)
+  }
+
+  const clearManualReconnect = () => {
+    if (manualReconnectTimer.current) {
+      clearTimeout(manualReconnectTimer.current)
+      manualReconnectTimer.current = null
+    }
+  }
+
+  /**
+   * Reconnect forced by the widget: dead transport or a reload request. It
+   * closes the connection and opens a new one after a jittered delay (at once
+   * when `immediate`, for a reload the user asked for). At most one is pending
+   * and consecutive ones are spaced by SOCKET_FORCED_RECONNECT_BACKOFF (unless
+   * `immediate`), so one outage never produces more than one reconnect and
+   * many clients never reconnect in the same instant.
+   */
+  const reconnectSocket = (reason: string, immediate = false): boolean => {
+    const current = socket.current
+    if (!current) return false
+    const now = Date.now()
+    if (!immediate) {
+      if (manualReconnectTimer.current) {
+        console.info(`Socket reconnect (${reason}) skipped: a reconnect is already pending`)
+        return false
+      }
+      if (now < forcedReconnectNotBefore.current) {
+        console.info(
+          `Socket reconnect (${reason}) skipped: backoff for ${Math.round(
+            (forcedReconnectNotBefore.current - now) / 1000,
+          )}s more`,
+        )
+        return false
+      }
+    }
+    clearManualReconnect()
+    const attempt = forcedReconnectAttempts.current++
+    forcedReconnectNotBefore.current = now + backoffDelay(attempt, SOCKET_FORCED_RECONNECT_BACKOFF)
+    if (connectionCheckInterval.current) {
+      clearInterval(connectionCheckInterval.current)
+      connectionCheckInterval.current = null
+    }
+    const delay = immediate ? 0 : backoffDelay(0, SOCKET_MANUAL_RECONNECT_DELAY)
+    console.warn(`Socket reconnect forced (${reason}), connecting again in ${delay} ms`)
+    // A manual disconnect() disables socket.io auto-reconnection until the
+    // explicit connect() below, which enables it again
+    current.disconnect()
+    manualReconnectTimer.current = setTimeout(() => {
+      manualReconnectTimer.current = null
+      if (socket.current === current && !current.connected) {
+        current.connect()
+      }
+    }, delay)
+    return true
+  }
+
+  // Health watchdog: see evaluateSocketHealth for the state machine
+  const checkSocketHealth = () => {
+    const current = socket.current
+    if (!current) return
+    const now = Date.now()
+    const decision = evaluateSocketHealth({
+      now,
+      connected: !!current.connected,
+      reconnecting: !!current.active || manualReconnectTimer.current !== null,
+      lastInboundAt: lastInboundAt.current,
+      disconnectedAt: disconnectedAt.current,
+      loginPendingSince: loginPendingSince.current,
+      consecutivePingTimeouts: consecutivePingTimeouts.current,
+      hasActiveCallWithIce: hasActiveCallWithIce(),
+      forcedReconnectNotBefore: forcedReconnectNotBefore.current,
+    })
+    if (decision.state !== 'healthy' && decision.state !== 'slow') {
+      console.debug(`Socket health: ${decision.state}`, {
+        silenceMs: now - lastInboundAt.current,
+        disconnectedMs: disconnectedAt.current === null ? null : now - disconnectedAt.current,
+        consecutivePingTimeouts: consecutivePingTimeouts.current,
+      })
+    }
+    if (decision.forceReconnect) {
+      reconnectSocket(`nothing received for ${Math.round((now - lastInboundAt.current) / 1000)}s`)
+    }
+    if (decision.showAlert) {
+      showSocketDownAlert()
+    } else if (
+      (decision.state === 'healthy' || decision.state === 'slow') &&
+      isAuthenticated.current
+    ) {
+      removeSocketDownAlert()
+    }
   }
 
   useEffect(() => {
@@ -912,12 +1085,19 @@ export const Socket: FC<SocketProps> = ({
      */
     const initSocketConnection = () => {
       disconnectedSinceAuth.current = false
+      disconnectedAt.current = null
+      isAuthenticated.current = false
+      lastInboundAt.current = Date.now()
 
+      // Built-in reconnection with exponential backoff and jitter: after a
+      // server hiccup the clients come back spread over time
       const socketOptions: any = {
         upgrade: false,
         transports: ['websocket'],
         reconnection: true,
-        reconnectionDelay: 2000,
+        reconnectionDelay: SOCKET_RECONNECTION_DELAY_MS,
+        reconnectionDelayMax: SOCKET_RECONNECTION_DELAY_MAX_MS,
+        randomizationFactor: SOCKET_RANDOMIZATION_FACTOR,
       }
 
       // Only set path for new API mode
@@ -930,6 +1110,17 @@ export const Socket: FC<SocketProps> = ({
       // save websocket to store
       dispatch.websocket.update({ socket: socket.current })
 
+      // Any frame received proves the transport is alive: events, acks and
+      // engine.io pings. A new engine is created for every (re)connection
+      const markInbound = () => {
+        lastInboundAt.current = Date.now()
+      }
+      socket.current.io.on('open', () => {
+        markInbound()
+        socket.current?.io?.engine?.on('packet', markInbound)
+      })
+      socket.current.io.on('ping', markInbound)
+
       // Handle socket errors
       socket.current.on('connect', () => {
         console.debug(`Socket connected sid: ${socket.current.id}`)
@@ -939,6 +1130,12 @@ export const Socket: FC<SocketProps> = ({
         console.debug(`Socket disconnect - reason: ${reason}`)
         loginPendingSince.current = null
         disconnectedSinceAuth.current = true
+        isAuthenticated.current = false
+        disconnectedAt.current = Date.now()
+        // Apply the events already received before the state is refreshed
+        extenUpdateBatcher.current?.flush()
+        presenceBatcher.current?.flush()
+        queueMemberBatcher.current?.flush()
         // Clear the connection check interval on disconnect to avoid stale pings
         if (connectionCheckInterval.current) {
           clearInterval(connectionCheckInterval.current)
@@ -979,6 +1176,9 @@ export const Socket: FC<SocketProps> = ({
         console.debug('Socket on: ' + hostName + ' is connected!')
         // Ping timeouts of a previous connection must not count against this one
         consecutivePingTimeouts.current = 0
+        disconnectedAt.current = null
+        markInbound()
+        clearManualReconnect()
         loginPendingSince.current = Date.now()
         socket.current.emit('login', {
           accessKeyId: `${username}`,
@@ -987,22 +1187,12 @@ export const Socket: FC<SocketProps> = ({
         })
       })
 
-      // Remove socket_down alert (async to avoid React error #300 with framer-motion)
-      const removeSocketDownAlert = () => {
-        setTimeout(() => {
-          dispatch.alerts.removeAlert('socket_down')
-          eventDispatch('phone-island-alert-removed', {
-            type: 'socket_down',
-          })
-          eventDispatch('phone-island-socket-disconnected-popup-close', {})
-        }, 0)
-      }
-
       // Handle authentication success message
       socket.current.on('authe_ok', () => {
         console.debug('Socket authentication success!')
         loginPendingSince.current = null
         consecutivePingTimeouts.current = 0
+        isAuthenticated.current = true
         eventDispatch('phone-island-socket-authorized', {})
         // Notify every reconnection, also the ones forced on a stale socket that
         // socket.io does not report as 'reconnect', so state lost while the
@@ -1014,92 +1204,80 @@ export const Socket: FC<SocketProps> = ({
           eventDispatch('phone-island-socket-reconnected', {})
         }
         // The socket is connected and authenticated: it is healthy, clear the
-        // alert now instead of waiting for the first ping (5s later), otherwise
-        // a slow login lets the automatic reload kill the socket in a loop
-        removeSocketDownAlert()
+        // alert now instead of waiting for the next health check
+        removeSocketDownAlert(true)
 
-        // Start connection check interval after successful authentication
+        // App-level ping, started after successful authentication. It only
+        // measures the latency: a slow or missing ack never tears down the
+        // connection (the server can stall for seconds under load), the health
+        // watchdog decides on the time since the last frame received
         // Clear any existing interval first to avoid duplicates
         if (connectionCheckInterval.current) {
           clearInterval(connectionCheckInterval.current)
         }
         connectionCheckInterval.current = setInterval(() => {
+          const pingSocket = socket.current
+          if (!pingSocket?.connected) return
           // Remember the connection this ping belongs to
-          const pingSocketId = socket.current.id
-          socket.current.volatile.emit(
-            'ping',
-            withTimeout(
-              () => {
-                // Ping success - reset consecutive timeout counter
-                consecutivePingTimeouts.current = 0
-                removeSocketDownAlert()
-              },
-              () => {
-                // Ignore timeouts of pings sent on a previous connection: the
-                // socket reconnected meanwhile and must not be considered stale
-                if (socket.current.connected && socket.current.id !== pingSocketId) return
-                // Ping timeout - increment counter
-                consecutivePingTimeouts.current++
-                console.debug(
-                  `Socket ping timeout (${consecutivePingTimeouts.current}/${STALE_CONNECTION_THRESHOLD}), connected: ${socket.current.connected}`,
-                )
+          const pingSocketId = pingSocket.id
+          const sentAt = Date.now()
+          let acked = false
+          const ackTimer = setTimeout(() => {
+            // Ignore pings sent on a previous connection
+            if (acked || socket.current?.id !== pingSocketId) return
+            consecutivePingTimeouts.current++
+            console.debug(
+              `Socket ping slow (no ack in ${SOCKET_PING_ACK_TIMEOUT_MS / 1000}s, ${
+                consecutivePingTimeouts.current
+              } in a row), connected: ${socket.current?.connected}`,
+            )
+          }, SOCKET_PING_ACK_TIMEOUT_MS)
+          pingSocket.volatile.emit('ping', () => {
+            acked = true
+            clearTimeout(ackTimer)
+            markInbound()
+            if (socket.current?.id !== pingSocketId) return
+            const latency = Date.now() - sentAt
+            if (consecutivePingTimeouts.current > 0 || latency > SOCKET_PING_ACK_TIMEOUT_MS) {
+              console.debug(`Socket ping ack after ${latency} ms`)
+            }
+            consecutivePingTimeouts.current = 0
+            // The server answers again: forced reconnects start over from the
+            // shortest backoff
+            forcedReconnectAttempts.current = 0
+          })
+        }, SOCKET_PING_INTERVAL_MS)
+      })
 
-                // Set socket_down alert (async to avoid React error #300 with framer-motion)
-                setTimeout(() => {
-                  // Check for stale connection: socket reports connected but pings keep timing out
-                  const isStaleConnection =
-                    socket.current.connected &&
-                    consecutivePingTimeouts.current >= STALE_CONNECTION_THRESHOLD
+      // Health watchdog for the whole life of the socket
+      if (healthCheckInterval.current) {
+        clearInterval(healthCheckInterval.current)
+      }
+      healthCheckInterval.current = setInterval(checkSocketHealth, SOCKET_HEALTH_CHECK_INTERVAL_MS)
 
-                  if (!socket.current.connected || isStaleConnection) {
-                    // Check if there's an active call with ICE still connected
-                    // If so, skip showing alert - let ICE grace period mechanism handle it
-                    const { sipcall }: { sipcall: any } = store.getState().webrtc
-                    const { accepted, outgoing } = store.getState().currentCall
-                    const iceState = sipcall?.webrtcStuff?.pc?.iceConnectionState
-                    const hasActiveCallWithIce =
-                      (accepted || outgoing) &&
-                      (iceState === 'connected' || iceState === 'completed')
-
-                    if (hasActiveCallWithIce) {
-                      console.debug(
-                        'Socket unreachable but active call with ICE connected - skipping socket_down alert',
-                        {
-                          iceState,
-                          accepted,
-                          outgoing,
-                          isStaleConnection,
-                          timestamp: new Date().toISOString(),
-                        },
-                      )
-                      return
-                    }
-
-                    if (isStaleConnection) {
-                      console.warn('Stale socket connection detected - forcing reconnection')
-                      // A manual disconnect() disables socket.io auto-reconnection,
-                      // so an explicit connect() is required to actually reconnect
-                      socket.current.disconnect()
-                      socket.current.connect()
-                    }
-
-                    dispatch.alerts.setAlert('socket_down')
-                    eventDispatch('phone-island-socket-disconnected-popup-open', {})
-                    console.error('Socket is unreachable!')
-                  }
-                }, 0)
-              },
-              5 * 1000,
-            ),
-          )
-        }, 5 * 1000)
+      // Events about other users are coalesced (see SOCKET_EVENT_BATCH_DELAY_MS),
+      // the ones of the current user are processed at once and in order
+      presenceBatcher.current?.cancel()
+      presenceBatcher.current = createPriorityBatcher<MainPresenceTypes>({
+        isImmediate: (res) => res?.mainPresence?.username === username,
+        keyOf: (res) => `${res?.mainPresence?.username}`,
+        delayMs: SOCKET_EVENT_BATCH_DELAY_MS,
+        process: (updates) => {
+          // Update endpoints store
+          if (updates.length === 1) {
+            store.dispatch.users.updateEndpointMainPresence({ ...updates[0].mainPresence })
+          } else {
+            store.dispatch.users.updateEndpointsMainPresence(
+              updates.map((res) => ({ ...res.mainPresence })),
+            )
+          }
+          // Dispatch dispatchMainPresence Event, one per user as before
+          updates.forEach((res) => dispatchMainPresence(res))
+        },
       })
 
       socket.current.on('userMainPresenceUpdate', (res: MainPresenceTypes) => {
-        // Update endpoints store
-        store.dispatch.users.updateEndpointMainPresence({ ...res.mainPresence })
-        // Dispatch dispatchMainPresence Event
-        dispatchMainPresence(res)
+        presenceBatcher.current?.push(res)
       })
 
       socket.current.on('extenHangup', (res: any) => {
@@ -1329,86 +1507,105 @@ export const Socket: FC<SocketProps> = ({
         }
       })
 
-      socket.current.on('extenUpdate', (res: ExtensionTypes) => {
+      /**
+       * Applies extension updates: one update of the current user, or a
+       * coalesced batch of updates of other users. One store update for the
+       * whole list, and the username -> extensions index is updated
+       * incrementally instead of being rebuilt from all the extensions
+       */
+      const processExtenUpdates = (updates: ExtensionTypes[]) => {
+        if (updates.length === 0) return
         // Update extensions and conversations in users store
-        dispatch.users.updateExtension(res)
-
+        const extensionsBefore = store.getState().users.extensions
+        if (updates.length === 1) {
+          dispatch.users.updateExtension(updates[0])
+        } else {
+          dispatch.users.updateExtensionsBatch(updates)
+        }
         //retrieve all extensions from store
         const { extensions }: any = store.getState().users
-        const deviceMap: any = {}
+        extensionIndex.current.applyUpdates(extensionsBefore as any, extensions, updates)
 
         const userInformation = store.getState().currentUser
-        // Create a map of extensions for each user
-        for (const key in extensions) {
-          const user: any = extensions[key].username
-          const ext: any = extensions[key].exten
 
-          if (!deviceMap[user]) {
-            deviceMap[user] = []
-          }
+        updates.forEach((res) => {
+          try {
+            const associatedExtensions: any = extensionIndex.current.get(res.username)
+            const conversationKeys = Object.keys(res.conversations || {})
+            const isCurrentUserUpdate = res.username === username
 
-          deviceMap[user].push(ext)
-        }
-
-        const associatedExtensions: any = deviceMap[res.username]
-        const conversationKeys = Object.keys(res.conversations || {})
-        const isCurrentUserUpdate = res.username === username
-
-        // Initialize conversation
-        let conv = res.conversations?.[conversationKeys[0]] || {}
-        if (isCurrentUserUpdate) {
-          cacheSummaryConversations(res.exten, res.conversations)
-        }
-
-        // Check if this is a mobile extension call for the current user
-        let isMobileExtensionCall = false
-        if (res?.username === username && !isEmpty(conv) && conv?.owner) {
-          const matchingExtension = userInformation?.endpoints?.extension?.find(
-            (ext: any) => ext.id === conv.owner,
-          )
-          if (matchingExtension && matchingExtension.type === 'mobile') {
-            isMobileExtensionCall = true
-          }
-        }
-
-        // Update all extensions and send the dispatch event
-        dispatchExtensions(res)
-
-        // second step update conversation
-
-        // Check if conversation is empty
-        if (isEmpty(conv)) {
-          // Check if there is at least one conversation not empty
-          const hasNonEmptyConversation = associatedExtensions?.some((ext: any) => {
-            const extConversations = extensions[ext]?.conversations
-
-            if (!isEmpty(extConversations)) {
-              // not empty conversation found
-              return true
+            // Initialize conversation
+            let conv = res.conversations?.[conversationKeys[0]] || {}
+            if (isCurrentUserUpdate) {
+              cacheSummaryConversations(res.exten, res.conversations)
             }
 
-            return false
-          })
+            // Check if this is a mobile extension call for the current user
+            let isMobileExtensionCall = false
+            if (res?.username === username && !isEmpty(conv) && conv?.owner) {
+              const matchingExtension = userInformation?.endpoints?.extension?.find(
+                (ext: any) => ext.id === conv.owner,
+              )
+              if (matchingExtension && matchingExtension.type === 'mobile') {
+                isMobileExtensionCall = true
+              }
+            }
 
-          if (!hasNonEmptyConversation) {
-            // Conversation is empty and there is no conversation for the user
-            dispatchConversations(res)
+            // Update all extensions and send the dispatch event
+            dispatchExtensions(res)
+
+            // second step update conversation
+
+            // Check if conversation is empty
+            if (isEmpty(conv)) {
+              // Check if there is at least one conversation not empty
+              const hasNonEmptyConversation = associatedExtensions?.some((ext: any) => {
+                const extConversations = extensions[ext]?.conversations
+
+                if (!isEmpty(extConversations)) {
+                  // not empty conversation found
+                  return true
+                }
+
+                return false
+              })
+
+              if (!hasNonEmptyConversation) {
+                // Conversation is empty and there is no conversation for the user
+                dispatchConversations(res)
+              }
+            } else if (!isMobileExtensionCall) {
+              // Dispatch conversation event
+              dispatchConversations(res)
+            }
+
+            if (isMobileExtensionCall && res?.status === 'busy' && res?.username === username) {
+              store.dispatch.island.toggleAvoidToShow(true)
+              store.dispatch.island.setPreviewCallFromMobileOrNethlink(true)
+            }
+            // Handle only the events of the user
+            if (res.username === username) {
+              handleCurrentUserEvents(res, conv)
+              // Update the conversations of the user
+              dispatch.currentUser.updateConversations(res)
+            }
+          } catch (error) {
+            console.error('Failed to process extenUpdate', res?.exten, error)
           }
-        } else if (!isMobileExtensionCall) {
-          // Dispatch conversation event
-          dispatchConversations(res)
-        }
+        })
+      }
 
-        if (isMobileExtensionCall && res?.status === 'busy' && res?.username === username) {
-          store.dispatch.island.toggleAvoidToShow(true)
-          store.dispatch.island.setPreviewCallFromMobileOrNethlink(true)
-        }
-        // Handle only the events of the user
-        if (res.username === username) {
-          handleCurrentUserEvents(res, conv)
-          // Update the conversations of the user
-          dispatch.currentUser.updateConversations(res)
-        }
+      extenUpdateBatcher.current?.cancel()
+      extenUpdateBatcher.current = createPriorityBatcher<ExtensionTypes>({
+        // The events of the current user drive the call UI: never delayed
+        isImmediate: (res) => res?.username === username,
+        keyOf: (res) => `${res?.exten}`,
+        delayMs: SOCKET_EVENT_BATCH_DELAY_MS,
+        process: processExtenUpdates,
+      })
+
+      socket.current.on('extenUpdate', (res: ExtensionTypes) => {
+        extenUpdateBatcher.current?.push(res)
       })
 
       // `queueUpdate` is the socket event when the data of a queue updates
@@ -1426,10 +1623,24 @@ export const Socket: FC<SocketProps> = ({
       })
 
       // `queueMemberUpdate` is the socket event when the data of a queue member changes
+      // Member updates are coalesced: they are only stored and forwarded
+      queueMemberBatcher.current?.cancel()
+      queueMemberBatcher.current = createPriorityBatcher<QueueUpdateMemberTypes>({
+        isImmediate: () => false,
+        keyOf: (res) => `${res?.queue}/${res?.member}`,
+        delayMs: SOCKET_EVENT_BATCH_DELAY_MS,
+        process: (updates) => {
+          if (updates.length === 1) {
+            dispatch.queue.updateQueueMember(updates[0])
+          } else {
+            dispatch.queue.updateQueueMembers(updates)
+          }
+          // Dispatch queueMemberUpdate event, one per member as before
+          updates.forEach((res) => dispatchQueueMemberUpdate(res))
+        },
+      })
       socket.current.on('queueMemberUpdate', (res: QueueUpdateMemberTypes) => {
-        dispatch.queue.updateQueueMember(res)
-        // Dispatch queueMemberUpdate event
-        dispatchQueueMemberUpdate(res)
+        queueMemberBatcher.current?.push(res)
       })
 
       // `takeOver` is the socket event when the user does login from another new window
@@ -1657,6 +1868,14 @@ export const Socket: FC<SocketProps> = ({
     // Close the socket connection
     return () => {
       clearInterval(connectionCheckInterval.current)
+      connectionCheckInterval.current = null
+      clearInterval(healthCheckInterval.current)
+      healthCheckInterval.current = null
+      clearManualReconnect()
+      // Pending events of the previous user/host must not be applied
+      extenUpdateBatcher.current?.cancel()
+      presenceBatcher.current?.cancel()
+      queueMemberBatcher.current?.cancel()
       // Drop fallback-resolved caller names so a previous user's group-shared
       // phonebook names cannot surface after a host/user/auth change (the effect
       // re-runs on username/authToken changes without unmounting the component).
@@ -1666,56 +1885,50 @@ export const Socket: FC<SocketProps> = ({
     }
   }, [hostName, username, authToken, uaType, apiMode, dispatch])
 
-  // Manage reload events
+  // Manage reload events: wake after a long inactivity, forced reload
+  // (phone-island-reload-component, alert icon), reset() and the WebRTC
+  // automatic reload. The socket_down alert alone does not trigger them anymore:
+  // the socket recovers through socket.io and the health watchdog
   useEffect(() => {
     if (reload) {
       console.info('Socket reload requested')
-      const { data } = store.getState().alerts
       const { forceReload } = store.getState().island
-
-      // Check the alert but also the real socket state: the socket can be
-      // disconnected without the socket_down alert being active, because the
-      // ping interval is cleared on disconnect so no ping ever fails
-      const isSocketDown = data.socket_down?.active || false
-      const isSocketDisconnected = !socket.current?.connected
+      const current = socket.current
+      const now = Date.now()
+      const isConnected = !!current?.connected
 
       // A connected socket waiting for the login answer is not down: reconnecting
       // it would restart the login and, with a slow server, loop forever
       const isLoginPending =
-        !isSocketDisconnected &&
+        isConnected &&
         loginPendingSince.current !== null &&
-        Date.now() - loginPendingSince.current < LOGIN_PENDING_GRACE
+        now - loginPendingSince.current < SOCKET_LOGIN_PENDING_GRACE_MS
 
-      if (isLoginPending && !forceReload) {
+      // Note: forceReload is NOT reset here, the WebRTC reload effect runs
+      // after this one and needs to read it too; App resets it when the
+      // reload cycle completes
+      if (forceReload) {
+        // Explicitly requested: reconnect at once
+        reconnectSocket('forced reload', true)
+      } else if (isLoginPending) {
         console.info('Socket connected and authenticating, skipping reconnection')
-        reloadedCallback()
-      } else if (isSocketDown || isSocketDisconnected || forceReload) {
-        // Only reconnect if socket is down/disconnected OR force reload is requested
-        console.info(
-          forceReload
-            ? 'Force reload requested, performing Socket reconnection'
-            : 'Socket down detected (alert active or disconnected), performing reconnection',
-        )
-        // Note: forceReload is NOT reset here, the WebRTC reload effect runs
-        // after this one and needs to read it too; App resets it when the
-        // reload cycle completes
-        // Clear the connection check interval to avoid stale ping timeouts during reconnection
-        if (connectionCheckInterval.current) {
-          clearInterval(connectionCheckInterval.current)
-          connectionCheckInterval.current = null
+      } else if (isConnected) {
+        if (now - lastInboundAt.current >= SOCKET_DEGRADED_AFTER_MS) {
+          // Nothing received for a while (e.g. wake from standby): reconnect,
+          // unless one is already pending or in backoff
+          reconnectSocket('reload requested while the connection is silent')
+        } else {
+          console.info('Socket connected and receiving, skipping reconnection')
         }
-        // Disconnect and reconnect socket
-        setTimeout(() => {
-          socket.current.disconnect()
-          socket.current.connect()
-          // Execute the reloaded callback
-          reloadedCallback()
-        }, 100)
+      } else if (current?.active || manualReconnectTimer.current) {
+        // socket.io (or a pending forced reconnect) is already reconnecting with
+        // backoff: a second reconnect would double the connections
+        console.info('Socket already reconnecting, skipping reconnection')
       } else {
-        console.info('Socket already connected (no alert active), skipping reconnection')
-        // Execute callback without reload
-        reloadedCallback()
+        // Disconnected and socket.io is not reconnecting by itself
+        reconnectSocket('reload requested while disconnected')
       }
+      reloadedCallback()
     }
   }, [reload])
 
