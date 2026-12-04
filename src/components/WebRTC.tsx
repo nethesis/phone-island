@@ -27,6 +27,7 @@ import outgoingRingtone from '../static/outgoing_ringtone'
 import { eventDispatch, useEventListener, getJSONItem, setJSONItem } from '../utils'
 import { isPhysical } from '../lib/user/default_device'
 import { releaseScreenShareHandles } from '../lib/phone/screenShare'
+import { JANUS_LONG_POLL_TIMEOUT_MS } from '../lib/connection/resilience'
 
 interface WebRTCProps {
   children: ReactNode
@@ -445,6 +446,10 @@ export const WebRTC: FC<WebRTCProps> = ({
       callback: function () {
         const janusInstance = new janus.current({
           server: `https://${hostName}/janus`,
+          // Below the 60 s server session timeout: a lost or late long-poll
+          // answer is retried before the session expires (timing math in
+          // JANUS_LONG_POLL_TIMEOUT_MS)
+          longPollTimeout: JANUS_LONG_POLL_TIMEOUT_MS,
           success: () => {
             if (janusInstance.attach) {
               // Use Janus Sip Plugin

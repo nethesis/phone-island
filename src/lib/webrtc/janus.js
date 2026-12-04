@@ -135,6 +135,15 @@ var Janus = (function (factory) {
           fetchOptions.body = JSON.stringify(options.body)
         }
 
+        // A timed out request (the long-poll) is aborted, not left pending: the
+        // retry sends a new long-poll at once, and an event the server
+        // delivered to the abandoned one would be lost
+        let abortController = null
+        if (options.timeout && typeof AbortController !== 'undefined') {
+          abortController = new AbortController()
+          fetchOptions.signal = abortController.signal
+        }
+
         let fetching = f(url, fetchOptions).catch(function (error) {
           return p.reject({
             message: 'Probably a network error, is the server down?',
@@ -148,13 +157,24 @@ var Janus = (function (factory) {
          */
 
         if (options.timeout) {
+          let timerId = null
           // eslint-disable-next-line no-unused-vars
           let timeout = new p(function (resolve, reject) {
-            let timerId = setTimeout(function () {
-              clearTimeout(timerId)
+            timerId = setTimeout(function () {
+              timerId = null
+              if (abortController) abortController.abort()
               return reject({ message: 'Request timed out', timeout: options.timeout })
             }, options.timeout)
           })
+          // Stop the timer once the response arrives: aborting later would
+          // abort the reading of its body
+          const stopTimer = function () {
+            if (timerId !== null) {
+              clearTimeout(timerId)
+              timerId = null
+            }
+          }
+          fetching.then(stopTimer, stopTimer)
           fetching = p.race([fetching, timeout])
         }
 

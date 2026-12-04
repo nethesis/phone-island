@@ -66,6 +66,7 @@
     "start": "npm run dev",
     "dev": "node scripts/generate-dev-host.js && parcel .dev/phone-island-dev.html --port 6006 --open",
     "test": "tsc --noEmit",
+    "test:unit": "node --test tests/*.test.ts",
     "watch": "rollup -w -c",
     "watch:css": "BROWSERSLIST_IGNORE_OLD_DATA=1 npx tailwindcss -o ./dist/index.css --watch",
     "build": "rm -rf ./dist && npm run build:css && rollup -c",
