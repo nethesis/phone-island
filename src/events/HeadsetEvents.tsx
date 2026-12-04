@@ -8,7 +8,7 @@ import { eventDispatch } from '../utils'
 import {
   answerIncomingCall,
   hangupAllExtensions,
-  hangupCurrentCall,
+  hangupByUser,
   muteCurrentCall,
   pauseCurrentCall,
   unmuteCurrentCall,
@@ -36,7 +36,8 @@ type Hid = EventTarget & {
 
 const ACTIONS: Record<HeadsetAction, () => void> = {
   answer: answerIncomingCall,
-  hangup: hangupCurrentCall,
+  // as the red button of the island
+  hangup: hangupByUser,
   // as the button of the island that refuses an incoming call
   reject: hangupAllExtensions,
   mute: muteCurrentCall,
@@ -89,15 +90,22 @@ function loadEnabled(): boolean {
  * - phone-island-headset-status: asks for a phone-island-headset-changed
  * Dispatches phone-island-headset-changed { supported, enabled, devices }.
  */
-export const HeadsetEvents: FC = () => {
+export const HeadsetEvents: FC<{ sipExten?: string }> = ({ sipExten }) => {
   const { incoming, accepted, outgoing, muted, paused } = useSelector(
     (state: RootState) => state.currentCall,
   )
-  const deviceType = useSelector((state: RootState) => state.currentUser.default_device?.type)
-  // the headset follows the calls whose audio is in this page
-  const hasAudioHere = deviceType === 'webrtc' || deviceType === 'nethlink'
+  const device = useSelector((state: RootState) => state.currentUser.default_device)
+  // the headset follows the calls whose audio is in this page: the main device is
+  // the extension this island registered with. The CTI and NethLink are both open
+  // with the same main device, and only one of them must react to a button
+  const hasAudioHere =
+    (device?.type === 'webrtc' || device?.type === 'nethlink') &&
+    Boolean(sipExten) &&
+    (device?.id || device?.exten) === sipExten
   const call = useRef<CallState>({ ringing: false, active: false, muted: false, held: false })
   const controls = useRef(new Map<HidDeviceLike, HeadsetCallControl>())
+  // takes the headsets from another tab of the same site: set by the effect below
+  const claim = useRef<() => void>(() => {})
 
   useEffect(() => {
     call.current = hasAudioHere
@@ -109,6 +117,8 @@ export const HeadsetEvents: FC = () => {
         }
       : { ringing: false, active: false, muted: false, held: false }
     controls.current.forEach((control) => control.setCallState(call.current))
+    // the call is in this tab: the headsets belong here, whichever tab has them
+    if (call.current.active) claim.current()
   }, [incoming, accepted, outgoing, muted, paused, hasAudioHere])
 
   useEffect(() => {
@@ -119,6 +129,9 @@ export const HeadsetEvents: FC = () => {
     let holding = false
     let waiting = false
     let watched: Hid | undefined
+    // the page is not allowed to use HID devices, for example in an iframe
+    // without allow="hid": asking again gives the same answer
+    let blocked = false
 
     const getHid = () => (navigator as any).hid as Hid | undefined
 
@@ -187,6 +200,7 @@ export const HeadsetEvents: FC = () => {
     // among the devices the page is already allowed to use, the ones that
     // belong to the audio of the calls: see chooseHeadsets
     const attachAllowed = async () => {
+      if (blocked) return
       try {
         const allowed = ((await watch()?.getDevices()) ?? []).filter((device) =>
           HeadsetCallControl.supports(device),
@@ -199,8 +213,23 @@ export const HeadsetEvents: FC = () => {
           .forEach(detach)
         await Promise.all(chosen.map(attach))
       } catch (e) {
+        blocked = (e as Error)?.name === 'SecurityError'
         console.warn('[headset] unable to list the devices', e)
       }
+    }
+
+    const hold = (resolve: () => void) => {
+      if (!enabled || unmounted || holding) return resolve()
+      holding = true
+      release = resolve
+      attachAllowed()
+    }
+
+    // another tab took the headsets: wait for them again
+    const onLockLost = () => {
+      if (!holding) return
+      stop()
+      start()
     }
 
     const start = () => {
@@ -212,17 +241,26 @@ export const HeadsetEvents: FC = () => {
         return
       }
       waiting = true
-      locks.request(
-        LOCK_NAME,
-        () =>
-          new Promise<void>((resolve) => {
-            waiting = false
-            if (!enabled || unmounted) return resolve()
-            holding = true
-            release = resolve
-            attachAllowed()
-          }),
-      )
+      locks
+        .request(
+          LOCK_NAME,
+          () =>
+            new Promise<void>((resolve) => {
+              waiting = false
+              hold(resolve)
+            }),
+        )
+        .catch(onLockLost)
+    }
+
+    // the first tab that asks has the headsets, but a call can be made from
+    // another one: the tab with the call takes them
+    claim.current = () => {
+      const locks = (navigator as any).locks
+      if (!enabled || holding || unmounted || !getHid() || !locks) return
+      locks
+        .request(LOCK_NAME, { steal: true }, () => new Promise<void>((resolve) => hold(resolve)))
+        .catch(onLockLost)
     }
 
     const stop = () => {
@@ -287,6 +325,7 @@ export const HeadsetEvents: FC = () => {
 
     return () => {
       unmounted = true
+      claim.current = () => {}
       navigator.mediaDevices?.removeEventListener?.('devicechange', onAudioChange)
       listeners.forEach(([name, listener]) => window.removeEventListener(name, listener))
       watched?.removeEventListener('connect', onConnect)

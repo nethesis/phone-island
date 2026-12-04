@@ -7,15 +7,16 @@ import { CallEvents, HeadsetEvents, PlayerEvents, RecorderEvents } from '../even
 interface EventsProps {
   children: ReactNode
   sipHost: string
+  sipExten?: string
 }
 
-export const Events: FC<EventsProps> = ({ sipHost, children }) => {
+export const Events: FC<EventsProps> = ({ sipHost, sipExten, children }) => {
   return (
     <>
       {<PlayerEvents />}
       {<RecorderEvents />}
       {<CallEvents sipHost={sipHost} />}
-      {<HeadsetEvents />}
+      {<HeadsetEvents sipExten={sipExten} />}
       {children}
     </>
   )

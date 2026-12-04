@@ -150,8 +150,12 @@ export class HeadsetCallControl {
     muted: false,
     held: false,
   }
-  // last position of the hook switch sent by the headset, for the absolute ones
+  // position of the hook switch of the headset, for the absolute ones: the last
+  // one it reported, or the one the app wrote since. A headset takes the
+  // off-hook state from the app and not all of them report it back
   private hook = false
+  // same for an absolute mute
+  private mute = false
   private lastSent = new Map<number, string>()
   private sending: Promise<void> = Promise.resolve()
   private resyncTimer: ReturnType<typeof setTimeout> | undefined
@@ -266,6 +270,10 @@ export class HeadsetCallControl {
           // off-hook with no call to answer: put the headset back
           else this.resyncLater()
         }
+      } else {
+        // the headset tells the position the app wrote: it is no longer expected
+        const told = this.followed.findIndex((f) => f.value === hook.value)
+        if (told >= 0) this.followed.splice(0, told + 1)
       }
     } else if (hook?.value) {
       // the report carries a press of the button: its meaning depends on the call
@@ -274,9 +282,13 @@ export class HeadsetCallControl {
     }
 
     const mute = read(USAGE.PHONE_MUTE)
+    // an absolute mute is in every report of its report id: only its changes
+    // are presses, or the press of another button would undo a mute of the app
+    const muteChanged = mute?.absolute && mute.value !== this.mute
+    if (mute?.absolute) this.mute = mute.value
     if (mute && active) {
       if (mute.absolute) {
-        if (mute.value !== muted) this.emit(mute.value ? 'mute' : 'unmute')
+        if (muteChanged && mute.value !== muted) this.emit(mute.value ? 'mute' : 'unmute')
       } else if (mute.value) {
         this.emit(muted ? 'unmute' : 'mute')
       }
@@ -304,8 +316,16 @@ export class HeadsetCallControl {
       [USAGE.LED_MUTE, active && muted],
       [USAGE.LED_HOLD, active && held],
     ]
-    if (this.input.get(USAGE.HOOK_SWITCH)?.absolute && active !== this.hook) {
-      this.followed.push({ value: active, until: Date.now() + FOLLOW_TIMEOUT })
+    if (this.input.get(USAGE.HOOK_SWITCH)?.absolute && this.output.has(USAGE.LED_OFF_HOOK)) {
+      // the report of a headset that tells its new position can come late,
+      // after the app moved on: it is not a press of the button
+      if (active !== this.hook) {
+        this.followed.push({ value: active, until: Date.now() + FOLLOW_TIMEOUT })
+      }
+      this.hook = active
+    }
+    if (this.input.get(USAGE.PHONE_MUTE)?.absolute && this.output.has(USAGE.LED_MUTE)) {
+      this.mute = active && muted
     }
     const reports = new Map<number, Uint8Array>()
     for (const [usage, on] of values) {

@@ -1250,7 +1250,7 @@ const PhoneIslandComponent = forwardRef<PhoneIslandRef, PhoneIslandProps>(
                 reloadedCallback={() => setReloadedSocket(true)}
                 uaType={uaType}
               >
-                <Events sipHost={SIP_HOST}>
+                <Events sipHost={SIP_HOST} sipExten={SIP_EXTEN}>
                   <Island showAlways={showAlways} uaType={uaType} />
                 </Events>
               </Socket>
