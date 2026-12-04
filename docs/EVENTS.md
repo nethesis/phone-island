@@ -14,6 +14,7 @@ Events dispatch can be done using the [CustomEvent constructor](https://develope
 - [Listen Events (External → Phone Island)](#listen-events-external--phone-island)
   - [Core Phone Island Events](#core-phone-island-events)
   - [Device Management Events](#device-management-events)
+  - [Headset Events](#headset-events)
   - [Ringtone Management Events](#ringtone-management-events)
   - [Call Control Events](#call-control-events)
   - [Recording Events](#recording-events)
@@ -24,6 +25,7 @@ Events dispatch can be done using the [CustomEvent constructor](https://develope
 - [Dispatch Events (Phone Island → External)](#dispatch-events-phone-island--external)
   - [Core Dispatch Events](#core-dispatch-events)
   - [Device Status Events](#device-status-events)
+  - [Headset Status Events](#headset-status-events)
   - [Ringtone Status Events](#ringtone-status-events)
   - [Call Status Events](#call-status-events)
   - [Recording Status Events](#recording-status-events)
@@ -237,6 +239,40 @@ The event to change default video input device for phone island
 {
   "deviceId": "116ada2c6b10546e28808c13062982d66cae723eba1e03fe3834f8df79f794ee"
 }
+```
+
+### Headset Events
+
+Call controls of USB headsets (answer, end, mute, hold) over [WebHID](https://developer.mozilla.org/en-US/docs/Web/API/WebHID_API), with the HID telephony standard. Available where the browser has WebHID (Chrome, Edge, Electron) and when the audio of the calls is in the page (WebRTC or NethLink device). The headsets the page is already allowed to use are connected at startup.
+
+#### `phone-island-headset-connect`
+The event to ask the user for a headset: the browser opens its device chooser, so the event must be dispatched from a click
+
+```json
+{}
+```
+
+#### `phone-island-headset-disconnect`
+The event to release the connected headsets and forget them
+
+```json
+{}
+```
+
+#### `phone-island-headset-enabled-change`
+The event to turn the call controls of the headsets on or off (on by default), the choice is saved in the local storage
+
+```json
+{
+  "enabled": false
+}
+```
+
+#### `phone-island-headset-status`
+The event to ask for a `phone-island-headset-changed`
+
+```json
+{}
 ```
 
 ### Ringtone Management Events
@@ -826,6 +862,25 @@ The dispatch of change default video input device for phone island
 
 ```json
 {}
+```
+
+### Headset Status Events
+
+#### `phone-island-headset-changed`
+The dispatch of the state of the headsets: at startup, when a headset is connected or released, and on `phone-island-headset-status`
+
+```json
+{
+  "supported": true,
+  "enabled": true,
+  "devices": [
+    {
+      "name": "Jabra Evolve2 65",
+      "vendorId": 2830,
+      "productId": 3214
+    }
+  ]
+}
 ```
 
 ### Ringtone Status Events

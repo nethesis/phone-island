@@ -79,6 +79,36 @@ export function answerIncomingCall() {
 /**
  * Hangup all the conversations of all the extensions of the current user
  */
+/**
+ * The user ends the call, from the button of the island or of the headset
+ */
+export function hangupByUser() {
+  const { incoming, transferring } = store.getState().currentCall
+  if (incoming) {
+    hangupAllExtensions()
+  } else {
+    hangupCurrentCall()
+  }
+
+  // Delay the dispatch actions
+  setTimeout(() => {
+    store.dispatch.listen.setUpdateIntrudeStatus(false, '')
+    store.dispatch.listen.setUpdateListenStatus(false, '')
+  }, 2000)
+
+  // Show confirmation message when a call is transferred
+  if (transferring) {
+    setTimeout(() => {
+      store.dispatch.alerts.setAlert('call_transfered')
+      eventDispatch('phone-island-call-transfer-successfully-popup-open', {})
+      setTimeout(() => {
+        store.dispatch.alerts.removeAlert('call_transfered')
+        eventDispatch('phone-island-call-transfer-successfully-popup-close', {})
+      }, 2000)
+    }, 300)
+  }
+}
+
 export function hangupAllExtensions() {
   // Get current user endpoints
   const { conversations } = store.getState().currentUser

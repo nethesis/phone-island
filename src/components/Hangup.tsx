@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 import { Button } from './Button'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faDownLeftAndUpRightToCenter, faGear, faPhone, faUpRightAndDownLeftFromCenter } from '@fortawesome/free-solid-svg-icons'
-import { endConference, hangupCurrentCall, hangupCurrentPhysicalRecording } from '../lib/phone/call'
+import { endConference, hangupByUser, hangupCurrentPhysicalRecording } from '../lib/phone/call'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../store'
 import { Dispatch } from '../store'
@@ -34,31 +34,7 @@ const Hangup: FC<HangupProps> = ({
   const { isActive, conferenceStartedFrom } = useSelector((state: RootState) => state.conference)
   const { username } = useSelector((state: RootState) => state.currentUser)
 
-  function handleHangup() {
-    if (incoming) {
-      hangupAllExtensions()
-    } else {
-      hangupCurrentCall()
-    }
-
-    // Delay the dispatch actions
-    setTimeout(() => {
-      dispatch.listen.setUpdateIntrudeStatus(false, '')
-      dispatch.listen.setUpdateListenStatus(false, '')
-    }, 2000)
-
-    // Show confirmation message when a call is transferred
-    if (transferring) {
-      setTimeout(() => {
-        dispatch.alerts.setAlert('call_transfered')
-        eventDispatch('phone-island-call-transfer-successfully-popup-open', {})
-        setTimeout(() => {
-          dispatch.alerts.removeAlert('call_transfered')
-          eventDispatch('phone-island-call-transfer-successfully-popup-close', {})
-        }, 2000)
-      }, 300)
-    }
-  }
+  const handleHangup = hangupByUser
 
   const { t } = useTranslation()
   const showSecondaryControls = (isOpen && accepted) || (view === 'waitingConference' && isOpen)
