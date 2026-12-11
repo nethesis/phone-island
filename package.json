@@ -1,7 +1,7 @@
 {
   "name": "@nethesis/phone-island",
   "author": "Nethesis",
-  "version": "1.1.14",
+  "version": "1.1.15",
   "description": "NethVoice CTI Phone Island",
   "keywords": [
     "nethserver",
