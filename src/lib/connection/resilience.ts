@@ -56,6 +56,13 @@ export const SOCKET_LOGIN_PENDING_GRACE_MS = 30 * 1000
 export const SOCKET_RECONNECTION_DELAY_MS = 2 * 1000
 export const SOCKET_RECONNECTION_DELAY_MAX_MS = 20 * 1000
 export const SOCKET_RANDOMIZATION_FACTOR = 0.5
+/**
+ * Time allowed to open a connection (websocket + engine.io handshake). When
+ * the server accepts the websocket and closes it before the handshake, as
+ * during a nethcti-server restart, socket.io waits this long before the next
+ * attempt: its 20 s default delayed the recovery by about 13 s.
+ */
+export const SOCKET_CONNECT_TIMEOUT_MS = 8 * 1000
 
 /** Backoff of the reconnects forced by the widget itself (dead transport, reload requests) */
 export const SOCKET_FORCED_RECONNECT_BACKOFF: BackoffOptions = {

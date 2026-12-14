@@ -12,6 +12,7 @@ import {
   createPriorityBatcher,
   evaluateSocketHealth,
   DEFAULT_SOCKET_HEALTH_CONFIG,
+  SOCKET_CONNECT_TIMEOUT_MS,
   SOCKET_DEAD_AFTER_MS,
   SOCKET_DEGRADED_AFTER_MS,
   SOCKET_DISCONNECTED_ALERT_AFTER_MS,
@@ -221,6 +222,12 @@ describe('backoff with jitter', () => {
     assert.equal(SOCKET_MANUAL_RECONNECT_DELAY.min, SOCKET_RECONNECTION_DELAY_MS)
     assert.equal(SOCKET_MANUAL_RECONNECT_DELAY.max, SOCKET_RECONNECTION_DELAY_MAX_MS)
     assert.equal(SOCKET_MANUAL_RECONNECT_DELAY.jitter, SOCKET_RANDOMIZATION_FACTOR)
+  })
+
+  test('a connection closed before the handshake is retried before the alert', () => {
+    // socket.io waits the connect timeout (default 20 s) before retrying
+    assert.ok(SOCKET_CONNECT_TIMEOUT_MS < 20_000)
+    assert.ok(SOCKET_CONNECT_TIMEOUT_MS + SOCKET_RECONNECTION_DELAY_MS < SOCKET_DISCONNECTED_ALERT_AFTER_MS)
   })
 
   test('500 clients do not reconnect in the same second', () => {
