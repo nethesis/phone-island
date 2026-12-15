@@ -234,6 +234,27 @@ describe('backoff with jitter', () => {
     assert.ok(SOCKET_CONNECT_TIMEOUT_MS > longestMeasuredStall)
   })
 
+  test('a server restart reconnects before the disconnected alert', () => {
+    // During a nethcti-server restart socket.io waits the first reconnection
+    // delay, the first attempt is closed before the handshake and fails after
+    // the connect timeout, then the second attempt, after the second delay,
+    // finds the server listening again (it takes about 14 s)
+    const firstDelay = backoffBounds(0, SOCKET_MANUAL_RECONNECT_DELAY).max
+    const secondDelay = backoffBounds(1, SOCKET_MANUAL_RECONNECT_DELAY).max
+    // Handshake of the second attempt: measured 0.1-0.2 s with real browsers.
+    // The alert is cleared on connect, before the login answer
+    const handshakeMargin = 500
+    assert.ok(
+      SOCKET_CONNECT_TIMEOUT_MS + SOCKET_RECONNECTION_DELAY_MS < SOCKET_DISCONNECTED_ALERT_AFTER_MS,
+    )
+    assert.ok(
+      firstDelay + SOCKET_CONNECT_TIMEOUT_MS + secondDelay + handshakeMargin <
+        SOCKET_DISCONNECTED_ALERT_AFTER_MS,
+    )
+    // A known disconnection is not signalled later than a silent connection
+    assert.ok(SOCKET_DISCONNECTED_ALERT_AFTER_MS < SOCKET_DEGRADED_AFTER_MS)
+  })
+
   test('500 clients do not reconnect in the same second', () => {
     const delays = Array.from({ length: 500 }, () => backoffDelay(0, SOCKET_MANUAL_RECONNECT_DELAY))
     const perSecond = new Map<number, number>()

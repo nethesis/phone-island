@@ -44,8 +44,19 @@ export const SOCKET_DEGRADED_AFTER_MS = 30 * 1000
  * transport that has gone silent.
  */
 export const SOCKET_DEAD_AFTER_MS = 75 * 1000
-/** Disconnected (socket.io reconnecting) for this long: show the socket_down alert */
-export const SOCKET_DISCONNECTED_ALERT_AFTER_MS = 15 * 1000
+/**
+ * Disconnected (socket.io reconnecting) for this long: show the socket_down alert.
+ *
+ * Long enough to cover one failed connection attempt plus the next retry, so a
+ * normal nethcti-server restart or update does not show the alert; a real
+ * outage still shows it. During a restart socket.io waits the first
+ * reconnection delay (up to 3 s with jitter), the first attempt is closed
+ * before the handshake and fails only after SOCKET_CONNECT_TIMEOUT_MS (15 s),
+ * then it waits the second delay (up to 6 s) and the server, listening again
+ * after about 14 s, accepts the second attempt in a fraction of a second: up
+ * to about 24 s in total.
+ */
+export const SOCKET_DISCONNECTED_ALERT_AFTER_MS = 25 * 1000
 /** A connected socket waiting for the login answer is not considered degraded within this window */
 export const SOCKET_LOGIN_PENDING_GRACE_MS = 30 * 1000
 
