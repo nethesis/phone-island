@@ -380,6 +380,7 @@ const findFirstExtesnionNotEmpty = (data) => {
       return {
         id: firstEntry.id,
         recording: firstEntry.recording,
+        endpointId: key,
       }
     }
   }
@@ -395,12 +396,9 @@ export async function recordCurrentCall(recordingValue: boolean) {
   if (!firstExtensionNotEmpty) {
     return
   } else {
-    const numberToSendCall = firstExtensionNotEmpty?.id?.match(/\/(\d+)-/)
-    const endpointId = numberToSendCall[1]
-
     const listenInformations = {
       convid: firstExtensionNotEmpty?.id?.toString(),
-      endpointId: endpointId?.toString(),
+      endpointId: firstExtensionNotEmpty?.endpointId?.toString(),
     }
 
     let recordingValues = ''
@@ -424,6 +422,7 @@ export async function recordCurrentCall(recordingValue: boolean) {
         await toggleRecord(recordingValues, listenInformations)
       } catch (e) {
         console.error(e)
+        store.dispatch.currentCall.updateRecordingStatus(recordingValue)
         return []
       }
     }
