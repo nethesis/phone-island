@@ -8,6 +8,9 @@ on:
 jobs:
   npm-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: 'Checkout source code'
         uses: 'actions/checkout@v7'
@@ -19,14 +22,14 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org/
+      - name: Update npm for trusted publishing
+        run: npm install -g npm@^11.5.1
       - name: Install dependencies
         run: npm ci
       - name: Run build
         run: npm run build
       - name: Publish module
         run: npm run release
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
       - name: Create Release
         run: gh release create ${{ github.ref }} --generate-notes
         env:
