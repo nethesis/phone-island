@@ -156,25 +156,26 @@ var Janus = (function (factory) {
          * Work around this by starting a timeout manually, and racing it agains the fetch() to see which thing resolves first.
          */
 
+        // The timer covers the request and the reading of its body: it is
+        // stopped once the body is parsed or the call fails
+        let timeout = null
+        let timeoutError = null
+        let timerId = null
+        const stopTimer = function () {
+          if (timerId !== null) {
+            clearTimeout(timerId)
+            timerId = null
+          }
+        }
         if (options.timeout) {
-          let timerId = null
-          // eslint-disable-next-line no-unused-vars
-          let timeout = new p(function (resolve, reject) {
+          timeout = new p(function (resolve, reject) {
             timerId = setTimeout(function () {
               timerId = null
+              timeoutError = { message: 'Request timed out', timeout: options.timeout }
               if (abortController) abortController.abort()
-              return reject({ message: 'Request timed out', timeout: options.timeout })
+              return reject(timeoutError)
             }, options.timeout)
           })
-          // Stop the timer once the response arrives: aborting later would
-          // abort the reading of its body
-          const stopTimer = function () {
-            if (timerId !== null) {
-              clearTimeout(timerId)
-              timerId = null
-            }
-          }
-          fetching.then(stopTimer, stopTimer)
           fetching = p.race([fetching, timeout])
         }
 
@@ -182,8 +183,11 @@ var Janus = (function (factory) {
           .then(function (response) {
             if (response.ok) {
               if (typeof options.success === typeof Janus.noop) {
-                return response.json().then(
+                let body = response.json()
+                if (timeout) body = p.race([body, timeout])
+                return body.then(
                   function (parsed) {
+                    stopTimer()
                     try {
                       options.success(parsed)
                     } catch (error) {
@@ -191,6 +195,8 @@ var Janus = (function (factory) {
                     }
                   },
                   function (error) {
+                    // A body aborted by the timer is a timed out request
+                    if (timeoutError) return p.reject(timeoutError)
                     return p.reject({
                       message: 'Failed to parse response body',
                       error: error,
@@ -199,11 +205,13 @@ var Janus = (function (factory) {
                   },
                 )
               }
+              stopTimer()
             } else {
               return p.reject({ message: 'API call failed', response: response })
             }
           })
           .catch(function (error) {
+            stopTimer()
             if (typeof options.error === typeof Janus.noop) {
               options.error(error.message || '<< internal error >>', error)
             }
