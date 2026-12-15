@@ -33,6 +33,18 @@ export const users = createModel<RootModel>()({
         },
       }
     },
+    // Applies several extension updates with a single store update (and a
+    // single copy of the extensions map), see the extenUpdate batching
+    updateExtensionsBatch: (state, payload: ExtensionTypes[]) => {
+      const extensions = { ...state.extensions }
+      payload.forEach((extension) => {
+        extensions[extension.exten] = extension
+      })
+      return {
+        ...state,
+        extensions,
+      }
+    },
     updateEndpoints: (state, payload: UsersEndpointsTypes) => {
       return {
         ...state,
@@ -61,6 +73,22 @@ export const users = createModel<RootModel>()({
             ...state.endpoints,
             [payload.username]: newEndpoint,
           },
+        }
+      }
+    },
+    // Batched version of updateEndpointMainPresence, see the presence batching
+    updateEndpointsMainPresence: (state, payload: { username: string; status: string }[]) => {
+      if (state.endpoints) {
+        const endpoints = { ...state.endpoints }
+        payload.forEach((presence) => {
+          endpoints[presence.username] = {
+            ...endpoints[presence.username],
+            mainPresence: presence.status,
+          }
+        })
+        return {
+          ...state,
+          endpoints,
         }
       }
     },
