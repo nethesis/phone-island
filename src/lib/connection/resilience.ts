@@ -37,10 +37,11 @@ export const SOCKET_HEALTH_CHECK_INTERVAL_MS = 5 * 1000
 export const SOCKET_DEGRADED_AFTER_MS = 30 * 1000
 /**
  * Connected but nothing received for this long: the transport is considered
- * dead and a reconnect is forced. Beyond 2 engine.io ping intervals (25 s) and
- * beyond the engine.io client heartbeat timeout (pingInterval + pingTimeout =
- * 45 s with the server defaults), which normally closes a dead transport first:
- * this is the backstop for when that does not happen.
+ * dead and a reconnect is forced. Beyond 2 engine.io ping intervals (25 s).
+ * This is the only detector of a dead transport, not a fallback: nethcti-server
+ * announces pingTimeout = 10000000 ms in the engine.io handshake, so the
+ * engine.io client heartbeat (pingInterval + pingTimeout) never closes a
+ * transport that has gone silent.
  */
 export const SOCKET_DEAD_AFTER_MS = 75 * 1000
 /** Disconnected (socket.io reconnecting) for this long: show the socket_down alert */
@@ -57,12 +58,19 @@ export const SOCKET_RECONNECTION_DELAY_MS = 2 * 1000
 export const SOCKET_RECONNECTION_DELAY_MAX_MS = 20 * 1000
 export const SOCKET_RANDOMIZATION_FACTOR = 0.5
 /**
- * Time allowed to open a connection (websocket + engine.io handshake). When
- * the server accepts the websocket and closes it before the handshake, as
- * during a nethcti-server restart, socket.io waits this long before the next
- * attempt: its 20 s default delayed the recovery by about 13 s.
+ * Time allowed to open a connection (websocket + engine.io handshake).
+ *
+ * Shorter than the socket.io 20 s default: when the server accepts the
+ * websocket and closes it before the handshake, as during a nethcti-server
+ * restart, socket.io waits this long before the next attempt, so the clients
+ * come back sooner.
+ *
+ * Longer than the stalls measured on a loaded server (usually 2-5 s, single
+ * episodes up to 11 s): a handshake that is only slow still completes, instead
+ * of failing on timeout and starting a loop of retries, each one costing the
+ * busy server a new websocket and handshake.
  */
-export const SOCKET_CONNECT_TIMEOUT_MS = 8 * 1000
+export const SOCKET_CONNECT_TIMEOUT_MS = 15 * 1000
 
 /** Backoff of the reconnects forced by the widget itself (dead transport, reload requests) */
 export const SOCKET_FORCED_RECONNECT_BACKOFF: BackoffOptions = {

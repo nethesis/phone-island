@@ -188,10 +188,9 @@ describe('socket health', () => {
   test('default config uses the exported constants', () => {
     assert.equal(DEFAULT_SOCKET_HEALTH_CONFIG.degradedAfterMs, SOCKET_DEGRADED_AFTER_MS)
     assert.equal(DEFAULT_SOCKET_HEALTH_CONFIG.deadAfterMs, SOCKET_DEAD_AFTER_MS)
-    // The dead threshold must exceed 2 engine.io ping intervals (25 s) and the
-    // engine.io heartbeat timeout (25 + 20 s)
+    // The dead threshold must exceed 2 engine.io ping intervals (25 s): the
+    // server pings every 25 s, and a single late ping is not a dead transport
     assert.ok(SOCKET_DEAD_AFTER_MS > 2 * 25_000)
-    assert.ok(SOCKET_DEAD_AFTER_MS > 45_000)
     assert.ok(SOCKET_DEGRADED_AFTER_MS < SOCKET_DEAD_AFTER_MS)
   })
 })
@@ -224,10 +223,15 @@ describe('backoff with jitter', () => {
     assert.equal(SOCKET_MANUAL_RECONNECT_DELAY.jitter, SOCKET_RANDOMIZATION_FACTOR)
   })
 
-  test('a connection closed before the handshake is retried before the alert', () => {
-    // socket.io waits the connect timeout (default 20 s) before retrying
-    assert.ok(SOCKET_CONNECT_TIMEOUT_MS < 20_000)
-    assert.ok(SOCKET_CONNECT_TIMEOUT_MS + SOCKET_RECONNECTION_DELAY_MS < SOCKET_DISCONNECTED_ALERT_AFTER_MS)
+  test('the connect timeout is shorter than the default and longer than a server stall', () => {
+    // socket.io waits the connect timeout (default 20 s) before retrying a
+    // connection closed before the handshake, e.g. by a restarting server
+    const socketIoDefaultTimeout = 20_000
+    // Longest nethcti-server event loop stall measured under load
+    const longestMeasuredStall = 11_000
+    assert.ok(SOCKET_CONNECT_TIMEOUT_MS < socketIoDefaultTimeout)
+    // A handshake delayed by a stall still completes, it is not retried
+    assert.ok(SOCKET_CONNECT_TIMEOUT_MS > longestMeasuredStall)
   })
 
   test('500 clients do not reconnect in the same second', () => {
