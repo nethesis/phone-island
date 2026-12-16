@@ -130,7 +130,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
           data-tooltip-content={t('Tooltip.Settings')}
         >
           <MenuButton
-            className='pi-bg-transparent dark:enabled:hover:pi-bg-gray-600/30 enabled:hover:pi-bg-gray-200/70  dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-flex pi-font-light pi-content-center pi-items-center pi-justify-center pi-tracking-wide pi-duration-200 pi-transform pi-outline-none focus:pi-ring-2 focus:pi-z-20 focus:pi-ring-offset-2 disabled:pi-opacity-75 dark:pi-text-white pi-text-gray-600 pi-border pi-border-transparent focus:pi-ring-offset-gray-200 dark:focus:pi-ring-offset-black pi-rounded-full pi-text-sm pi-leading-4 pi-h-12 pi-w-12 pi-col-start-auto pi-transition-color pi-shrink-0'
+            className='pi-bg-transparent dark:enabled:hover:pi-bg-gray-600/30 enabled:hover:pi-bg-gray-200/70  dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-flex pi-font-normal pi-content-center pi-items-center pi-justify-center pi-tracking-wide pi-duration-200 pi-transform pi-outline-none focus:pi-ring-2 focus:pi-z-20 focus:pi-ring-offset-2 disabled:pi-opacity-75 dark:pi-text-white pi-text-gray-600 pi-border pi-border-transparent focus:pi-ring-offset-gray-200 dark:focus:pi-ring-offset-black pi-rounded-full pi-text-sm pi-leading-4 pi-h-12 pi-w-12 pi-col-start-auto pi-transition-color pi-shrink-0'
             data-stop-propagation={true}
           >
             <FontAwesomeIcon
@@ -165,7 +165,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                   <>
                     {' '}
                     {/* Microphones */}
-                    <div className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'>
+                    <div className='pi-font-medium dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'>
                       {t('DropdownContent.Microphones')}
                     </div>
                     {actualDevice
@@ -243,7 +243,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
 
                 {/* Speaker */}
                 <div
-                  className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
+                  className='pi-font-medium dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
                   data-stop-propagation={true}
                 >
                   {t('DropdownContent.Speakers')}
@@ -321,7 +321,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                 </div>
                 {/* theme selection */}
                 <div
-                  className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
+                  className='pi-font-medium dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
                   data-stop-propagation={true}
                 >
                   {t('DropdownContent.Theme')}
@@ -376,7 +376,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                 </div>
 
                 {/* Video
-              <div className='pi-font-semibold pi-text-gray-700 pi-py-1 pi-px-4'>
+              <div className='pi-font-medium pi-text-gray-700 pi-py-1 pi-px-4'>
                 Video
               </div>
               {actualDevice

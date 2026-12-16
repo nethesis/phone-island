@@ -66,7 +66,7 @@ export const Button: FC<ButtonProps> = ({
           classes.base,
           variant && classes.variant[variant],
           className && className,
-          conference ? 'pi-font-medium' : 'pi-font-light',
+          conference ? 'pi-font-medium' : 'pi-font-normal',
         )}
         {...props}
       >

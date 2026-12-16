@@ -37,7 +37,7 @@ module.exports = {
         'custom-ping': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
       },
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        sans: ['Poppins', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         //text

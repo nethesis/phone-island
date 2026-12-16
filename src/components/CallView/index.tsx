@@ -316,7 +316,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isIntrude) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-medium pi-text-base'>
             {t('Common.Intrude')}
             {isIntrudeExtension ? ` - ${isIntrudeExtension}` : ''}
           </span>
@@ -338,7 +338,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isListen) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-medium pi-text-base'>
             {t('Common.Listen')}
             {isListenExtension ? ` - ${isListenExtension}` : ''}
           </span>
