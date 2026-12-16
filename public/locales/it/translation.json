@@ -186,5 +186,34 @@
   },
   "TextScroll": {
     "unknown": "Sconosciuto"
+  },
+  "Alerts": {
+    "offline": {
+      "title": "Nessuna connessione a internet",
+      "description": "Non puoi fare né ricevere chiamate finché la connessione non torna"
+    },
+    "webrtc_down": {
+      "title": "Impossibile fare o ricevere chiamate",
+      "description": "Il telefono non è connesso al centralino. Riconnessione in corso…"
+    },
+    "socket_down": {
+      "title": "Aggiornamenti in tempo reale non disponibili",
+      "description": "Stati e notifiche potrebbero non essere aggiornati. Riconnessione in corso…"
+    },
+    "microphone": {
+      "title": "Impossibile usare il microfono",
+      "browser": "Consenti l'accesso al microfono nelle impostazioni del browser, poi ricarica la pagina.",
+      "app": "Consenti a NethLink di usare il microfono nelle impostazioni del sistema, poi ricarica.",
+      "unknown": "Controlla che un microfono sia collegato e non usato da un'altra app."
+    },
+    "busy_camera": {
+      "title": "Impossibile usare la webcam",
+      "description": "La webcam è usata da un'altra app"
+    },
+    "call_transfered": {
+      "title": "Chiamata trasferita"
+    },
+    "Reload": "Ricarica",
+    "Close": "Chiudi"
   }
 }
