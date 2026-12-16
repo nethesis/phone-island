@@ -43,6 +43,12 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
     eventDispatch('phone-island-reload-component', { force: true })
   }
 
+  const alertButtonLabel =
+    (default_device?.type === 'nethlink' && uaType === 'mobile' && latestAlert?.type !== 'call_transfered') ||
+    (default_device?.type === 'webrtc' && latestAlert?.type !== 'call_transfered')
+      ? `${t('Tooltip.Reload')}`
+      : `${t('Tooltip.Close alert')}`
+
   return (
     latestAlert && (
       <div className='pi-relative pi-rounded-md pi-w-full pi-flex'>
@@ -90,12 +96,8 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
           }}
           className='pi-absolute pi--right-6 pi-transform pi--translate-y-1/2'
           data-tooltip-id='tooltip-close-alert'
-          data-tooltip-content={
-            (default_device?.type === 'nethlink' && uaType === 'mobile' && latestAlert?.type !== 'call_transfered') ||
-            (default_device?.type === 'webrtc' && latestAlert?.type !== 'call_transfered')
-              ? `${t('Tooltip.Reload')}`
-              : `${t('Tooltip.Close alert')}`
-          }
+          data-tooltip-content={alertButtonLabel}
+          aria-label={alertButtonLabel}
         >
           <FontAwesomeIcon
             icon={
@@ -105,6 +107,7 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
                 : faTimes
             }
             className='pi-text-gray-700 dark:pi-text-gray-50 pi-w-4 pi-h-4'
+            aria-hidden='true'
           />
         </Button>
         <CustomThemedTooltip id='tooltip-close-alert' place='left' />
