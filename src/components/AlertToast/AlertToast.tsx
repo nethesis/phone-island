@@ -171,7 +171,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
                 <button
                   type='button'
                   onClick={() => reloadAfterAlert(alert, default_device?.type, uaType)}
-                  className='pi-flex pi-items-center pi-gap-2 pi-rounded pi-bg-white dark:pi-bg-gray-950 pi-px-2.5 pi-py-1.5 pi-font-sans pi-text-sm pi-font-medium pi-leading-4 pi-text-emerald-700 dark:pi-text-emerald-500 pi-ring-1 pi-ring-gray-300 dark:pi-ring-gray-600 hover:pi-bg-gray-200/70 dark:hover:pi-bg-gray-600/30 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300'
+                  className='pi-flex pi-items-center pi-gap-2 pi-rounded pi-bg-transparent pi-px-2 pi-py-1 pi-font-sans pi-text-sm pi-font-medium pi-text-emerald-700 pi-shadow-sm pi-ring-1 pi-ring-gray-300 pi-transition-colors pi-duration-200 hover:pi-bg-gray-200/70 hover:pi-text-emerald-800 dark:pi-text-emerald-500 dark:pi-ring-gray-500 dark:hover:pi-bg-gray-600/30 dark:hover:pi-text-emerald-400 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 focus-visible:pi-ring-offset-2 focus-visible:pi-ring-offset-white dark:focus-visible:pi-ring-emerald-300 dark:focus-visible:pi-ring-offset-gray-950'
                 >
                   <FontAwesomeIcon
                     icon={faArrowsRotate}
