@@ -7,6 +7,7 @@ import { eventDispatch } from '../../utils'
 
 export const CONNECTION_ALERTS = ['webrtc_down', 'socket_down']
 export const CONNECTION_ALERT_DELAY = 10 * 1000
+export const CONNECTION_RECOVERY_DELAY = 30 * 1000
 export const RELOAD_BUTTON_DELAY = 30 * 1000
 
 const AUTO_CLOSE: Record<AlertTypes['severity'], number | null> = {
@@ -31,9 +32,15 @@ export const sortAlerts = (alerts: AlertTypes[]) =>
       SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || (b.since ?? 0) - (a.since ?? 0),
   )
 
-export const isAlertReady = (alert: AlertTypes, now: number, internetBackAt = 0) =>
-  !CONNECTION_ALERTS.includes(alert.type) ||
-  now - Math.max(alert.since ?? 0, internetBackAt) >= CONNECTION_ALERT_DELAY
+export const isAlertReady = (alert: AlertTypes, now: number, internetBackAt = 0) => {
+  if (!CONNECTION_ALERTS.includes(alert.type)) {
+    return true
+  }
+  const since = alert.since ?? 0
+  return internetBackAt > since
+    ? now - internetBackAt >= CONNECTION_RECOVERY_DELAY
+    : now - since >= CONNECTION_ALERT_DELAY
+}
 
 export const getAutoCloseDelay = (alert: AlertTypes) => AUTO_CLOSE[alert.severity]
 
