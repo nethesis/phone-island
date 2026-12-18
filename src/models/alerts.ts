@@ -12,36 +12,42 @@ const defaultState: AlertsTypes = {
       break: true,
       message: "No microphone or camera permissions.",
       type: 'browser_permissions',
+      severity: 'error',
     },
     user_permissions: {
       active: false,
       break: true,
       message: 'You must accept audio and video permissions.',
       type: 'user_permissions',
+      severity: 'error',
     },
     unknown_media_permissions: {
       active: false,
       break: true,
       message: "Unknown audio or camera permissions.",
       type: 'unknown_media_permissions',
+      severity: 'error',
     },
     webrtc_down: {
       active: false,
       break: true,
       message: 'Click icon to reconnect',
       type: 'webrtc_down',
+      severity: 'error',
     },
     socket_down: {
       active: false,
       break: false,
       message: 'Click icon to reconnect',
       type: 'socket_down',
+      severity: 'warning',
     },
     // Warning alerts
     busy_camera: {
       active: false,
       message: 'Camera is already used.',
       type: 'busy_camera',
+      severity: 'warning',
     },
     // Success alerts
     call_transfered: {
@@ -49,11 +55,16 @@ const defaultState: AlertsTypes = {
       success: true,
       message: 'Call transferred successfully.',
       type: 'call_transfered',
+      severity: 'success',
     },
   },
   status: {
     activeAlertsCount: 0,
     breakActiveAlertsCount: 0,
+    presentation: 'island',
+    internetOffline: false,
+    internetBackAt: 0,
+    stripHeight: 0,
   },
 }
 
@@ -74,6 +85,7 @@ export const alerts = createModel<RootModel>()({
             [payload]: {
               ...state.data[payload],
               active: true,
+              since: Date.now(),
             },
           },
           status: {
@@ -109,6 +121,40 @@ export const alerts = createModel<RootModel>()({
         }
       }
     },
+    setInternetOffline: (state, payload: boolean) => {
+      if (state.status.internetOffline === payload) {
+        return state
+      }
+      return {
+        ...state,
+        status: {
+          ...state.status,
+          internetOffline: payload,
+          internetBackAt: payload ? state.status.internetBackAt : Date.now(),
+        },
+      }
+    },
+    setStripHeight: (state, payload: number) => {
+      if (state.status.stripHeight === payload) {
+        return state
+      }
+      return {
+        ...state,
+        status: {
+          ...state.status,
+          stripHeight: payload,
+        },
+      }
+    },
+    setPresentation: (state, payload: AlertsPresentation) => {
+      return {
+        ...state,
+        status: {
+          ...state.status,
+          presentation: payload,
+        },
+      }
+    },
     //remove all alerts
     removeAllAlerts: (state) => {
       for (const key in state.data) {
@@ -125,10 +171,16 @@ export type AlertsTypes = {
   status: {
     activeAlertsCount: number
     breakActiveAlertsCount: number
+    presentation: AlertsPresentation
+    internetOffline: boolean
+    internetBackAt: number
+    stripHeight: number
   }
 }
 
-type AlertsKeys =
+export type AlertsPresentation = 'island' | 'toast'
+
+export type AlertsKeys =
   | 'browser_permissions'
   | 'user_permissions'
   | 'busy_camera'
@@ -143,4 +195,6 @@ export interface AlertTypes {
   break?: boolean // This means that it brokes WebRTC audio calls or Socket connection
   success?: boolean
   type: string
+  severity: 'error' | 'warning' | 'success'
+  since?: number
 }
