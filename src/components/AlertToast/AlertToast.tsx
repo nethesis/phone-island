@@ -25,6 +25,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
   const { default_device } = useSelector((state: RootState) => state.currentUser)
   const [now, setNow] = useState(Date.now())
   const [dismissed, setDismissed] = useState<string[]>([])
+  const [connectionDismissed, setConnectionDismissed] = useState(false)
   const [sizeRequest, setSizeRequest] = useState(0)
   const toastRef = useRef<HTMLDivElement>(null)
   const isShown = useRef(false)
@@ -40,7 +41,18 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
     return () => clearInterval(interval)
   }, [activeAlerts.length])
 
-  useEventListener('phone-island-call-start', () => setDismissed([]))
+  const hasConnectionAlert = activeAlerts.some((item) => CONNECTION_ALERTS.includes(item.type))
+
+  useEffect(() => {
+    if (!hasConnectionAlert) {
+      setConnectionDismissed(false)
+    }
+  }, [hasConnectionAlert])
+
+  useEventListener('phone-island-call-start', () => {
+    setDismissed([])
+    setConnectionDismissed(false)
+  })
   useEventListener('phone-island-call-ended', () => {
     setTimeout(() => setSizeRequest((value) => value + 1), 0)
   })
@@ -50,10 +62,12 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
       sortAlerts(
         activeAlerts.filter(
           (item) =>
-            !dismissed.includes(alertKey(item)) && isAlertReady(item, now, status.internetBackAt),
+            !dismissed.includes(alertKey(item)) &&
+            !(connectionDismissed && CONNECTION_ALERTS.includes(item.type)) &&
+            isAlertReady(item, now, status.internetBackAt),
         ),
       )[0] ?? null,
-    [activeAlerts, dismissed, now, status.internetBackAt],
+    [activeAlerts, dismissed, connectionDismissed, now, status.internetBackAt],
   )
   const currentKey = alert ? alertKey(alert) : null
   const isVisible = !!alert && !islandVisible
@@ -115,7 +129,11 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
       >
         <button
           type='button'
-          onClick={() => dismiss(alertKey(alert))}
+          onClick={() =>
+            CONNECTION_ALERTS.includes(alert.type)
+              ? setConnectionDismissed(true)
+              : dismiss(alertKey(alert))
+          }
           className='pi-absolute pi-top-3 pi-right-3 pi-flex pi-h-6 pi-w-6 pi-items-center pi-justify-center pi-rounded-md pi-bg-transparent pi-p-0 pi-font-sans pi-text-gray-600 hover:pi-text-gray-700 dark:pi-text-gray-300 dark:hover:pi-text-gray-200 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300'
         >
           <span className='pi-sr-only'>{t('Alerts.Close')}</span>
