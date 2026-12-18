@@ -18,40 +18,33 @@ import {
   reloadAfterAlert,
   sortAlerts,
 } from '../../lib/alerts/alerts'
+import { useAlertClock } from '../../lib/alerts/useAlertClock'
 import { SEVERITY_ICON, SEVERITY_ICON_BACKGROUND, SEVERITY_ICON_COLOR } from './styles'
 
 export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
   const { data, status } = useSelector((state: RootState) => state.alerts)
   const { default_device } = useSelector((state: RootState) => state.currentUser)
-  const [now, setNow] = useState(Date.now())
   const [dismissed, setDismissed] = useState<string[]>([])
-  const [connectionDismissed, setConnectionDismissed] = useState(false)
+  const [dismissedConnections, setDismissedConnections] = useState<string[]>([])
   const [sizeRequest, setSizeRequest] = useState(0)
   const toastRef = useRef<HTMLDivElement>(null)
   const isShown = useRef(false)
 
   const activeAlerts = useMemo(() => Object.values(data).filter((alert) => alert.active), [data])
 
-  useEffect(() => {
-    if (activeAlerts.length === 0) {
-      return
-    }
-    setNow(Date.now())
-    const interval = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(interval)
-  }, [activeAlerts.length])
-
   const hasConnectionAlert = activeAlerts.some((item) => CONNECTION_ALERTS.includes(item.type))
+
+  const now = useAlertClock(hasConnectionAlert)
 
   useEffect(() => {
     if (!hasConnectionAlert) {
-      setConnectionDismissed(false)
+      setDismissedConnections([])
     }
   }, [hasConnectionAlert])
 
   useEventListener('phone-island-call-start', () => {
     setDismissed([])
-    setConnectionDismissed(false)
+    setDismissedConnections([])
   })
   useEventListener('phone-island-call-ended', () => {
     setTimeout(() => setSizeRequest((value) => value + 1), 0)
@@ -63,11 +56,11 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
         activeAlerts.filter(
           (item) =>
             !dismissed.includes(alertKey(item)) &&
-            !(connectionDismissed && CONNECTION_ALERTS.includes(item.type)) &&
+            !dismissedConnections.includes(item.type) &&
             isAlertReady(item, now, status.internetBackAt),
         ),
       )[0] ?? null,
-    [activeAlerts, dismissed, connectionDismissed, now, status.internetBackAt],
+    [activeAlerts, dismissed, dismissedConnections, now, status.internetBackAt],
   )
   const currentKey = alert ? alertKey(alert) : null
   const isVisible = !!alert && !islandVisible
@@ -112,6 +105,17 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
     }
   }, [isVisible, islandVisible, currentKey, offline, showReload, sizeRequest])
 
+  useEffect(
+    () => () => {
+      if (isShown.current) {
+        eventDispatch('phone-island-size-change', {
+          sizeInformation: { width: '0px', height: '0px' },
+        })
+      }
+    },
+    [],
+  )
+
   if (!isVisible || !alert) {
     return null
   }
@@ -125,13 +129,17 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
     >
       <div
         role={alert.severity === 'error' ? 'alert' : 'status'}
-        className='pi-relative pi-w-96 pi-overflow-hidden pi-rounded-lg pi-bg-white dark:pi-bg-gray-950 pi-p-4 pi-text-sm pi-shadow-lg pi-ring-1 pi-ring-gray-500/5 dark:pi-ring-gray-500/10'
+        className='pi-relative pi-w-96 pi-max-w-[var(--pi-alert-toast-max-width,none)] pi-overflow-hidden pi-rounded-lg pi-bg-white dark:pi-bg-gray-950 pi-p-4 pi-text-sm pi-shadow-lg pi-ring-1 pi-ring-gray-500/5 dark:pi-ring-gray-500/10'
       >
         <button
           type='button'
           onClick={() =>
             CONNECTION_ALERTS.includes(alert.type)
-              ? setConnectionDismissed(true)
+              ? setDismissedConnections(
+                  activeAlerts
+                    .filter((item) => CONNECTION_ALERTS.includes(item.type))
+                    .map((item) => item.type),
+                )
               : dismiss(alertKey(alert))
           }
           className='pi-absolute pi-top-3 pi-right-3 pi-flex pi-h-6 pi-w-6 pi-items-center pi-justify-center pi-rounded-md pi-bg-transparent pi-p-0 pi-font-sans pi-text-gray-600 hover:pi-text-gray-700 dark:pi-text-gray-300 dark:hover:pi-text-gray-200 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300'
@@ -162,7 +170,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
               <div className='pi-mt-4 pi-flex pi-justify-end'>
                 <button
                   type='button'
-                  onClick={() => reloadAfterAlert(default_device?.type, uaType)}
+                  onClick={() => reloadAfterAlert(alert, default_device?.type, uaType)}
                   className='pi-flex pi-items-center pi-gap-2 pi-rounded pi-bg-white dark:pi-bg-gray-950 pi-px-2.5 pi-py-1.5 pi-font-sans pi-text-sm pi-font-medium pi-leading-4 pi-text-emerald-700 dark:pi-text-emerald-500 pi-ring-1 pi-ring-gray-300 dark:pi-ring-gray-600 hover:pi-bg-gray-200/70 dark:hover:pi-bg-gray-600/30 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300'
                 >
                   <FontAwesomeIcon

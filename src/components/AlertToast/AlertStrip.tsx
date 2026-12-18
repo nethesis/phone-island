@@ -5,7 +5,8 @@ import React, { FC, useLayoutEffect, useMemo, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Dispatch, RootState } from '../../store'
-import { CONNECTION_ALERTS, getAlertTexts, sortAlerts } from '../../lib/alerts/alerts'
+import { CONNECTION_ALERTS, getAlertTexts, isAlertReady, sortAlerts } from '../../lib/alerts/alerts'
+import { useAlertClock } from '../../lib/alerts/useAlertClock'
 import {
   SEVERITY_ICON,
   STRIP_CONTAINER,
@@ -14,16 +15,20 @@ import {
   STRIP_TITLE,
 } from './styles'
 
-const STRIP_MARGIN = 16
-
 export const AlertStrip: FC<AlertStripProps> = ({ uaType }) => {
   const { data, status } = useSelector((state: RootState) => state.alerts)
   const dispatch = useDispatch<Dispatch>()
   const stripRef = useRef<HTMLDivElement>(null)
 
+  const activeAlerts = useMemo(() => Object.values(data).filter((item) => item.active), [data])
+  const now = useAlertClock(activeAlerts.some((item) => CONNECTION_ALERTS.includes(item.type)))
+
   const alert = useMemo(
-    () => sortAlerts(Object.values(data).filter((item) => item.active))[0] ?? null,
-    [data],
+    () =>
+      sortAlerts(
+        activeAlerts.filter((item) => isAlertReady(item, now, status.internetBackAt)),
+      )[0] ?? null,
+    [activeAlerts, now, status.internetBackAt],
   )
 
   const offline = !!alert && status.internetOffline && CONNECTION_ALERTS.includes(alert.type)
@@ -31,7 +36,11 @@ export const AlertStrip: FC<AlertStripProps> = ({ uaType }) => {
 
   useLayoutEffect(() => {
     const element = stripRef.current
-    dispatch.alerts.setStripHeight(element ? element.offsetHeight + STRIP_MARGIN : 0)
+    dispatch.alerts.setStripHeight(
+      element
+        ? element.offsetHeight + parseFloat(window.getComputedStyle(element).marginBottom || '0')
+        : 0,
+    )
   }, [alert?.type, texts?.title, texts?.description])
 
   useLayoutEffect(

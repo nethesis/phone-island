@@ -82,8 +82,8 @@ export const getAlertTexts = (alert: AlertTypes, offline: boolean, uaType?: stri
   }
 }
 
-export const reloadAfterAlert = (deviceType?: string, uaType?: string) => {
-  if (deviceType === 'nethlink' && uaType === 'mobile') {
+export const reloadAfterAlert = (alert: AlertTypes, deviceType?: string, uaType?: string) => {
+  if (MEDIA_ALERTS.includes(alert.type) || (deviceType === 'nethlink' && uaType === 'mobile')) {
     window.location.reload()
   } else {
     eventDispatch('phone-island-reload-component', { force: true })
