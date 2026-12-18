@@ -64,6 +64,7 @@ const defaultState: AlertsTypes = {
     presentation: 'island',
     internetOffline: false,
     internetBackAt: 0,
+    stripHeight: 0,
   },
 }
 
@@ -133,6 +134,18 @@ export const alerts = createModel<RootModel>()({
         },
       }
     },
+    setStripHeight: (state, payload: number) => {
+      if (state.status.stripHeight === payload) {
+        return state
+      }
+      return {
+        ...state,
+        status: {
+          ...state.status,
+          stripHeight: payload,
+        },
+      }
+    },
     setPresentation: (state, payload: AlertsPresentation) => {
       return {
         ...state,
@@ -161,6 +174,7 @@ export type AlertsTypes = {
     presentation: AlertsPresentation
     internetOffline: boolean
     internetBackAt: number
+    stripHeight: number
   }
 }
 

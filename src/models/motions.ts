@@ -68,7 +68,7 @@ const defaultState = {
       expanded: { width: 374, height: 256 },
       collapsed: commonCollapsed,
     },
-    alerts: { width: 418, height: 88, strip: 96 },
+    alerts: { width: 418, height: 88 },
     settings: {
       expanded: commonExpanded,
       collapsed: commonCollapsed,

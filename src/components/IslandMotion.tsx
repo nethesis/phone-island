@@ -30,7 +30,7 @@ export const IslandMotion: FC<IslandMotionProps> = ({ children }) => {
   const { view, isOpen, actionsExpanded, sideViewIsVisible,transcriptionViewIsVisible, isFromStreaming, isExtraLarge } = useSelector(
     (state: RootState) => state.island,
   )
-  const { activeAlertsCount, presentation } = useSelector(
+  const { activeAlertsCount, presentation, stripHeight } = useSelector(
     (state: RootState) => state.alerts.status,
   )
   const {
@@ -254,10 +254,9 @@ export const IslandMotion: FC<IslandMotionProps> = ({ children }) => {
     const isAlert: boolean = activeAlertsCount > 0
 
     if (presentation === 'toast') {
-      const stripHeight = isAlert && isOpen && size.height > 0 ? variants.alerts.strip : 0
       return {
         width: `${size.width}px`,
-        height: `${size.height + stripHeight}px`,
+        height: `${size.height + (isAlert && isOpen && size.height > 0 ? stripHeight : 0)}px`,
         borderRadius: isOpen
           ? `${border_radius_expanded}px`
           : isActive && view === 'waitingConference'
@@ -302,6 +301,7 @@ export const IslandMotion: FC<IslandMotionProps> = ({ children }) => {
     outgoing,
     activeAlertsCount,
     presentation,
+    stripHeight,
     variants,
     border_radius_collapsed,
     border_radius_expanded,
