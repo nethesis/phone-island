@@ -107,7 +107,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
   return (
     <div
       ref={toastRef}
-      className='pi-fixed pi-top-0 pi-right-0 pi-p-2 pi-pointer-events-auto pi-font-sans'
+      className='pi-fixed pi-top-[var(--pi-alert-toast-top,0px)] pi-right-0 pi-p-2 pi-pointer-events-auto pi-font-sans'
     >
       <div
         role={alert.severity === 'error' ? 'alert' : 'status'}
