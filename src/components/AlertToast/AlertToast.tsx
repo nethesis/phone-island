@@ -49,10 +49,11 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
     () =>
       sortAlerts(
         activeAlerts.filter(
-          (item) => !dismissed.includes(alertKey(item)) && isAlertReady(item, now),
+          (item) =>
+            !dismissed.includes(alertKey(item)) && isAlertReady(item, now, status.internetBackAt),
         ),
       )[0] ?? null,
-    [activeAlerts, dismissed, now],
+    [activeAlerts, dismissed, now, status.internetBackAt],
   )
   const currentKey = alert ? alertKey(alert) : null
   const isVisible = !!alert && !islandVisible

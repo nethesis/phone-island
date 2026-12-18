@@ -63,6 +63,7 @@ const defaultState: AlertsTypes = {
     breakActiveAlertsCount: 0,
     presentation: 'island',
     internetOffline: false,
+    internetBackAt: 0,
   },
 }
 
@@ -128,6 +129,7 @@ export const alerts = createModel<RootModel>()({
         status: {
           ...state.status,
           internetOffline: payload,
+          internetBackAt: payload ? state.status.internetBackAt : Date.now(),
         },
       }
     },
@@ -158,6 +160,7 @@ export type AlertsTypes = {
     breakActiveAlertsCount: number
     presentation: AlertsPresentation
     internetOffline: boolean
+    internetBackAt: number
   }
 }
 

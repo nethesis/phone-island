@@ -31,8 +31,9 @@ export const sortAlerts = (alerts: AlertTypes[]) =>
       SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity] || (b.since ?? 0) - (a.since ?? 0),
   )
 
-export const isAlertReady = (alert: AlertTypes, now: number) =>
-  !CONNECTION_ALERTS.includes(alert.type) || now - (alert.since ?? 0) >= CONNECTION_ALERT_DELAY
+export const isAlertReady = (alert: AlertTypes, now: number, internetBackAt = 0) =>
+  !CONNECTION_ALERTS.includes(alert.type) ||
+  now - Math.max(alert.since ?? 0, internetBackAt) >= CONNECTION_ALERT_DELAY
 
 export const getAutoCloseDelay = (alert: AlertTypes) => AUTO_CLOSE[alert.severity]
 
