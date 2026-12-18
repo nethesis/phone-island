@@ -66,7 +66,7 @@ export const AlertStrip: FC<AlertStripProps> = ({ uaType }) => {
         </p>
         {description && (
           <p
-            className={`pi-m-0 pi-mt-1 pi-text-xs pi-line-clamp-2 ${
+            className={`pi-m-0 pi-mt-1 pi-text-xs pi-line-clamp-3 ${
               STRIP_DESCRIPTION[alert.severity]
             }`}
           >
