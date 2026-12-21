@@ -167,7 +167,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
               </p>
             )}
             {showReload && (
-              <div className='pi-mt-4 pi-flex pi-justify-end'>
+              <div className='pi-mt-4 pi-flex'>
                 <button
                   type='button'
                   onClick={() => reloadAfterAlert(alert, default_device?.type, uaType)}
