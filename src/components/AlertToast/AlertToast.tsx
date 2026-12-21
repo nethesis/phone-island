@@ -142,7 +142,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
                 )
               : dismiss(alertKey(alert))
           }
-          className='pi-absolute pi-top-3 pi-right-3 pi-flex pi-h-6 pi-w-6 pi-items-center pi-justify-center pi-rounded-md pi-bg-transparent pi-p-0 pi-font-sans pi-text-gray-600 hover:pi-text-gray-700 dark:pi-text-gray-300 dark:hover:pi-text-gray-200 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300'
+          className='pi-absolute pi-top-3 pi-right-3 pi-flex pi-h-6 pi-w-6 pi-items-center pi-justify-center pi-rounded-md pi-bg-transparent pi-p-0 pi-font-sans pi-text-gray-600 hover:pi-text-gray-700 dark:pi-text-gray-300 dark:hover:pi-text-gray-200 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-focusRing dark:focus-visible:pi-ring-focusRingDark'
         >
           <span className='pi-sr-only'>{t('Alerts.Close')}</span>
           <FontAwesomeIcon icon={faXmark} className='pi-h-5 pi-w-5' aria-hidden='true' />
@@ -171,7 +171,7 @@ export const AlertToast: FC<AlertToastProps> = ({ uaType, islandVisible }) => {
                 <button
                   type='button'
                   onClick={() => reloadAfterAlert(alert, default_device?.type, uaType)}
-                  className='pi-flex pi-items-center pi-gap-2 pi-rounded pi-bg-transparent pi-px-2 pi-py-1 pi-font-sans pi-text-sm pi-font-medium pi-text-emerald-700 pi-shadow-sm pi-ring-1 pi-ring-gray-300 pi-transition-colors pi-duration-200 hover:pi-bg-gray-200/70 hover:pi-text-emerald-800 dark:pi-text-emerald-500 dark:pi-ring-gray-500 dark:hover:pi-bg-gray-600/30 dark:hover:pi-text-emerald-400 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500 focus-visible:pi-ring-offset-2 focus-visible:pi-ring-offset-white dark:focus-visible:pi-ring-emerald-300 dark:focus-visible:pi-ring-offset-gray-950'
+                  className='pi-flex pi-items-center pi-gap-2 pi-rounded pi-bg-transparent pi-px-2 pi-py-1 pi-font-sans pi-text-sm pi-font-medium pi-text-emerald-700 pi-shadow-sm pi-ring-1 pi-ring-gray-300 pi-transition-colors pi-duration-200 hover:pi-bg-gray-200/70 hover:pi-text-emerald-800 dark:pi-text-emerald-500 dark:pi-ring-gray-500 dark:hover:pi-bg-gray-600/30 dark:hover:pi-text-emerald-400 pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-focusRing focus-visible:pi-ring-offset-2 focus-visible:pi-ring-offset-white dark:focus-visible:pi-ring-focusRingDark dark:focus-visible:pi-ring-offset-gray-950'
                 >
                   <FontAwesomeIcon
                     icon={faArrowsRotate}

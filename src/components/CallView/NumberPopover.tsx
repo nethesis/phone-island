@@ -82,7 +82,7 @@ const NumberPopover: FC = () => {
     <span className='pi-inline-flex pi-flex-none pi-items-center' data-stop-propagation={true}>
       <button
         type='button'
-        className='pi-inline-flex pi-flex-none pi-items-center pi-justify-center pi-h-6 pi-w-6 pi--m-1 pi-p-1 pi-rounded-md pi-bg-transparent pi-text-gray-700 dark:pi-text-gray-200 hover:pi-bg-gray-200/70 dark:hover:pi-bg-gray-700/70 focus:pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500'
+        className='pi-inline-flex pi-flex-none pi-items-center pi-justify-center pi-h-6 pi-w-6 pi--m-1 pi-p-1 pi-rounded-md pi-bg-transparent pi-text-gray-700 dark:pi-text-gray-200 hover:pi-bg-gray-200/70 dark:hover:pi-bg-gray-700/70 focus:pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-focusRing'
         data-tooltip-id={NUMBER_POPOVER_ID}
         data-stop-propagation={true}
         aria-label={t('Call.Show number') || ''}

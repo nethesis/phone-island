@@ -40,6 +40,9 @@ module.exports = {
         sans: ['Poppins', ...defaultTheme.fontFamily.sans],
       },
       colors: {
+        focusRing: 'rgb(var(--pi-focus-ring, 16 185 129) / <alpha-value>)',
+        focusRingDark: 'rgb(var(--pi-focus-ring-dark, 110 231 183) / <alpha-value>)',
+
         //text
         primaryNeutral: '#111827', // gray-900
         primaryNeutralDark: '#F9FAFB', // gray-50
