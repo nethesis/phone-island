@@ -36,11 +36,18 @@ export const AlertStrip: FC<AlertStripProps> = ({ uaType }) => {
 
   useLayoutEffect(() => {
     const element = stripRef.current
-    dispatch.alerts.setStripHeight(
-      element
-        ? element.offsetHeight + parseFloat(window.getComputedStyle(element).marginBottom || '0')
-        : 0,
-    )
+    if (!element) {
+      dispatch.alerts.setStripHeight(0)
+      return
+    }
+    const measure = () =>
+      dispatch.alerts.setStripHeight(
+        element.offsetHeight + parseFloat(window.getComputedStyle(element).marginBottom || '0'),
+      )
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
   }, [alert?.type, texts?.title, texts?.description])
 
   useLayoutEffect(
