@@ -24,7 +24,7 @@ const VideoStreamingEmptyState: React.FC<VideoStreamingEmptyStateProps> = ({
                     className="pi-text-3xl pi-text-gray-400 dark:pi-text-gray-600"
                 />
                 <div className="pi-text-center pi-space-y-2">
-                    <h3 className="pi-text-lg pi-font-semibold pi-text-gray-700 dark:pi-text-gray-300">
+                    <h3 className="pi-text-lg pi-font-medium pi-text-gray-700 dark:pi-text-gray-300">
                         {title || t('VideoStreaming.Video not available')}
                     </h3>
                     <p className="pi-text-sm pi-text-gray-500 dark:pi-text-gray-400 pi-max-w-xs">

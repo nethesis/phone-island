@@ -186,5 +186,34 @@
   },
   "TextScroll": {
     "unknown": "Sconosciuto"
+  },
+  "Alerts": {
+    "offline": {
+      "title": "Nessuna connessione a internet",
+      "description": "Non puoi fare né ricevere chiamate."
+    },
+    "webrtc_down": {
+      "title": "Impossibile fare o ricevere chiamate",
+      "description": "Riconnessione al centralino…"
+    },
+    "socket_down": {
+      "title": "Aggiornamenti in tempo reale non disponibili",
+      "description": "Gli stati potrebbero non essere aggiornati. Riconnessione…"
+    },
+    "microphone": {
+      "title": "Impossibile usare il microfono",
+      "browser": "Consenti l'accesso nelle impostazioni del browser, poi ricarica la pagina.",
+      "app": "Consenti l'accesso nelle impostazioni di sistema, poi ricarica.",
+      "unknown": "Collega un microfono o chiudi le app che lo usano."
+    },
+    "busy_camera": {
+      "title": "Impossibile usare la webcam",
+      "description": "La webcam è usata da un'altra app."
+    },
+    "call_transfered": {
+      "title": "Chiamata trasferita"
+    },
+    "Reload": "Ricarica",
+    "Close": "Chiudi"
   }
 }
