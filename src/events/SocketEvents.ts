@@ -21,6 +21,19 @@ export interface VideoCallStartedEvent {
   destUser?: string
 }
 
+export interface NotificationEventTypes {
+  action: 'created' | 'updated' | 'removed' | 'read_all' | 'cleared'
+  notification?: {
+    id: number
+    type: string
+    data: Record<string, unknown>
+    created_at: string
+    read: boolean
+  }
+  unread_count: number
+  alert: boolean
+}
+
 const PARKING_UPDATE_DISPATCH_DELAY_MS = 200
 let parkingUpdateBuffer: ParkingUpdateEventTypes = {}
 let parkingUpdateDispatchTimer: ReturnType<typeof setTimeout> | null = null
@@ -217,4 +230,12 @@ export function dispatchDefaultDeviceUpdate(extension: string) {
  */
 export function dispatchVideoCallStarted(event: VideoCallStartedEvent) {
   eventDispatch('phone-island-video-call-started', event)
+}
+
+export function dispatchNotification(event: NotificationEventTypes) {
+  if (!event || typeof event !== 'object') {
+    return
+  }
+
+  eventDispatch('phone-island-notification', event)
 }

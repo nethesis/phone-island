@@ -1660,6 +1660,40 @@ Indicates that server is reloaded
 {}
 ```
 
+#### `phone-island-notification`
+Forwards a notification center change received from the server. The payload is dispatched unchanged.
+
+```json
+{
+  "action": "created",
+  "notification": {
+    "id": 27,
+    "type": "missed_call",
+    "data": {
+      "number": "210",
+      "name": "Test User",
+      "linkedid": "1798111232.23366",
+      "uniqueid": "1798111232.23366",
+      "origin": "direct"
+    },
+    "created_at": "2026-12-24T10:00:00Z",
+    "read": false
+  },
+  "unread_count": 8,
+  "alert": true
+}
+```
+
+**Parameters:**
+- `action`: One of `created`, `updated`, `removed`, `read_all` or `cleared`
+- `notification`: The affected notification, not present for `read_all` and `cleared`
+- `unread_count`: Number of unread notifications
+- `alert`: Alert flag set by the server
+
+**Usage Notes:**
+- This event is automatically dispatched when receiving the `notification` socket event
+- Events without an object payload are ignored
+
 #### `phone-island-server-disconnected`
 Indicates that server connection it's been disconnected
 
