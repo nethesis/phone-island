@@ -25,6 +25,7 @@ import {
   dispatchUrlCall,
   dispatchDefaultDeviceUpdate,
   dispatchVideoCallStarted,
+  dispatchNotification,
 } from '../events'
 import { store } from '../store'
 import { dispatchSummaryReady, eventDispatch, useEventListener } from '../utils'
@@ -1673,6 +1674,8 @@ export const Socket: FC<SocketProps> = ({
         // Dispatch phone island physical call event with the link and the urlType
         dispatchUrlCall(link, urlType)
       })
+
+      socket.current.on('notification', dispatchNotification)
 
       // `satellite/summary` is the socket event when summary is ready
       socket.current.on('satellite/summary', (data: any) => {
