@@ -22,7 +22,7 @@ export const StyledTimer = styled.div<React.PropsWithChildren<StyledTimerProps>>
 export const StyledNumber = styled.div<React.PropsWithChildren<StyledNumberProps>>`
   ${({ isOpen }) => (isOpen ? 'font-size:1.25rem' : 'font-size:1.2rem')};
   max-height: 24px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.5px;
   max-width: fit-content;
 `

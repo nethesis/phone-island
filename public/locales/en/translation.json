@@ -186,5 +186,34 @@
   },
   "TextScroll": {
     "unknown": "Unknown"
+  },
+  "Alerts": {
+    "offline": {
+      "title": "No internet connection",
+      "description": "You can't make or receive calls."
+    },
+    "webrtc_down": {
+      "title": "Cannot make or receive calls",
+      "description": "Reconnecting to the PBX…"
+    },
+    "socket_down": {
+      "title": "Real-time updates unavailable",
+      "description": "Statuses may be out of date. Reconnecting…"
+    },
+    "microphone": {
+      "title": "Cannot use the microphone",
+      "browser": "Allow access in the browser settings, then reload the page.",
+      "app": "Allow access in the system settings, then reload.",
+      "unknown": "Connect a microphone or close the apps using it."
+    },
+    "busy_camera": {
+      "title": "Cannot use the webcam",
+      "description": "The webcam is in use by another app."
+    },
+    "call_transfered": {
+      "title": "Call transferred"
+    },
+    "Reload": "Reload",
+    "Close": "Close"
   }
 }

@@ -39,6 +39,7 @@ import { checkInternetConnection } from './utils/genericFunctions/checkConnectio
 import { isBackCallActive } from './utils/genericFunctions/isBackCallVisible'
 import { isFromTrunk } from './lib/user/extensions'
 import { callNumber } from './lib/phone/call'
+import type { AlertsPresentation } from './models/alerts'
 
 interface PhoneIslandProps {
   dataConfig: string
@@ -47,6 +48,7 @@ interface PhoneIslandProps {
   urlParamWithEvent?: boolean
   sipOnly?: boolean
   displayName?: string
+  alertsPresentation?: AlertsPresentation
 }
 
 interface DeviceInputOutputTypes {
@@ -66,6 +68,7 @@ const PhoneIslandComponent = forwardRef<PhoneIslandRef, PhoneIslandProps>(
       urlParamWithEvent = false,
       sipOnly = false,
       displayName,
+      alertsPresentation = 'island',
     }: PhoneIslandProps,
     ref,
   ) => {
@@ -100,6 +103,10 @@ const PhoneIslandComponent = forwardRef<PhoneIslandRef, PhoneIslandProps>(
       }),
       [],
     )
+
+    useEffect(() => {
+      store.dispatch.alerts.setPresentation(alertsPresentation)
+    }, [alertsPresentation])
 
     // Keepalive system to maintain tab active without heavy reload
   useEffect(() => {
@@ -712,8 +719,10 @@ const PhoneIslandComponent = forwardRef<PhoneIslandRef, PhoneIslandProps>(
   useEventListener('phone-island-check-connection', () => {
     checkInternetConnection().then((internetIsActive) => {
       if (internetIsActive) {
+        store.dispatch.alerts.setInternetOffline(false)
         eventDispatch('phone-island-internet-connected', {})
       } else {
+        store.dispatch.alerts.setInternetOffline(true)
         eventDispatch('phone-island-internet-disconnected', {})
       }
     })
@@ -724,8 +733,10 @@ const PhoneIslandComponent = forwardRef<PhoneIslandRef, PhoneIslandProps>(
     const intervalId = setInterval(() => {
       checkInternetConnection().then((internetIsActive) => {
         if (internetIsActive) {
+          store.dispatch.alerts.setInternetOffline(false)
           eventDispatch('phone-island-internet-connected', {})
         } else {
+          store.dispatch.alerts.setInternetOffline(true)
           eventDispatch('phone-island-internet-disconnected', {})
         }
       })

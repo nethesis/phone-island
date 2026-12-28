@@ -141,7 +141,9 @@ const CallView: FC<CallViewProps> = () => {
   const { remoteAudioStream } = useSelector((state: RootState) => state.webrtc)
   const listenState = useSelector((state: RootState) => state.listen)
   const { isListen, isIntrude, isListenExtension, isIntrudeExtension } = listenState
-  const { data: alertsData } = useSelector((state: RootState) => state.alerts)
+  const { data: alertsData, status: alertsStatus } = useSelector(
+    (state: RootState) => state.alerts,
+  )
   const currentUser = useSelector((state: RootState) => state.currentUser)
   const { videoSources, sourceImages, gateChooserOpen } = useSelector(
     (state: RootState) => state.streaming,
@@ -316,7 +318,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isIntrude) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-medium pi-text-base'>
             {t('Common.Intrude')}
             {isIntrudeExtension ? ` - ${isIntrudeExtension}` : ''}
           </span>
@@ -338,7 +340,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isListen) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-medium pi-text-base'>
             {t('Common.Listen')}
             {isListenExtension ? ` - ${isListenExtension}` : ''}
           </span>
@@ -525,7 +527,7 @@ const CallView: FC<CallViewProps> = () => {
   }, [streamingSourceNumber, videoSources, sourceImages, streamingSource, isOpen, previewBoxRatio])
 
   // Early return AFTER all hooks have been called
-  if (latestAlert !== null) {
+  if (latestAlert !== null && alertsStatus.presentation !== 'toast') {
     return null
   }
 

@@ -9,12 +9,13 @@ import {
   faTimes,
   faCircleXmark,
   faCircleCheck,
-  faArrowRotateRight,
+  faArrowsRotate,
 } from '@fortawesome/free-solid-svg-icons'
 import { Button } from '../Button'
 import { t } from 'i18next'
 import { eventDispatch } from '../../utils'
 import { CustomThemedTooltip } from '../CustomThemedTooltip'
+import { sortAlerts } from '../../lib/alerts/alerts'
 
 /**
  * Shows user alerts
@@ -28,7 +29,7 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
   const activeAlerts = Object.values(data).filter((alert: any) => alert.active)
 
   // Display the latest active alert
-  const latestAlert = activeAlerts.length > 0 ? activeAlerts[activeAlerts.length - 1] : null
+  const latestAlert = sortAlerts(activeAlerts)[0] ?? null
 
   const handleClearAllAlerts = () => {
     dispatch.alerts.removeAllAlerts()
@@ -42,6 +43,11 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
   const handleReloadComponent = () => {
     eventDispatch('phone-island-reload-component', { force: true })
   }
+
+  const isReloadAction =
+    (default_device?.type === 'nethlink' && uaType === 'mobile' && latestAlert?.type !== 'call_transfered') ||
+    (default_device?.type === 'webrtc' && latestAlert?.type !== 'call_transfered')
+  const alertButtonLabel = isReloadAction ? `${t('Tooltip.Reload')}` : `${t('Tooltip.Close alert')}`
 
   return (
     latestAlert && (
@@ -90,21 +96,13 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
           }}
           className='pi-absolute pi--right-6 pi-transform pi--translate-y-1/2'
           data-tooltip-id='tooltip-close-alert'
-          data-tooltip-content={
-            (default_device?.type === 'nethlink' && uaType === 'mobile' && latestAlert?.type !== 'call_transfered') ||
-            (default_device?.type === 'webrtc' && latestAlert?.type !== 'call_transfered')
-              ? `${t('Tooltip.Reload')}`
-              : `${t('Tooltip.Close alert')}`
-          }
+          data-tooltip-content={alertButtonLabel}
+          aria-label={alertButtonLabel}
         >
           <FontAwesomeIcon
-            icon={
-              (default_device?.type === 'nethlink' && latestAlert?.type !== 'call_transfered') ||
-              (default_device?.type === 'webrtc' && latestAlert?.type !== 'call_transfered')
-                ? faArrowRotateRight
-                : faTimes
-            }
+            icon={isReloadAction ? faArrowsRotate : faTimes}
             className='pi-text-gray-700 dark:pi-text-gray-50 pi-w-4 pi-h-4'
+            aria-hidden='true'
           />
         </Button>
         <CustomThemedTooltip id='tooltip-close-alert' place='left' />

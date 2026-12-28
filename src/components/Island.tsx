@@ -26,6 +26,7 @@ import { ContactListView } from './ContactView/ContactListView'
 import StreamingAnswerView from './StreamingAnswerView'
 import { OperatorBusyView } from './OperatorBusyView'
 import { TranscriptionView } from './TranscriptionView'
+import { AlertToast } from './AlertToast/AlertToast'
 
 /**
  * Provides the Island logic
@@ -43,7 +44,8 @@ export const Island: FC<IslandProps> = ({ showAlways, uaType, urlParamWithEvent 
   }))
 
   // Get activeAlertsCount from island store
-  const { activeAlertsCount } = useSelector((state: RootState) => state.alerts.status)
+  const { activeAlertsCount, presentation } = useSelector((state: RootState) => state.alerts.status)
+  const alertsOpenIsland = activeAlertsCount > 0 && presentation !== 'toast'
 
   // Get audioPlayerLoop value from player store
   const { audioPlayerLoop } = useSelector((state: RootState) => state.player)
@@ -117,68 +119,72 @@ export const Island: FC<IslandProps> = ({ showAlways, uaType, urlParamWithEvent 
     })
   }
 
+  const isIslandVisible =
+    (incoming ||
+      outgoing ||
+      accepted ||
+      showAlways ||
+      alertsOpenIsland ||
+      view === 'player' ||
+      view === 'recorder' ||
+      view === 'physicalPhoneRecorder' ||
+      (view === 'waitingConference' && isActive) ||
+      (view === 'transfer' && isActive) ||
+      (view === 'settings' && isActive) ||
+      (view === 'operatorBusy' &&
+        ((uaType === 'mobile' && hasOnlineNethlink()) ||
+          (uaType === 'desktop' &&
+            (default_device?.type === 'webrtc' ||
+              (default_device?.type === undefined && !hasOnlineNethlink()) ||
+              (!hasOnlineNethlink() && default_device?.type === 'physical'))))) ||
+      (view === 'settings' && (previousView === 'recorder' || previousView === 'player'))) &&
+    !avoidToShow
+
   return (
     <div
       ref={islandContainerRef}
       className='pi-absolute pi-min-w-full pi-min-h-full pi-left-0 pi-top-0 pi-overflow-hidden pi-pointer-events-none pi-flex pi-items-center pi-justify-center pi-content-center pi-phone-island-container pi-z-1000'
     >
-      {(incoming ||
-        outgoing ||
-        accepted ||
-        showAlways ||
-        activeAlertsCount > 0 ||
-        view === 'player' ||
-        view === 'recorder' ||
-        view === 'physicalPhoneRecorder' ||
-        (view === 'waitingConference' && isActive) ||
-        (view === 'transfer' && isActive) ||
-        (view === 'settings' && isActive) ||
-        (view === 'operatorBusy' &&
-          ((uaType === 'mobile' && hasOnlineNethlink()) ||
-            (uaType === 'desktop' &&
-              (default_device?.type === 'webrtc' ||
-                (default_device?.type === undefined && !hasOnlineNethlink()) ||
-                (!hasOnlineNethlink() && default_device?.type === 'physical'))))) ||
-        (view === 'settings' && (previousView === 'recorder' || previousView === 'player'))) &&
-        !avoidToShow && (
-          <>
-            <IslandDrag islandContainerRef={islandContainerRef}>
-              {/* Add background call visibility logic */}
-              <BackCall isVisible={isBackCallActive()} />
-              <SideView isVisible={sideViewIsVisible} uaType={uaType} />
-              <TranscriptionView isVisible={transcriptionViewIsVisible} />
-              <IslandMotions>
-                {/* The views logic */}
-                <AlertGuard uaType={uaType}>
-                  {(() => {
-                    const views = {
-                      call: CallView ? <CallView /> : null,
-                      keypad: KeyboardView ? <KeyboardView /> : null,
-                      transfer: ContactListView ? <ContactListView /> : null,
-                      player: AudioPlayerView ? <AudioPlayerView /> : null,
-                      recorder: RecorderView ? <RecorderView /> : null,
-                      physicalPhoneRecorder: PhysicalRecorderView ? <PhysicalRecorderView /> : null,
-                      settings: SettingsView ? <SettingsView /> : null,
-                      video: VideoView ? <VideoView /> : null,
-                      switchDevice: SwitchDeviceView ? <SwitchDeviceView /> : null,
-                      waitingConference: WaitingConferenceView ? <WaitingConferenceView /> : null,
-                      streamingAnswer: StreamingAnswerView ? <StreamingAnswerView /> : null,
-                      operatorBusy: OperatorBusyView ? <OperatorBusyView /> : null,
-                    }
+      {presentation === 'toast' && <AlertToast uaType={uaType} islandVisible={!!isIslandVisible} />}
+      {isIslandVisible && (
+        <>
+          <IslandDrag islandContainerRef={islandContainerRef}>
+            {/* Add background call visibility logic */}
+            <BackCall isVisible={isBackCallActive()} />
+            <SideView isVisible={sideViewIsVisible} uaType={uaType} />
+            <TranscriptionView isVisible={transcriptionViewIsVisible} />
+            <IslandMotions>
+              {/* The views logic */}
+              <AlertGuard uaType={uaType}>
+                {(() => {
+                  const views = {
+                    call: CallView ? <CallView /> : null,
+                    keypad: KeyboardView ? <KeyboardView /> : null,
+                    transfer: ContactListView ? <ContactListView /> : null,
+                    player: AudioPlayerView ? <AudioPlayerView /> : null,
+                    recorder: RecorderView ? <RecorderView /> : null,
+                    physicalPhoneRecorder: PhysicalRecorderView ? <PhysicalRecorderView /> : null,
+                    settings: SettingsView ? <SettingsView /> : null,
+                    video: VideoView ? <VideoView /> : null,
+                    switchDevice: SwitchDeviceView ? <SwitchDeviceView /> : null,
+                    waitingConference: WaitingConferenceView ? <WaitingConferenceView /> : null,
+                    streamingAnswer: StreamingAnswerView ? <StreamingAnswerView /> : null,
+                    operatorBusy: OperatorBusyView ? <OperatorBusyView /> : null,
+                  }
 
-                    return currentView in views && views[currentView as keyof typeof views] ? (
-                      <ViewsTransition forView={currentView}>
-                        {views[currentView as keyof typeof views]}
-                      </ViewsTransition>
-                    ) : (
-                      <></>
-                    )
-                  })()}
-                </AlertGuard>
-              </IslandMotions>
-            </IslandDrag>
-          </>
-        )}
+                  return currentView in views && views[currentView as keyof typeof views] ? (
+                    <ViewsTransition forView={currentView}>
+                      {views[currentView as keyof typeof views]}
+                    </ViewsTransition>
+                  ) : (
+                    <></>
+                  )
+                })()}
+              </AlertGuard>
+            </IslandMotions>
+          </IslandDrag>
+        </>
+      )}
       <div className='pi-hidden'>
         <audio loop={audioPlayerLoop} ref={audioPlayer}></audio>
         <audio muted={true} ref={localAudio}></audio>
