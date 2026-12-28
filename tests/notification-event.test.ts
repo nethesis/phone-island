@@ -65,6 +65,20 @@ describe('notification center event', () => {
     })
   }
 
+  test('forwards preferences_updated, whose notification is null', () => {
+    const message = {
+      action: 'preferences_updated' as const,
+      alert: false,
+      notification: null,
+      unread_count: 3,
+    }
+
+    dispatchNotification(message)
+
+    assert.equal(details.length, 1)
+    assert.equal(details[0], message)
+  })
+
   test('ignores a missing or non-object payload', () => {
     for (const payload of [undefined, null, '', 'created', 0, 8, true]) {
       assert.doesNotThrow(() => dispatchNotification(payload as any))

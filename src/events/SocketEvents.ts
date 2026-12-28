@@ -22,14 +22,14 @@ export interface VideoCallStartedEvent {
 }
 
 export interface NotificationEventTypes {
-  action: 'created' | 'updated' | 'removed' | 'read_all' | 'cleared'
+  action: 'created' | 'updated' | 'removed' | 'read_all' | 'cleared' | 'preferences_updated'
   notification?: {
     id: number
     type: string
     data: Record<string, unknown>
     created_at: string
     read: boolean
-  }
+  } | null
   unread_count: number
   alert: boolean
 }

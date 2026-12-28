@@ -1685,14 +1685,15 @@ Forwards a notification center change received from the server. The payload is d
 ```
 
 **Parameters:**
-- `action`: One of `created`, `updated`, `removed`, `read_all` or `cleared`
-- `notification`: The affected notification, not present for `read_all` and `cleared`
+- `action`: One of `created`, `updated`, `removed`, `read_all`, `cleared` or `preferences_updated`
+- `notification`: The affected notification, not present for `read_all` and `cleared`, `null` for `preferences_updated`
 - `unread_count`: Number of unread notifications
 - `alert`: Alert flag set by the server
 
 **Usage Notes:**
 - This event is automatically dispatched when receiving the `notification` socket event
 - Events without an object payload are ignored
+- `preferences_updated` tells that the user saved the notification preferences from any client: read them again from the server
 
 #### `phone-island-server-disconnected`
 Indicates that server connection it's been disconnected
