@@ -53,4 +53,4 @@ export const getDisplayText = ({
 }
 
 export const getTextClassName = () =>
-  'pi-relative pi-block pi-max-w-full pi-font-medium pi-text-primaryNeutral dark:pi-text-primaryNeutralDark'
+  'pi:relative pi:block pi:max-w-full pi:font-medium pi:text-primaryNeutral pi:dark:text-primaryNeutralDark'

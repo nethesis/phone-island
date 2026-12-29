@@ -37,12 +37,12 @@ const DeviceIcon: FC = () => {
 
   return (
     <span
-      className='pi-inline-flex pi-flex-none pi-items-center pi-justify-center pi-h-5 pi-w-5 pi-text-iconPrimaryNeutral dark:pi-text-iconPrimaryNeutralDark'
+      className='pi:inline-flex pi:flex-none pi:items-center pi:justify-center pi:h-5 pi:w-5 pi:text-iconPrimaryNeutral pi:dark:text-iconPrimaryNeutralDark'
       data-tooltip-id={DEVICE_TOOLTIP_ID}
       data-tooltip-content={tooltipContent}
       aria-label={tooltipContent}
     >
-      <FontAwesomeIcon icon={device.icon} className='pi-h-5 pi-w-5' />
+      <FontAwesomeIcon icon={device.icon} className='pi:h-5 pi:w-5' />
     </span>
   )
 }

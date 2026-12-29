@@ -73,7 +73,7 @@ const TypewriterText: FC<{ text: string; isFinal: boolean; speed?: number }> = (
   }, [text, isFinal, speed])
 
   return (
-    <div className='pi-inline-flex pi-items-center pi-flex-wrap'>
+    <div className='pi:inline-flex pi:items-center pi:flex-wrap'>
       <span>{displayText}</span>
     </div>
   )
@@ -365,20 +365,20 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
 
   // Skeleton component for loading state
   const TranscriptionSkeleton: FC = () => (
-    <div className='pi-space-y-2 pi-animate-pulse'>
+    <div className='pi:[&>*+*]:mt-2 pi:animate-pulse'>
       {/* First shorter bar */}
-      <div className='pi-h-4 pi-bg-gray-200 dark:pi-bg-gray-700 pi-rounded pi-w-2/5'></div>
+      <div className='pi:h-4 pi:bg-gray-200 pi:dark:bg-gray-700 pi:rounded-sm pi:w-2/5'></div>
       {/* Second longer bar */}
-      <div className='pi-h-4 pi-bg-gray-200 dark:pi-bg-gray-700 pi-rounded pi-w-4/5'></div>
+      <div className='pi:h-4 pi:bg-gray-200 pi:dark:bg-gray-700 pi:rounded-sm pi:w-4/5'></div>
       {/* First shorter bar */}
-      <div className='pi-h-4 pi-bg-gray-200 dark:pi-bg-gray-700 pi-rounded pi-w-2/5'></div>
+      <div className='pi:h-4 pi:bg-gray-200 pi:dark:bg-gray-700 pi:rounded-sm pi:w-2/5'></div>
       {/* Third medium bar */}
-      <div className='pi-h-4 pi-bg-gray-200 dark:pi-bg-gray-700 pi-rounded pi-w-4/5'></div>
+      <div className='pi:h-4 pi:bg-gray-200 pi:dark:bg-gray-700 pi:rounded-sm pi:w-4/5'></div>
     </div>
   )
 
-  const containerClassName = `pi-absolute pi-w-full pi-bg-elevationL2 pi-flex pi-flex-col pi-text-iconWhite dark:pi-text-iconWhiteDark pi-left-0 -pi-z-10 pi-pointer-events-auto ${
-    view === 'settings' || actionsExpanded ? 'pi-top-[17rem]' : 'pi-top-[13rem]'
+  const containerClassName = `pi:absolute pi:w-full pi:bg-elevationL2 pi:flex pi:flex-col pi:text-iconWhite pi:dark:text-iconWhiteDark pi:left-0 pi:-z-10 pi:pointer-events-auto ${
+    view === 'settings' || actionsExpanded ? 'pi:top-[17rem]' : 'pi:top-[13rem]'
   }`
 
   return (
@@ -386,23 +386,23 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
       <AnimatePresence>
         {isVisible && (
           <motion.div className={containerClassName} style={STYLE_CONFIG} {...ANIMATION_CONFIG}>
-            <div className='pi-h-full pi-rounded-lg pi-overflow-hidden pi-bg-elevationL2 dark:pi-bg-elevationL2Dark pi-relative pi-flex pi-flex-col pi-border-2 pi-border-gray-100 dark:pi-border-gray-600 pi-shadow-lg'>
+            <div className='pi:h-full pi:rounded-lg pi:overflow-hidden pi:bg-elevationL2 pi:dark:bg-elevationL2Dark pi:relative pi:flex pi:flex-col pi:border-2 pi:border-gray-100 pi:dark:border-gray-600 pi:shadow-lg'>
               {/* Main Content Card */}
-              <div className='pi-flex-1 pi-pt-4 pi-px-4 pi-mt-8'>
-                <div className='pi-h-60 pi-bg-gray-100 dark:pi-bg-gray-800 pi-rounded-lg pi-border pi-border-gray-200 dark:pi-border-gray-700 pi-overflow-hidden pi-flex pi-flex-col'>
+              <div className='pi:flex-1 pi:pt-4 pi:px-4 pi:mt-8'>
+                <div className='pi:h-60 pi:bg-gray-100 pi:dark:bg-gray-800 pi:rounded-lg pi:border pi:border-gray-200 pi:dark:border-gray-700 pi:overflow-hidden pi:flex pi:flex-col'>
                   <AnimatePresence>
                     {hasNewContent && userScrolled && (
                       <motion.div
                         initial={{ opacity: 0, y: -10, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -10, scale: 0.9 }}
-                        className='pi-absolute pi-top-16 pi-left-0 pi-right-0 pi-flex pi-justify-center pi-z-20'
+                        className='pi:absolute pi:top-16 pi:left-0 pi:right-0 pi:flex pi:justify-center pi:z-20'
                       >
                         <button
                           onClick={scrollToBottom}
-                          className='pi-bg-phoneIslandActive dark:pi-bg-phoneIslandActiveDark hover:pi-bg-gray-500 dark:hover:pi-bg-gray-50 focus:pi-ring-emerald-500 dark:focus:pi-ring-emerald-300 pi-text-primaryInvert dark:pi-text-primaryInvertDark pi-px-4 pi-py-2 pi-rounded-full pi-text-sm pi-shadow-lg pi-flex pi-items-center pi-gap-2 pi-transition-all pi-duration-200 pi-border pi-backdrop-blur-sm'
+                          className='pi:bg-phoneIslandActive pi:dark:bg-phoneIslandActiveDark pi:hover:bg-gray-500 pi:dark:hover:bg-gray-50 pi:focus:ring-emerald-500 pi:dark:focus:ring-emerald-300 pi:text-primaryInvert pi:dark:text-primaryInvertDark pi:px-4 pi:py-2 pi:rounded-full pi:text-sm pi:shadow-lg pi:flex pi:items-center pi:gap-2 pi:transition-all pi:duration-200 pi:border pi:backdrop-blur-xs'
                         >
-                          <FontAwesomeIcon icon={faArrowDown} className='pi-w-4 pi-h-4' />
+                          <FontAwesomeIcon icon={faArrowDown} className='pi:w-4 pi:h-4' />
                           {unseenMessagesCount > 1
                             ? t('TranscriptionView.New messages')
                             : t('TranscriptionView.New message')}
@@ -414,19 +414,19 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
                   <div
                     ref={scrollContainerRef}
                     onScroll={handleScroll}
-                    className={`pi-flex-1 pi-p-4 ${
+                    className={`pi:flex-1 pi:p-4 ${
                       visibleMessages.length > 0
-                        ? 'pi-overflow-y-auto pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 pi-scrollbar-track-gray-200 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25'
-                        : 'pi-overflow-hidden'
+                        ? 'pi:overflow-y-auto pi:custom-scrollbar'
+                        : 'pi:overflow-hidden'
                     }`}
                   >
                     {visibleMessages.length === 0 ? (
                       <TranscriptionSkeleton />
                     ) : (
-                      <div className='pi-space-y-4'>
+                      <div className='pi:[&>*+*]:mt-4 pi:[&>*+*]:mb-0'>
                         {/* Show indicator if there are more messages than displayed */}
                         {allMessages.length > MAX_VISIBLE_MESSAGES && (
-                          <div className='pi-text-center pi-py-2 pi-text-xs pi-text-gray-500 dark:pi-text-gray-400 pi-border-b pi-border-gray-200 dark:pi-border-gray-700'>
+                          <div className='pi:text-center pi:py-2 pi:text-xs pi:text-gray-500 pi:dark:text-gray-400 pi:border-b pi:border-gray-200 pi:dark:border-gray-700'>
                             {t('TranscriptionView.Showing messages', {
                               visible: visibleMessages.length,
                               total: allMessages.length,
@@ -441,11 +441,11 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.3, layout: { duration: 0.25 } }}
-                            className='pi-mb-4'
+                            className='pi:mb-4'
                           >
                             {/* Speaker Name */}
-                            <div className='pi-mb-2'>
-                              <span className='pi-font-medium pi-text-xs pi-text-secondaryNeutral dark:pi-text-secondaryNeutralDark'>
+                            <div className='pi:mb-2'>
+                              <span className='pi:font-medium pi:text-xs pi:text-secondaryNeutral pi:dark:text-secondaryNeutralDark'>
                                 {isMyNumber(message.speakerNumber)
                                   ? t('Common.Me', 'Me')
                                   : message.speaker}
@@ -454,14 +454,14 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
 
                             {/* Message Bubble with Background */}
                             <div
-                              className={`pi-relative pi-p-3 pi-rounded-lg pi-text-xs pi-font-regular ${
+                              className={`pi:relative pi:p-3 pi:rounded-lg pi:text-xs pi-font-regular ${
                                 isMyNumber(message.speakerNumber)
-                                  ? 'pi-text-gray-800 dark:pi-text-gray-100 pi-bg-gray-200 dark:pi-bg-gray-600'
-                                  : 'pi-text-indigo-800 dark:pi-text-indigo-100 pi-bg-indigo-100 dark:pi-bg-indigo-700'
+                                  ? 'pi:text-gray-800 pi:dark:text-gray-100 pi:bg-gray-200 pi:dark:bg-gray-600'
+                                  : 'pi:text-indigo-800 pi:dark:text-indigo-100 pi:bg-indigo-100 pi:dark:bg-indigo-700'
                               }`}
                             >
-                              <div className='pi-flex pi-items-start pi-justify-between pi-gap-3'>
-                                <div className='pi-flex-1'>
+                              <div className='pi:flex pi:items-start pi:justify-between pi:gap-3'>
+                                <div className='pi:flex-1'>
                                   <TypewriterText
                                     text={message.text}
                                     isFinal={message.isFinal}
@@ -470,10 +470,10 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
                                 </div>
                                 {/* Timestamp on the right */}
                                 <div
-                                  className={`pi-flex-shrink-0 pi-mt-1 pi-text-xs pi-font-regular ${
+                                  className={`pi:shrink-0 pi:mt-1 pi:text-xs pi-font-regular ${
                                     isMyNumber(message.speakerNumber)
-                                      ? 'pi-text-gray-800 dark:pi-text-gray-100 pi-bg-gray-200 dark:pi-bg-gray-600'
-                                      : 'pi-text-indigo-800 dark:pi-text-indigo-100 pi-bg-indigo-100 dark:pi-bg-indigo-700'
+                                      ? 'pi:text-gray-800 pi:dark:text-gray-100 pi:bg-gray-200 pi:dark:bg-gray-600'
+                                      : 'pi:text-indigo-800 pi:dark:text-indigo-100 pi:bg-indigo-100 pi:dark:bg-indigo-700'
                                   }`}
                                 >
                                   {formatTimestamp(message.timestamp)}
@@ -486,24 +486,24 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className='pi-mt-1 pi-ml-3 pi-flex pi-items-center pi-gap-1'
+                                className='pi:mt-1 pi:ml-3 pi:flex pi:items-center pi:gap-1'
                               >
-                                <span className='pi-text-xs pi-text-gray-400 dark:pi-text-gray-500 pi-italic'>
+                                <span className='pi:text-xs pi:text-gray-400 pi:dark:text-gray-500 pi:italic'>
                                   {t('TranscriptionView.Is speaking', '')}
                                 </span>
-                                <div className='pi-inline-flex pi-items-center pi-gap-1'>
+                                <div className='pi:inline-flex pi:items-center pi:gap-1'>
                                   <motion.div
-                                    className='pi-w-1 pi-h-1 pi-bg-gray-400 dark:pi-bg-gray-500 pi-rounded-full'
+                                    className='pi:w-1 pi:h-1 pi:bg-gray-400 pi:dark:bg-gray-500 pi:rounded-full'
                                     animate={{ opacity: [0.3, 1, 0.3] }}
                                     transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
                                   />
                                   <motion.div
-                                    className='pi-w-1 pi-h-1 pi-bg-gray-400 dark:pi-bg-gray-500 pi-rounded-full'
+                                    className='pi:w-1 pi:h-1 pi:bg-gray-400 pi:dark:bg-gray-500 pi:rounded-full'
                                     animate={{ opacity: [0.3, 1, 0.3] }}
                                     transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
                                   />
                                   <motion.div
-                                    className='pi-w-1 pi-h-1 pi-bg-gray-400 dark:pi-bg-gray-500 pi-rounded-full'
+                                    className='pi:w-1 pi:h-1 pi:bg-gray-400 pi:dark:bg-gray-500 pi:rounded-full'
                                     animate={{ opacity: [0.3, 1, 0.3] }}
                                     transition={{ duration: 1.5, repeat: Infinity, delay: 0.4 }}
                                   />
@@ -512,7 +512,7 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
                             )}
                           </motion.div>
                         ))}
-                        <div ref={messagesEndRef} className='pi-pb-4' />
+                        <div ref={messagesEndRef} className='pi:pb-4' />
                       </div>
                     )}
                   </div>
@@ -520,12 +520,12 @@ const TranscriptionView: FC<TranscriptionViewProps> = memo(({ isVisible }) => {
               </div>
 
               {/* Footer with Close Button */}
-              <div className='pi-flex pi-items-center pi-justify-center pi-py-2'>
+              <div className='pi:flex pi:items-center pi:justify-center pi:py-2'>
                 <button
                   onClick={() => eventDispatch('phone-island-transcription-close', {})}
-                  className='pi-bg-transparent dark:enabled:hover:pi-bg-gray-700/30 enabled:hover:pi-bg-gray-300/70 focus:pi-ring-offset-gray-200 dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-text-secondaryNeutral pi-outline-none pi-border-transparent dark:pi-text-secondaryNeutralDark pi-h-12 pi-w-24 pi-rounded-fullpi-px-4 pi-py-2 pi-rounded-full pi-text-lg  pi-flex pi-items-center pi-gap-2 pi-transition-all pi-duration-200 pi-border pi-backdrop-blur-sm'
+                  className='pi:bg-transparent pi:dark:enabled:hover:bg-gray-700/30 pi:enabled:hover:bg-gray-300/70 pi:focus:ring-offset-gray-200 pi:dark:focus:ring-gray-500 pi:focus:ring-gray-400 pi:text-secondaryNeutral pi:outline-hidden pi:border-transparent pi:dark:text-secondaryNeutralDark pi:h-12 pi:w-24 pi-rounded-fullpi-px-4 pi:py-2 pi:rounded-full pi:text-lg  pi:flex pi:items-center pi:gap-2 pi:transition-all pi:duration-200 pi:border pi:backdrop-blur-xs'
                 >
-                  <FontAwesomeIcon icon={faAngleUp} className='pi-w-4 pi-h-4 pi-ml-1' />
+                  <FontAwesomeIcon icon={faAngleUp} className='pi:w-4 pi:h-4 pi:ml-1' />
                   {t('Common.Close')}
                 </button>
               </div>

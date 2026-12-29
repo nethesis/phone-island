@@ -55,7 +55,7 @@ const ActionButton: React.FC<ActionButtonProps> = React.memo(
       data-tooltip-id={tooltipId}
       data-tooltip-content={tooltipContent}
     >
-      <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={active ? activeIcon : icon} />
+      <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={active ? activeIcon : icon} />
     </Button>
   ),
 )
@@ -252,14 +252,14 @@ const Actions: FC = () => {
       (isActive && !isOwnerOfConference)
     ) {
       if (intrudeListenStatus.isIntrude) {
-        return 'pi-mb-6 pi-grid pi-grid-cols-1 pi-auto-cols-max pi-gap-y-5 pi-justify-items-center pi-place-items-center pi-justify-center'
+        return 'pi:mb-6 pi:grid pi:grid-cols-1 pi:auto-cols-max pi:gap-y-5 pi:justify-items-center pi:place-items-center pi:justify-center'
       }
       if (isActive && !isOwnerOfConference) {
-        return 'pi-flex pi-items-center pi-justify-center pi-gap-4'
+        return 'pi:flex pi:items-center pi:justify-center pi:gap-4'
       }
-      return 'pi-hidden'
+      return 'pi:hidden'
     }
-    return 'pi-grid pi-grid-cols-4 pi-auto-cols-max pi-gap-y-5 pi-justify-items-center pi-place-items-center pi-justify-center'
+    return 'pi:grid pi:grid-cols-4 pi:auto-cols-max pi:gap-y-5 pi:justify-items-center pi:place-items-center pi:justify-center'
   }, [intrudeListenStatus, isActive, isOwnerOfConference])
 
   return (
@@ -298,7 +298,7 @@ const Actions: FC = () => {
             data-tooltip-content={actionsExpanded ? t('Tooltip.Collapse') : t('Tooltip.Expand')}
           >
             <FontAwesomeIcon
-              className='pi-h-6 pi-w-6'
+              className='pi:h-6 pi:w-6'
               icon={actionsExpanded ? faAngleUp : faAngleDown}
             />
           </Button>
@@ -307,7 +307,7 @@ const Actions: FC = () => {
 
       {/* Actions expanded section */}
       {actionsExpanded && (
-        <div className='pi-grid pi-grid-cols-4 pi-auto-cols-max pi-gap-y-5 pi-justify-items-center pi-place-items-center pi-justify-center'>
+        <div className='pi:grid pi:grid-cols-4 pi:auto-cols-max pi:gap-y-5 pi:justify-items-center pi:place-items-center pi:justify-center'>
           <ActionButton
             active={view === 'keypad'}
             onClick={openKeypad}
@@ -334,7 +334,7 @@ const Actions: FC = () => {
                 isActive ? t('Tooltip.Conference') || '' : t('Tooltip.Add user to conference') || ''
               }
             >
-              <FontAwesomeIcon icon={isActive ? faPlus : faUserPlus} className='pi-h-6 pi-w-6' />
+              <FontAwesomeIcon icon={isActive ? faPlus : faUserPlus} className='pi:h-6 pi:w-6' />
             </Button>
           )}
 
@@ -345,7 +345,7 @@ const Actions: FC = () => {
             data-tooltip-content={t('Tooltip.Other actions') || ''}
           >
             <FontAwesomeIcon
-              className='pi-h-6 pi-w-6'
+              className='pi:h-6 pi:w-6'
               icon={sideViewIsVisible ? faClose : faOpen}
             />
           </Button>

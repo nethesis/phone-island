@@ -30,12 +30,12 @@ export const Avatar: FC<AvatarProps> = ({ type }) => {
     <motion.div
       animate={isOpen ? 'open' : 'closed'}
       variants={animationVariants}
-      className='pi-w-12 pi-h-12 pi-bg-secondaryNeutral dark:pi-bg-secondaryNeutralDark pi-rounded-xl pi-flex pi-items-center pi-justify-center pi-flex-shrink-0 pi-flex-grow-0'
+      className='pi:w-12 pi:h-12 pi:bg-secondaryNeutral pi:dark:bg-secondaryNeutralDark pi:rounded-xl pi:flex pi:items-center pi:justify-center pi:shrink-0 pi:grow-0'
     >
       <FontAwesomeIcon
         size={isOpen ? '2xl' : 'lg'}
         icon={icon}
-        className='pi-text-gray-50 dark:pi-text-gray-50'
+        className='pi:text-gray-50 pi:dark:text-gray-50'
       />
     </motion.div>
   )

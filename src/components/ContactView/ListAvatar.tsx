@@ -23,7 +23,7 @@ const ListAvatar: FC<ListAvatarProps> = ({ username, status, placeHolderIcon, ..
         }),
       }}
       data-stop-propagation={true}
-      className={`pi-w-12 pi-h-12 pi-rounded-full pi-bg-gray-500 pi-flex-shrink-0 pi-relative`}
+      className={`pi:w-12 pi:h-12 pi:rounded-full pi:bg-gray-500 pi:shrink-0 pi:relative`}
       {...props}
     >
       {hasValidAvatar ? (
@@ -34,18 +34,18 @@ const ListAvatar: FC<ListAvatarProps> = ({ username, status, placeHolderIcon, ..
             backgroundSize: 'contain',
           }}
           data-stop-propagation={true}
-          className={`pi-w-12 pi-h-12 pi-rounded-full pi-bg-gray-500 pi-flex-shrink-0 pi-relative`}
+          className={`pi:w-12 pi:h-12 pi:rounded-full pi:bg-gray-500 pi:shrink-0 pi:relative`}
           {...props}
         >
           <StatusBullet status={status} />
         </div>
       ) : (
         <div
-          className={`pi-w-12 pi-h-12 pi-rounded-full pi-bg-gray-700 dark:pi-bg-gray-200 pi-flex-shrink-0 pi-relative pi-transition`}
+          className={`pi:w-12 pi:h-12 pi:rounded-full pi:bg-gray-700 pi:dark:bg-gray-200 pi:shrink-0 pi:relative pi:transition`}
           {...props}
         >
-          <div className='pi-text-white dark:pi-text-gray-950 pi-w-full pi-h-full pi-fill-white pi-flex pi-justify-center pi-items-center'>
-            <FontAwesomeIcon icon={placeHolderIcon} className='pi-h-6 pi-w-6' aria-hidden='true' />
+          <div className='pi:text-white pi:dark:text-gray-950 pi:w-full pi:h-full pi:fill-white pi:flex pi:justify-center pi:items-center'>
+            <FontAwesomeIcon icon={placeHolderIcon} className='pi:h-6 pi:w-6' aria-hidden='true' />
             {status && <StatusBullet status={status} />}
           </div>
         </div>

@@ -54,42 +54,42 @@ export const SelectContactNumberView: FC<SelectContactNumberViewProps> = ({ cont
 
   return (
     <>
-      <div className='pi-relative pi-flex pi-flex-col'>
+      <div className='pi:relative pi:flex pi:flex-col'>
         {/* Top section */}
-        <div className='pi-relative pi-z-50'>
-          <div className='pi-flex pi-items-center pi-gap-2 pi-text-gray-900 dark:pi-text-gray-50'>
+        <div className='pi:relative pi:z-50'>
+          <div className='pi:flex pi:items-center pi:gap-2 pi:text-gray-900 pi:dark:text-gray-50'>
             <Button
               onClick={() => dispatch.island.setContactListView('main')}
               variant='transparent'
               data-tooltip-id='tooltip-back-to-transfer-results'
               data-tooltip-content={t('Common.Back') || ''}
             >
-              <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faArrowLeft} />
+              <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faArrowLeft} />
             </Button>
-            <h1 className='pi-text-lg pi-font-medium pi-leading-7'>
+            <h1 className='pi:text-lg pi:font-medium pi:leading-7'>
               {contact?.displayName || '-'}
             </h1>
           </div>
         </div>
-        <div className='pi-z-30 pi-h-6 pi-pointer-events-none pi-bg-transparent pi-mt-7 pi-pr-4'></div>
-        <div style={{ marginTop: '-22px' }} className='pi-flex pi-flex-col pi-gap-7'>
+        <div className='pi:z-30 pi:h-6 pi:pointer-events-none pi:bg-transparent pi:mt-7 pi:pr-4'></div>
+        <div style={{ marginTop: '-22px' }} className='pi:flex pi:flex-col pi:gap-7'>
           {/* List section */}
           <div
             style={{ height: '17rem' }}
-            className='pi-relative pi-w-full pi-flex pi-flex-col pi-gap-1 pi-overflow-y-auto pi-overflow-x-hidden pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25'
+            className='pi:relative pi:w-full pi:flex pi:flex-col pi:gap-1 pi:overflow-y-auto pi:overflow-x-hidden pi:custom-scrollbar'
           >
             {/* Phone numbers of phonebook contact */}
             {phoneNumbers.map((phoneNumber, i) => (
               <div
                 key={i}
-                className='pi-flex pi-items-center pi-w-full pi-justify-between pi-px-3 pi-py-1 pi-rounded-md hover:pi-bg-gray-200 hover:dark:pi-bg-gray-800'
+                className='pi:flex pi:items-center pi:w-full pi:justify-between pi:px-3 pi:py-1 pi:rounded-md pi:hover:bg-gray-200 pi:hover:dark:bg-gray-800'
               >
-                <div className='pi-flex pi-items-center pi-gap-4'>
-                  <div className='pi-relative pi-block pi-shrink-0 pi-h-12 pi-w-12 pi-text-base pi-bg-gray-700 dark:pi-bg-gray-200 pi-rounded-full'>
-                    <div className='pi-text-white dark:pi-text-gray-950 pi-w-full pi-h-full pi-fill-white pi-flex pi-justify-center pi-items-center'>
+                <div className='pi:flex pi:items-center pi:gap-4'>
+                  <div className='pi:relative pi:block pi:shrink-0 pi:h-12 pi:w-12 pi:text-base pi:bg-gray-700 pi:dark:bg-gray-200 pi:rounded-full'>
+                    <div className='pi:text-white pi:dark:text-gray-950 pi:w-full pi:h-full pi:fill-white pi:flex pi:justify-center pi:items-center'>
                       <FontAwesomeIcon
                         icon={getPhoneIcon(phoneNumber.type)}
-                        className='pi-h-6 pi-w-6'
+                        className='pi:h-6 pi:w-6'
                         aria-hidden='true'
                       />
                     </div>
@@ -98,16 +98,16 @@ export const SelectContactNumberView: FC<SelectContactNumberViewProps> = ({ cont
                     <div
                       style={{ maxWidth: '196px' }}
                       data-stop-propagation={true}
-                      className='pi-h-fit pi-truncate pi-text-sm pi-font-medium'
+                      className='pi:h-fit pi:truncate pi:text-sm pi:font-medium'
                     >
                       {t(`Phone.${phoneNumber.type}`)}
                     </div>
-                    <div className='pi-text-sm pi-text-gray-700 dark:pi-text-gray-300'>
+                    <div className='pi:text-sm pi:text-gray-700 pi:dark:text-gray-300'>
                       {phoneNumber.number}
                     </div>
                   </div>
                 </div>
-                <div className='pi-flex pi-gap-3.5'>
+                <div className='pi:flex pi:gap-3.5'>
                   <Button
                     onClick={() => clickTransferOrConference(phoneNumber.number, dispatch)}
                     variant='green'
@@ -118,7 +118,7 @@ export const SelectContactNumberView: FC<SelectContactNumberViewProps> = ({ cont
                         : t('Tooltip.Transfer call')
                     }
                   >
-                    <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faPhone} />
+                    <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faPhone} />
                   </Button>
                 </div>
               </div>
@@ -127,7 +127,7 @@ export const SelectContactNumberView: FC<SelectContactNumberViewProps> = ({ cont
         </div>
       </div>
       <CustomThemedTooltip id={`tooltip-back-to-transfer-results`} place='right' />
-      <CustomThemedTooltip className='pi-z-1000' id='transfer-list-tooltip-left' place='left' />
+      <CustomThemedTooltip className='pi:z-1000' id='transfer-list-tooltip-left' place='left' />
     </>
   )
 }

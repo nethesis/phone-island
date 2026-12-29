@@ -1,0 +1,158 @@
+/* Copyright (C) 2026 Nethesis S.r.l. */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(pi);
+@import './palette.css' layer(theme);
+
+@source '../**/*.{js,jsx,ts,tsx}';
+@source inline('pi:border-4 pi:rounded-2xl pi:p-4 pi:flex pi:gap-5 pi:items-center pi:border-red-600 pi:border-orange-600 pi:border-green-600 pi:text-green-500 pi:bg-green-400 pi:h-[624px] pi:w-[780px] pi:h-[524px]');
+
+@custom-variant dark (&:where(.pi-dark, .pi-dark *));
+@custom-variant hover (&:hover);
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --default-ring-width: 3px;
+  --default-ring-color: rgb(59 130 246 / 0.5);
+
+  --color-focusRing: rgb(var(--pi-focus-ring, 16 185 129));
+  --color-focusRingDark: rgb(var(--pi-focus-ring-dark, 110 231 183));
+
+  --color-primaryNeutral: #111827;
+  --color-primaryNeutralDark: #f9fafb;
+  --color-primaryInvert: #f9fafb;
+  --color-primaryInvertDark: #111827;
+  --color-secondaryNeutral: #374151;
+  --color-secondaryNeutralDark: #e5e7eb;
+  --color-tertiaryNeutral: #4b5563;
+  --color-tertiaryNeutralDark: #d1d5db;
+  --color-surfaceBackground: #f9fafb;
+  --color-surfaceBackgroundDark: #030712;
+  --color-surfaceSidebar: #374151;
+  --color-surfaceSidebarDark: #374151;
+  --color-surfaceSidebarHover: #4b5563;
+  --color-surfaceSidebarHoverDark: #4b5563;
+  --color-elevationL2: #f3f4f6;
+  --color-elevationL2Dark: #1f2937;
+  --color-phoneIslandActive: #374151;
+  --color-phoneIslandActiveDark: #d1d5db;
+  --color-phoneIslandHover: #1f2937;
+  --color-phoneIslandHoverDark: #f9fafb;
+  --color-phoneIslandCall: #15803d;
+  --color-phoneIslandCallDark: #22c55e;
+  --color-phoneIslandCallHover: #166534;
+  --color-phoneIslandCallHoverDark: #86efac;
+  --color-phoneIslandClose: #b91c1c;
+  --color-phoneIslandCloseDark: #ef4444;
+  --color-phoneIslandCloseHover: #991b1b;
+  --color-phoneIslandCloseHoverDark: #fca5a5;
+  --color-iconWhite: #ffffff;
+  --color-iconWhiteDark: #ffffff;
+  --color-iconPrimaryNeutral: #111827;
+  --color-iconPrimaryNeutralDark: #f9fafb;
+  --color-iconPrimaryInvert: #f9fafb;
+  --color-iconPrimaryInvertDark: #111827;
+  --color-iconSecondary: #4338ca;
+  --color-iconSecondaryDark: #6366f1;
+
+  --animate-animated-text: 3s linear 0s infinite alternate pi-move;
+  --animate-scroll-text: pi-scroll 10s linear infinite;
+  --animate-custom-ping: pi-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-ping: pi-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: pi-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin: pi-spin 1s linear infinite;
+
+  @keyframes pi-move {
+    0%,
+    25% {
+      transform: translateX(0%);
+      left: 0%;
+    }
+    75%,
+    100% {
+      transform: translateX(-100%);
+      left: 100%;
+    }
+  }
+
+  @keyframes pi-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes pi-ping {
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pi-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes pi-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@utility custom-scrollbar {
+  --scrollbar-thumb: var(--pi-color-gray-400);
+  --scrollbar-track: var(--pi-color-gray-200);
+
+  @variant dark {
+    --scrollbar-track: var(--pi-color-gray-900);
+  }
+  &::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+@utility hidden-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  @supports (-moz-appearance: none) {
+    scrollbar-width: none;
+  }
+}

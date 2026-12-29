@@ -29,9 +29,9 @@ export const SideViewButton: FC<SideViewButtonProps> = memo(({
       data-tooltip-id={tooltipId}
       data-tooltip-content={tooltipContent}
       disabled={disabled}
-      className={disabled ? 'pi-cursor-auto' : ''}
+      className={disabled ? 'pi:cursor-auto' : ''}
     >
-      <FontAwesomeIcon icon={icon} className='pi-h-5 pi-w-5' />
+      <FontAwesomeIcon icon={icon} className='pi:h-5 pi:w-5' />
     </Button>
   )
 })

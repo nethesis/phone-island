@@ -49,7 +49,7 @@ export const TransferActions: FC<TransferActionsProps> = () => {
 
   return (
     <>
-      <div className='pi-grid pi-grid-cols-3 pi-auto-cols-max pi-gap-y-5 pi-justify-items-center pi-place-items-center pi-justify-center'>
+      <div className='pi:grid pi:grid-cols-3 pi:auto-cols-max pi:gap-y-5 pi:justify-items-center pi:place-items-center pi:justify-center'>
         <div></div>
         <Button
           onClick={switchTransfer}
@@ -57,11 +57,11 @@ export const TransferActions: FC<TransferActionsProps> = () => {
           data-tooltip-id='transfer-actions-tooltip'
           data-tooltip-content={t('Tooltip.Switch call') || ''}
         >
-          <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faArrowsRepeat} />
+          <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faArrowsRepeat} />
         </Button>
         <div></div>
       </div>
-      <CustomThemedTooltip className='pi-z-1000' id='transfer-actions-tooltip' place='bottom' />
+      <CustomThemedTooltip className='pi:z-1000' id='transfer-actions-tooltip' place='bottom' />
     </>
   )
 }

@@ -53,7 +53,7 @@ const AvatarGroup: FC<AvatarGroupProps> = ({ usersList, maxAvatars = 5 }) => {
   }
 
   return (
-    <div className='pi-flex pi-items-center pi-overflow-hidden pi--space-x-1'>
+    <div className='pi:flex pi:items-center pi:overflow-hidden pi:[&>*+*]:-ml-1'>
       {displayUsers.map((user: any, index) => {
         const username = user?.extenId || user?.id
         const avatarUrl = getAvatarUrl(username)
@@ -62,11 +62,11 @@ const AvatarGroup: FC<AvatarGroupProps> = ({ usersList, maxAvatars = 5 }) => {
         return (
           <div
             key={index}
-            className='pi-inline-flex pi-items-center pi-justify-center pi-w-6 pi-h-6 pi-rounded-full pi-ring-2 pi-bg-gray-200 pi-ring-gray-700'
+            className='pi:inline-flex pi:items-center pi:justify-center pi:w-6 pi:h-6 pi:rounded-full pi:ring-2 pi:bg-gray-200 pi:ring-gray-700'
           >
             {avatarUrl ? (
               <div
-                className='pi-rounded-full pi-w-6 pi-h-6'
+                className='pi:rounded-full pi:w-6 pi:h-6'
                 style={{
                   backgroundImage: `url(${avatarUrl})`,
                   backgroundRepeat: 'no-repeat',
@@ -77,15 +77,15 @@ const AvatarGroup: FC<AvatarGroupProps> = ({ usersList, maxAvatars = 5 }) => {
                 }}
               />
             ) : (
-              <span className='pi-text-xs pi-font-medium pi-text-gray-900'>{initials}</span>
+              <span className='pi:text-xs pi:font-medium pi:text-gray-900'>{initials}</span>
             )}
           </div>
         )
       })}
 
       {totalUsers > maxAvatars && (
-        <span className='pi-inline-flex pi-items-center pi-justify-center pi-w-6 pi-h-6 pi-rounded-full pi-bg-gray-200 pi-ring-2 pi-ring-gray-700'>
-          <FontAwesomeIcon icon={faPlus} className='pi-text-xs pi-text-gray-900' />
+        <span className='pi:inline-flex pi:items-center pi:justify-center pi:w-6 pi:h-6 pi:rounded-full pi:bg-gray-200 pi:ring-2 pi:ring-gray-700'>
+          <FontAwesomeIcon icon={faPlus} className='pi:text-xs pi:text-gray-900' />
         </span>
       )}
     </div>

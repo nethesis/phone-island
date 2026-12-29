@@ -28,29 +28,29 @@ export const Button: FC<ButtonProps> = ({
   ...props
 }) => {
   const classes = {
-    base: 'pi-flex pi-content-center pi-items-center pi-justify-center pi-tracking-wide pi-duration-200 pi-transform pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-z-20 focus-visible:pi-ring-offset-2 disabled:pi-opacity-40 disabled:pi-cursor-not-allowed pi-border pi-border-transparent focus:pi-ring-offset-white dark:focus:pi-ring-offset-black pi-text-sm pi-leading-4 pi-col-start-auto pi-transition-color pi-shrink-0',
+    base: 'pi:flex pi:content-center pi:items-center pi:justify-center pi:tracking-wide pi:duration-200 pi:translate-x-0 pi:outline-hidden pi:focus-visible:ring-2 pi:focus-visible:z-20 pi:focus-visible:ring-offset-2 pi:disabled:opacity-40 pi:disabled:cursor-not-allowed pi:border pi:border-transparent pi:focus:ring-offset-white pi:dark:focus:ring-offset-black pi:text-sm pi:leading-4 pi:col-start-auto pi-transition-color pi:shrink-0',
     variant: {
-      red: 'pi-bg-phoneIslandClose dark:pi-bg-phoneIslandCloseDark hover:pi-bg-phoneIslandCloseHover dark:hover:pi-bg-phoneIslandCloseHoverDark focus:pi-ring-emerald-500 dark:focus:ring-emerald-300 pi-text-white dark:pi-text-gray-950 pi-h-12 pi-w-12 pi-rounded-full',
+      red: 'pi:bg-phoneIslandClose pi:dark:bg-phoneIslandCloseDark pi:hover:bg-phoneIslandCloseHover pi:dark:hover:bg-phoneIslandCloseHoverDark pi:focus:ring-emerald-500 dark:focus:ring-emerald-300 pi:text-white pi:dark:text-gray-950 pi:h-12 pi:w-12 pi:rounded-full',
       green:
-        'pi-bg-phoneIslandCall dark:pi-bg-phoneIslandCallDark hover:pi-bg-phoneIslandCallHover dark:hover:pi-bg-phoneIslandCallHoverDark focus:pi-ring-green-500 focus:dark:pi-ring-200 pi-text-white dark:pi-text-gray-950 pi-h-12 pi-w-12 pi-rounded-full',
+        'pi:bg-phoneIslandCall pi:dark:bg-phoneIslandCallDark pi:hover:bg-phoneIslandCallHover pi:dark:hover:bg-phoneIslandCallHoverDark pi:focus:ring-green-500 focus:dark:pi-ring-200 pi:text-white pi:dark:text-gray-950 pi:h-12 pi:w-12 pi:rounded-full',
       default:
-        'pi-bg-phoneIslandActive dark:pi-bg-phoneIslandActiveDark hover:pi-bg-gray-500 dark:hover:pi-bg-gray-50 focus:pi-ring-emerald-500 dark:focus:pi-ring-emerald-300 pi-text-primaryInvert dark:pi-text-primaryInvertDark pi-h-12 pi-w-12 pi-rounded-full',
+        'pi:bg-phoneIslandActive pi:dark:bg-phoneIslandActiveDark pi:hover:bg-gray-500 pi:dark:hover:bg-gray-50 pi:focus:ring-emerald-500 pi:dark:focus:ring-emerald-300 pi:text-primaryInvert pi:dark:text-primaryInvertDark pi:h-12 pi:w-12 pi:rounded-full',
       neutral:
-        'pi-bg-transparent enabled:hover:pi-bg-gray-500 enabled:hover:pi-border-gray-500 pi-border pi-border-gray-700 focus-visible:pi-ring-0 pi-h-12 pi-w-12 pi-rounded-full',
+        'pi:bg-transparent pi:enabled:hover:bg-gray-500 pi:enabled:hover:border-gray-500 pi:border pi:border-gray-700 pi:focus-visible:ring-0 pi:h-12 pi:w-12 pi:rounded-full',
       transparent:
-        'pi-bg-transparent dark:enabled:hover:pi-bg-gray-700/30 enabled:hover:pi-bg-gray-300/70 focus:pi-ring-offset-gray-200 dark:focus:pi-ring-gray-500 dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-text-secondaryNeutral dark:pi-text-secondaryNeutralDark pi-h-12 pi-w-12 pi-rounded-full',
+        'pi:bg-transparent pi:dark:enabled:hover:bg-gray-700/30 pi:enabled:hover:bg-gray-300/70 pi:focus:ring-offset-gray-200 pi:dark:focus:ring-gray-500 pi:dark:focus:ring-gray-500 pi:focus:ring-gray-400 pi:text-secondaryNeutral pi:dark:text-secondaryNeutralDark pi:h-12 pi:w-12 pi:rounded-full',
       transparentSideView:
-        'pi-bg-transparent dark:enabled:hover:pi-bg-gray-600 enabled:hover:pi-bg-gray-600 focus:pi-ring-offset-gray-200 dark:focus:pi-ring-gray-500 dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-h-8 pi-w-8 pi-rounded pi-text-iconWhite dark:pi-text-iconWhiteDark',
+        'pi:bg-transparent pi:dark:enabled:hover:bg-gray-600 pi:enabled:hover:bg-gray-600 pi:focus:ring-offset-gray-200 pi:dark:focus:ring-gray-500 pi:dark:focus:ring-gray-500 pi:focus:ring-gray-400 pi:h-8 pi:w-8 pi:rounded-sm pi:text-iconWhite pi:dark:text-iconWhiteDark',
       transparentSettings:
-        'pi-bg-transparent dark:hover:pi-bg-gray-600 hover:pi-bg-gray-300 focus:pi-ring-offset-gray-200 dark:focus:pi-ring-gray-500 dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 dark:pi-text-white pi-h-8 pi-w-8 pi-rounded',
-      gray: 'dark:pi-bg-gray-300 pi-bg-gray-700 hover:pi-bg-gray-800 dark:hover:pi-bg-gray-50 focus:pi-ring-gray-500 dark:focus:ring-gray-300 pi-text-gray-50 dark:pi-text-gray-900 pi-rounded-full pi-py-4 pi-px-4 pi-max-w-56',
+        'pi:bg-transparent pi:dark:hover:bg-gray-600 pi:hover:bg-gray-300 pi:focus:ring-offset-gray-200 pi:dark:focus:ring-gray-500 pi:dark:focus:ring-gray-500 pi:focus:ring-gray-400 pi:dark:text-white pi:h-8 pi:w-8 pi:rounded-sm',
+      gray: 'pi:dark:bg-gray-300 pi:bg-gray-700 pi:hover:bg-gray-800 pi:dark:hover:bg-gray-50 pi:focus:ring-gray-500 dark:focus:ring-gray-300 pi:text-gray-50 pi:dark:text-gray-900 pi:rounded-full pi:py-4 pi:px-4 pi:max-w-56',
     },
     background: {
       base: {
-        default: 'pi-bg-gray-700 dark:pi-bg-gray-300',
+        default: 'pi:bg-gray-700 pi:dark:bg-gray-300',
       },
       active: {
-        default: 'pi-bg-gray-500 dark:pi-bg-gray-50',
+        default: 'pi:bg-gray-500 pi:dark:bg-gray-50',
       },
     },
   }
@@ -66,7 +66,7 @@ export const Button: FC<ButtonProps> = ({
           classes.base,
           variant && classes.variant[variant],
           className && className,
-          conference ? 'pi-font-medium' : 'pi-font-light',
+          conference ? 'pi:font-medium' : 'pi:font-light',
         )}
         {...props}
       >

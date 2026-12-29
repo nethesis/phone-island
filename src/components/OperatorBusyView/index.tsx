@@ -116,18 +116,18 @@ export const OperatorBusyView: FC<OperatorBusyViewProps> = () => {
 
   return (
     <>
-      <div className='pi-flex pi-items-center pi-justify-between pi-w-full'>
+      <div className='pi:flex pi:items-center pi:justify-between pi:w-full'>
         {/* Left side - Avatar and info */}
-        <div className='pi-flex pi-items-center pi-space-x-3'>
+        <div className='pi:flex pi:items-center pi:gap-3'>
           {/* Avatar */}
           <GenericAvatar avatarUrl={avatarUrl} size='open' showPulseEffect={false} />
 
           {/* Number and status */}
-          <div className='pi-flex pi-flex-col'>
-            <div className='pi-text-lg pi-font-medium pi-text-primaryNeutral dark:pi-text-primaryNeutralDark'>
+          <div className='pi:flex pi:flex-col'>
+            <div className='pi:text-lg pi:font-medium pi:text-primaryNeutral pi:dark:text-primaryNeutralDark'>
               {displayText}
             </div>
-            <div className='pi-text-sm pi-font-regular pi-text-primaryNeutral dark:pi-text-primaryNeutralDark'>
+            <div className='pi:text-sm pi-font-regular pi:text-primaryNeutral pi:dark:text-primaryNeutralDark'>
               {statusText}
             </div>
           </div>
@@ -137,14 +137,14 @@ export const OperatorBusyView: FC<OperatorBusyViewProps> = () => {
         <Button
           variant='default'
           onClick={handleClose}
-          className='pi-p-2'
+          className='pi:p-2'
           data-tooltip-id='tooltip-close-busy-call'
           data-tooltip-content={t('Tooltip.Close') || 'Close'}
         >
-          <FontAwesomeIcon icon={faXmark} className='pi-w-5 pi-h-5' />
+          <FontAwesomeIcon icon={faXmark} className='pi:w-5 pi:h-5' />
         </Button>
       </div>
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-close-busy-call' place='left' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-close-busy-call' place='left' />
     </>
   )
 }

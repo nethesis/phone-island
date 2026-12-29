@@ -43,32 +43,32 @@ const AudioView = () => {
   const [hoveredDevice, setHoveredDevice] = useState<string | null>(null)
 
   return (
-    <div className='pi-flex pi-flex-col pi-w-full'>
+    <div className='pi:flex pi:flex-col pi:w-full'>
       {/* Title */}
       <SettingsHeader title={t('Settings.Speakers')} tooltipPrefix='audio' />
       {/* Audio List */}
-      <div className='pi-flex pi-flex-col pi-mt-2 pi-space-y-1 pi-max-h-48 pi-overflow-y-auto pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-dark:scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-dark:scrollbar-track-gray-900 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25'>
+      <div className='pi:flex pi:flex-col pi:mt-2 pi:gap-1 pi:max-h-48 pi:overflow-y-auto pi:custom-scrollbar'>
         {audioOutputDevices.map((audioDevice, index) => (
           <div
             key={index}
-            className='pi-flex pi-items-center pi-justify-between pi-px-4 pi-py-3 pi-text-base pi-font-normal pi-leading-6 dark:pi-text-gray-200 pi-text-gray-700 hover:pi-bg-gray-200 dark:hover:pi-bg-gray-700 dark:pi-bg-gray-950 pi-bg-gray-50 pi-rounded-md pi-cursor-pointer'
+            className='pi:flex pi:items-center pi:justify-between pi:px-4 pi:py-3 pi:text-base pi:font-normal pi:leading-6 pi:dark:text-gray-200 pi:text-gray-700 pi:hover:bg-gray-200 pi:dark:hover:bg-gray-700 pi:dark:bg-gray-950 pi:bg-gray-50 pi:rounded-md pi:cursor-pointer'
             onClick={() => handleClickAudioOutput(audioDevice?.deviceId)}
             onMouseEnter={() => setHoveredDevice(audioDevice?.deviceId)}
             onMouseLeave={() => setHoveredDevice(null)}
           >
-            <div className='pi-flex pi-items-center'>
-              <FontAwesomeIcon icon={faVolumeHigh} className='pi-mr-2 pi-w-5 pi-h-5' />
+            <div className='pi:flex pi:items-center'>
+              <FontAwesomeIcon icon={faVolumeHigh} className='pi:mr-2 pi:w-5 pi:h-5' />
               <span>{audioDevice?.label || `Input device ${index + 1}`}</span>
             </div>
-            <div className='pi-flex pi-items-center'>
+            <div className='pi:flex pi:items-center'>
               {selectedAudioOutput === audioDevice?.deviceId && (
                 <FontAwesomeIcon
                   icon={faCheck}
                   className={`${
                     hoveredDevice === audioDevice?.deviceId
-                      ? 'pi-text-gray-700 dark:pi-text-gray-200'
-                      : 'pi-text-emerald-700 dark:pi-text-emerald-500'
-                  } pi-w-5 pi-h-5`}
+                      ? 'pi:text-gray-700 pi:dark:text-gray-200'
+                      : 'pi:text-emerald-700 pi:dark:text-emerald-500'
+                  } pi:w-5 pi:h-5`}
                 />
               )}
             </div>

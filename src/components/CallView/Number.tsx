@@ -20,7 +20,7 @@ const Number: FC = () => {
 
   return (
     <StyledNumber isOpen={isOpen}>
-      <span className='dark:pi-text-gray-50 pi-text-gray-600'>{displayNumber}</span>
+      <span className='pi:dark:text-gray-50 pi:text-gray-600'>{displayNumber}</span>
     </StyledNumber>
   )
 }

@@ -53,32 +53,32 @@ const VideoInputView = () => {
   const [hoveredDevice, setHoveredDevice] = useState<string | null>(null)
 
   return (
-    <div className='pi-flex pi-flex-col pi-w-full'>
+    <div className='pi:flex pi:flex-col pi:w-full'>
       {/* Title */}
       <SettingsHeader title={t('Settings.Cameras')} tooltipPrefix='video' />
 
       {/* Video input list */}
-      <div className='pi-flex pi-flex-col pi-mt-2 pi-space-y-1 pi-max-h-48 pi-overflow-y-auto pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-dark:scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-dark:scrollbar-track-gray-900 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25'>
+      <div className='pi:flex pi:flex-col pi:mt-2 pi:gap-1 pi:max-h-48 pi:overflow-y-auto pi:custom-scrollbar'>
         {videoInputDevices.map((videoDevice, index) => (
           <div
             key={index}
-            className='pi-flex pi-items-center pi-justify-between pi-px-4 pi-py-3 pi-text-base pi-font-normal pi-leading-6 dark:pi-text-gray-200 pi-text-gray-700 hover:pi-bg-gray-200 dark:hover:pi-bg-gray-700 dark:pi-bg-gray-950 pi-bg-gray-50 pi-rounded-md pi-cursor-pointer'
+            className='pi:flex pi:items-center pi:justify-between pi:px-4 pi:py-3 pi:text-base pi:font-normal pi:leading-6 pi:dark:text-gray-200 pi:text-gray-700 pi:hover:bg-gray-200 pi:dark:hover:bg-gray-700 pi:dark:bg-gray-950 pi:bg-gray-50 pi:rounded-md pi:cursor-pointer'
             onClick={() => handleClickVideoInput(videoDevice?.deviceId)}
             onMouseEnter={() => setHoveredDevice(videoDevice?.deviceId)}
             onMouseLeave={() => setHoveredDevice(null)}
           >
-            <div className='pi-flex pi-items-center'>
-              <FontAwesomeIcon icon={faVideo} className=' pi-mr-2' />
+            <div className='pi:flex pi:items-center'>
+              <FontAwesomeIcon icon={faVideo} className=' pi:mr-2' />
               <span>{videoDevice?.label || `Input device ${index + 1}`}</span>
             </div>
-            <div className='pi-flex pi-items-center'>
+            <div className='pi:flex pi:items-center'>
               {selectedVideoInput === videoDevice?.deviceId && (
                 <FontAwesomeIcon
                   icon={faCheck}
                   className={`${
                     hoveredDevice === videoDevice?.deviceId
-                      ? 'pi-text-gray-500 dark:pi-text-gray-200'
-                      : 'pi-text-green-600 dark:pi-text-green-400'
+                      ? 'pi:text-gray-500 pi:dark:text-gray-200'
+                      : 'pi:text-green-600 pi:dark:text-green-400'
                   }`}
                 />
               )}

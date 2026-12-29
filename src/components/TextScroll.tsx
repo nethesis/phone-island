@@ -56,27 +56,27 @@ const TextScroll: React.FC<TextScrollProps> = ({ text }) => {
   )
 
   return (
-    <div ref={containerRef} className='pi-relative pi-block pi-w-full pi-max-w-full pi-overflow-hidden pi-whitespace-nowrap'>
+    <div ref={containerRef} className='pi:relative pi:block pi:w-full pi:max-w-full pi:overflow-hidden pi:whitespace-nowrap'>
       {scrollText ? (
         <>
           <div
-            className='pi-inline-flex pi-whitespace-nowrap'
+            className='pi:inline-flex pi:whitespace-nowrap'
             style={{ animation: `scrollText ${scrollDuration} linear infinite` }}
           >
-            <span className='pi-pr-6'>{translatedText}</span>
-            <span className='pi-pr-6' aria-hidden='true'>
+            <span className='pi:pr-6'>{translatedText}</span>
+            <span className='pi:pr-6' aria-hidden='true'>
               {translatedText}
             </span>
           </div>
-          <div className='pi-pointer-events-none pi-absolute pi-right-0 pi-top-0 pi-h-full pi-w-6 pi-bg-gradient-to-r pi-from-transparent pi-to-gray-50 dark:pi-to-gray-950' />
+          <div className='pi:pointer-events-none pi:absolute pi:right-0 pi:top-0 pi:h-full pi:w-6 pi:bg-[linear-gradient(to_right,transparent,var(--pi-color-gray-50))] pi:dark:bg-[linear-gradient(to_right,transparent,var(--pi-color-gray-950))]' />
         </>
       ) : (
-        <span className='pi-block pi-max-w-full pi-truncate'>{translatedText}</span>
+        <span className='pi:block pi:max-w-full pi:truncate'>{translatedText}</span>
       )}
 
       <span
         ref={measureRef}
-        className='pi-pointer-events-none pi-absolute pi-left-0 pi-top-0 pi-invisible pi-whitespace-nowrap'
+        className='pi:pointer-events-none pi:absolute pi:left-0 pi:top-0 pi:invisible pi:whitespace-nowrap'
         aria-hidden='true'
       >
         {translatedText}

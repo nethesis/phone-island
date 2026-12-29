@@ -148,7 +148,7 @@ export const IslandDrag: FC<IslandDragProps> = ({ children, islandContainerRef }
       onDragEnd={handleDragEnd}
       ref={islandRef}
       {...longPressEvent}
-      className='pi-absolute'
+      className='pi:absolute'
     >
       {children && children}
     </motion.div>

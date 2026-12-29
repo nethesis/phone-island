@@ -18,7 +18,7 @@ const Dropdown: FC<DropdownProps> = ({
     <>
       <Menu
         as='div'
-        className='pi-relative'
+        className='pi:relative'
         data-stop-propagation={true}
         data-tooltip-id='tooltip-button'
         data-tooltip-content={buttonTooltip}
@@ -27,7 +27,7 @@ const Dropdown: FC<DropdownProps> = ({
           {buttonContent || (
             <Button variant='default'>
               <FontAwesomeIcon
-                className='pi-h-6 pi-w-6'
+                className='pi:h-6 pi:w-6'
                 icon={faEllipsis}
                 data-stop-propagation={true}
               />
@@ -45,7 +45,7 @@ const Dropdown: FC<DropdownProps> = ({
           leaveTo='transform opacity-0 scale-95'
         >
           <MenuItems
-            className={`pi-right-0 pi-bottom-14 pi-max-h-48 pi-z-50 pi-absolute pi-w-56 pi-origin-top-right pi-rounded-md pi-shadow-lg pi-ring-1 dark:pi-bg-gray-950 pi-bg-gray-50 pi-ring-black pi-ring-opacity-5 pi-focus:outline-none pi-cursor-auto pi-border-gray-300 dark:pi-border-gray-600 pi-border pi-py-2 pi-overflow-y-auto pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-dark:scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-dark:scrollbar-track-gray-900 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25 pi-text-sm`}
+            className={`pi:right-0 pi:bottom-14 pi:max-h-48 pi:z-50 pi:absolute pi:w-56 pi:origin-top-right pi:rounded-md pi:shadow-lg pi:ring-1 pi:dark:bg-gray-950 pi:bg-gray-50 pi:ring-black/5 pi-focus:outline-none pi:cursor-auto pi:border-gray-300 pi:dark:border-gray-600 pi:border pi:py-2 pi:overflow-y-auto pi:custom-scrollbar pi:text-sm`}
             data-stop-propagation={true}
           >
             <div data-stop-propagation={true}>
@@ -55,10 +55,10 @@ const Dropdown: FC<DropdownProps> = ({
                   <MenuItem key={item.id} disabled={item.disabled}>
                     {({ active, disabled }: any) => (
                       <div
-                        className={`pi-flex pi-items-center pi-p-3 ${
-                          active ? 'pi-bg-gray-200 dark:pi-bg-gray-700' : ''
+                        className={`pi:flex pi:items-center pi:p-3 ${
+                          active ? 'pi:bg-gray-200 pi:dark:bg-gray-700' : ''
                         } ${
-                          disabled ? 'pi-opacity-50 pi-cursor-not-allowed' : 'pi-cursor-pointer'
+                          disabled ? 'pi:opacity-50 pi:cursor-not-allowed' : 'pi:cursor-pointer'
                         }`}
                         onClick={() => item.onClick()}
                         data-stop-propagation={true}
@@ -67,14 +67,14 @@ const Dropdown: FC<DropdownProps> = ({
                           <FontAwesomeIcon
                             size='lg'
                             icon={item.icon}
-                            className={`dark:pi-text-gray-100 pi-text-gray-600 pi-mr-2 pi-w-4 pi-h-4`}
+                            className={`pi:dark:text-gray-100 pi:text-gray-600 pi:mr-2 pi:w-4 pi:h-4`}
                           />
                         )}
                         <div
                           className={`${
                             active
-                              ? 'dark:pi-text-gray-50 pi-text-gray-900'
-                              : 'dark:pi-text-gray-50 pi-text-gray-700'
+                              ? 'pi:dark:text-gray-50 pi:text-gray-900'
+                              : 'pi:dark:text-gray-50 pi:text-gray-700'
                           }`}
                         >
                           {item.label}

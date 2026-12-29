@@ -62,22 +62,22 @@ const Hangup: FC<HangupProps> = ({
     <>
       <div
         className={` ${transferring
-          ? 'pi-grid pi-w-full pi-space-x-2 pi-justify-start'
-          : 'pi-flex pi-justify-center'
+          ? 'pi:grid pi:w-full pi:space-x-2 pi:justify-start'
+          : 'pi:flex pi:justify-center'
           }`}
       >
         {/* The button to hangup the currentCall */}
         <motion.div
           className={`${transferring && description
-            ? 'pi-grid pi-grid-cols-4 pi-ml-4 pi-justify-start'
+            ? 'pi:grid pi:grid-cols-4 pi:ml-4 pi:justify-start'
             : useCompactLayout && showSecondaryControls
-              ? 'pi-relative pi-flex pi-h-12 pi-w-64 pi-items-center pi-justify-center'
-              : 'pi-flex pi-w-12 pi-items-center pi-justify-center'
+              ? 'pi:relative pi:flex pi:h-12 pi:w-64 pi:items-center pi:justify-center'
+              : 'pi:flex pi:w-12 pi:items-center pi:justify-center'
             } `}
         >
           {/* collapse phone island button */}
           {showSecondaryControls && !showFullscreenButton && (
-            <div className={useCompactLayout ? 'pi-absolute pi-left-0 pi-top-0 pi-grid pi-grid-cols-1' : 'pi-grid pi-grid-cols-1'}>
+            <div className={useCompactLayout ? 'pi:absolute pi:left-0 pi:top-0 pi:grid pi:grid-cols-1' : 'pi:grid pi:grid-cols-1'}>
               <Button
                 variant={buttonsVariant}
                 onClick={() => dispatch.island.handleToggleIsOpen()}
@@ -86,14 +86,14 @@ const Hangup: FC<HangupProps> = ({
                   isOpen ? t('Tooltip.Collapse') || '' : t('Tooltip.Open') || ''
                 }
               >
-                <FontAwesomeIcon icon={faDownLeftAndUpRightToCenter} className='pi-w-6 pi-h-6' />
+                <FontAwesomeIcon icon={faDownLeftAndUpRightToCenter} className='pi:w-6 pi:h-6' />
               </Button>
             </div>
           )}
 
           {/* expand/compress button for streaming */}
           {showSecondaryControls && showFullscreenButton && (
-            <div className={useCompactLayout ? 'pi-absolute pi-left-0 pi-top-0 pi-grid pi-grid-cols-1' : 'pi-grid pi-grid-cols-1'}>
+            <div className={useCompactLayout ? 'pi:absolute pi:left-0 pi:top-0 pi:grid pi:grid-cols-1' : 'pi:grid pi:grid-cols-1'}>
               <Button
                 variant={buttonsVariant}
                 onClick={onToggleExtraLarge}
@@ -101,7 +101,7 @@ const Hangup: FC<HangupProps> = ({
                 data-tooltip-content={getToggleTooltipContent()}
               >
                 <FontAwesomeIcon
-                  className='pi-h-6 pi-w-6'
+                  className='pi:h-6 pi:w-6'
                   icon={isExtraLarge ? faDownLeftAndUpRightToCenter : faUpRightAndDownLeftFromCenter}
                 />
               </Button>
@@ -132,10 +132,10 @@ const Hangup: FC<HangupProps> = ({
             }}
             variant='red'
             className={`${transferring && description
-              ? 'pi-gap-4 pi-font-medium pi-text-base pi-transition pi-min-w-12 pi-w-full pi-col-span-2'
+              ? 'pi:gap-4 pi:font-medium pi:text-base pi:transition pi:min-w-12 pi:w-full pi:col-span-2'
               : useCompactLayout && showSecondaryControls
-                ? 'pi-relative pi-z-10 pi-gap-4 pi-font-medium pi-text-base pi-transition pi-h-12 pi-w-12 pi-min-w-12 pi-overflow-hidden'
-                : 'pi-gap-4 pi-font-medium pi-text-base pi-transition pi-min-w-12 pi-w-full'
+                ? 'pi:relative pi:z-10 pi:gap-4 pi:font-medium pi:text-base pi:transition pi:h-12 pi:w-12 pi:min-w-12 pi:overflow-hidden'
+                : 'pi:gap-4 pi:font-medium pi:text-base pi:transition pi:min-w-12 pi:w-full'
               }`}
             data-tooltip-id={
               (description && transferring) || (view === 'waitingConference' && isActive)
@@ -150,11 +150,11 @@ const Hangup: FC<HangupProps> = ({
                   : `${t('Tooltip.Hangup')}`
             }
           >
-            <FontAwesomeIcon className='pi-rotate-135 pi-h-6 pi-w-6' icon={faPhone} />
+            <FontAwesomeIcon className='pi:rotate-135 pi:h-6 pi:w-6' icon={faPhone} />
             {transferring && description && (
               <motion.div
                 style={{ height: '17px' }}
-                className='pi-whitespace-nowrap pi-overflow-hidden'
+                className='pi:whitespace-nowrap pi:overflow-hidden'
               >
                 {description}
               </motion.div>
@@ -167,22 +167,22 @@ const Hangup: FC<HangupProps> = ({
               data-tooltip-id='tooltip-settings-view'
               data-tooltip-content={t('Tooltip.Go to settings') || ''}
               className={`${transferring && description
-                ? 'pi-ml-5'
+                ? 'pi:ml-5'
                 : useCompactLayout
-                  ? 'pi-absolute pi-right-0 pi-top-0 pi-justify-end'
-                  : 'pi-justify-end pi-ml-16'
-                } pi-flex pi-items-center`}
+                  ? 'pi:absolute pi:right-0 pi:top-0'
+                  : 'pi:ml-16'
+                } pi:flex pi:items-center`}
             >
-              <FontAwesomeIcon icon={faGear} className={`pi-h-6 pi-w-6`} />
+              <FontAwesomeIcon icon={faGear} className={`pi:h-6 pi:w-6`} />
             </Button>
           )}
         </motion.div>
       </div>
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-left-transfer' place='left' />
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-top-transfer' place='top' />
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-open-close-phone-island' place='right' />
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-settings-view' place='left' />
-      <CustomThemedTooltip className='pi-z-20' id='tooltip-toggle-fullscreen-hangup' place='top' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-left-transfer' place='left' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-top-transfer' place='top' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-open-close-phone-island' place='right' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-settings-view' place='left' />
+      <CustomThemedTooltip className='pi:z-20' id='tooltip-toggle-fullscreen-hangup' place='top' />
     </>
   )
 }
