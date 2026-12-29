@@ -49,9 +49,9 @@ const BackCall: FC<BackCallTypes> = ({ isVisible }) => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className={`pi-absolute pi-w-full pi-bg-gray-700 pi-flex pi-justify-between pi-text-gray-50 dark:pi-text-gray-50 -pi-mt-10 -pi-z-10 pi-pointer-events-auto pi-items-start ${
-            isOpen ? 'pi-px-6' : 'pi-px-4'
-          } pi-pt-3`}
+          className={`pi:absolute pi:w-full pi:bg-gray-700 pi:flex pi:justify-between pi:text-gray-50 pi:dark:text-gray-50 pi:-mt-10 pi:-z-10 pi:pointer-events-auto pi:items-start ${
+            isOpen ? 'pi:px-6' : 'pi:px-4'
+          } pi:pt-3`}
           style={{ borderTopLeftRadius: '20px', borderTopRightRadius: '20px', height: '60px' }}
           initial={{ y: 60 }}
           animate={{ y: 0 }}
@@ -63,10 +63,10 @@ const BackCall: FC<BackCallTypes> = ({ isVisible }) => {
           }}
           transition={{ duration: 0.12, ease: 'easeOut' }}
         >
-          <div className='pi-font-medium pi-text-sm pi-relative'>
+          <div className='pi:font-medium pi:text-sm pi:relative'>
             <div
-              className={`pi-whitespace-nowrap pi-overflow-hidden ${
-                isOpen && previousView !== 'video' ? 'pi-w-44' : 'pi-w-16'
+              className={`pi:whitespace-nowrap pi:overflow-hidden ${
+                isOpen && previousView !== 'video' ? 'pi:w-44' : 'pi:w-16'
               }`}
             >
               {transferring
@@ -81,17 +81,17 @@ const BackCall: FC<BackCallTypes> = ({ isVisible }) => {
                 ? t('Common.Play message')
                 : displayName}
             </div>
-            <div className='pi-w-6 pi-absolute pi-right-0 pi-top-0 pi-h-full pi-bg-gradient-to-r pi-from-transparent pi-to-gray-700'></div>
+            <div className='pi:w-6 pi:absolute pi:right-0 pi:top-0 pi:h-full pi:bg-[linear-gradient(to_right,transparent,var(--pi-color-gray-700))]'></div>
           </div>
-          <div className='pi-flex pi-gap-5'>
+          <div className='pi:flex pi:gap-5'>
             {/* Screen sharing badge */}
             {screenShareActive && screenShareRole === 'publisher' && (
-              <div className='pi-flex pi-gap-2 pi-font-medium pi-items-center pi-rounded-full pi-px-2 pi-py-1 pi-text-xs pi-relative -pi-top-0.5 pi-bg-emerald-700 pi-text-emerald-50'>
-                <FontAwesomeIcon icon={faDisplay} className='pi-w-4 pi-h-4' />
+              <div className='pi:flex pi:gap-2 pi:font-medium pi:items-center pi:rounded-full pi:px-2 pi:py-1 pi:text-xs pi:relative pi:-top-0.5 pi:bg-emerald-700 pi:text-emerald-50'>
+                <FontAwesomeIcon icon={faDisplay} className='pi:w-4 pi:h-4' />
                 {t('Screen sharing.Sharing')}
               </div>
             )}
-            <div className='pi-w-16 pi-flex pi-justify-end'>
+            <div className='pi:w-16 pi:flex pi:justify-end'>
               {!isActive && previousView !== 'recorder' && previousView !== 'player' ? (
                 <Timer size='small' startTime={transferring ? transferringStartTime : startTime} />
               ) : (

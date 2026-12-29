@@ -79,15 +79,15 @@ const NumberPopover: FC = () => {
   if (!number) return null
 
   return (
-    <span className='pi-inline-flex pi-flex-none pi-items-center' data-stop-propagation={true}>
+    <span className='pi:inline-flex pi:flex-none pi:items-center' data-stop-propagation={true}>
       <button
         type='button'
-        className='pi-inline-flex pi-flex-none pi-items-center pi-justify-center pi-h-6 pi-w-6 pi--m-1 pi-p-1 pi-rounded-md pi-bg-transparent pi-text-gray-700 dark:pi-text-gray-200 hover:pi-bg-gray-200/70 dark:hover:pi-bg-gray-700/70 focus:pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-emerald-500'
+        className='pi:inline-flex pi:flex-none pi:items-center pi:justify-center pi:h-6 pi:w-6 pi:-m-1 pi:p-1 pi:rounded-md pi:bg-transparent pi:text-gray-700 pi:dark:text-gray-200 pi:hover:bg-gray-200/70 pi:dark:hover:bg-gray-700/70 pi:focus:outline-hidden pi:focus-visible:ring-2 pi:focus-visible:ring-emerald-500'
         data-tooltip-id={NUMBER_POPOVER_ID}
         data-stop-propagation={true}
         aria-label={t('Call.Show number') || ''}
       >
-        <FontAwesomeIcon icon={faEllipsis} className='pi-h-4 pi-w-4' data-stop-propagation={true} />
+        <FontAwesomeIcon icon={faEllipsis} className='pi:h-4 pi:w-4' data-stop-propagation={true} />
       </button>
       <CustomThemedTooltip
         id={NUMBER_POPOVER_ID}
@@ -98,22 +98,22 @@ const NumberPopover: FC = () => {
         clickable
         globalCloseEvents={{ clickOutsideAnchor: true, escape: true }}
       >
-        <div className='pi-flex pi-items-center pi-gap-2' data-stop-propagation={true}>
-          <span className='pi-whitespace-nowrap' data-stop-propagation={true}>
+        <div className='pi:flex pi:items-center pi:gap-2' data-stop-propagation={true}>
+          <span className='pi:whitespace-nowrap' data-stop-propagation={true}>
             {number}
           </span>
           <button
             type='button'
             onClick={handleCopy}
-            className={`pi-inline-flex pi-items-center pi-justify-center pi-h-4 pi-w-4 pi-p-0 pi-bg-transparent focus:pi-outline-none ${
-              copied ? 'pi-text-inherit' : 'pi-text-emerald-500 dark:pi-text-emerald-700'
+            className={`pi:inline-flex pi:items-center pi:justify-center pi:h-4 pi:w-4 pi:p-0 pi:bg-transparent pi:focus:outline-hidden ${
+              copied ? 'pi:text-inherit' : 'pi:text-emerald-500 pi:dark:text-emerald-700'
             }`}
             data-stop-propagation={true}
             aria-label={(copied ? t('Call.Copied') : t('Call.Copy number')) || ''}
           >
             <FontAwesomeIcon
               icon={copied ? faCheck : faCopy}
-              className='pi-h-4 pi-w-4'
+              className='pi:h-4 pi:w-4'
               data-stop-propagation={true}
             />
           </button>

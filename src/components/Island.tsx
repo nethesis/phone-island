@@ -120,7 +120,7 @@ export const Island: FC<IslandProps> = ({ showAlways, uaType, urlParamWithEvent 
   return (
     <div
       ref={islandContainerRef}
-      className='pi-absolute pi-min-w-full pi-min-h-full pi-left-0 pi-top-0 pi-overflow-hidden pi-pointer-events-none pi-flex pi-items-center pi-justify-center pi-content-center pi-phone-island-container pi-z-1000'
+      className='pi:absolute pi:min-w-full pi:min-h-full pi:left-0 pi:top-0 pi:overflow-hidden pi:pointer-events-none pi:flex pi:items-center pi:justify-center pi:content-center pi-phone-island-container pi:z-1000'
     >
       {(incoming ||
         outgoing ||
@@ -179,7 +179,7 @@ export const Island: FC<IslandProps> = ({ showAlways, uaType, urlParamWithEvent 
             </IslandDrag>
           </>
         )}
-      <div className='pi-hidden'>
+      <div className='pi:hidden'>
         <audio loop={audioPlayerLoop} ref={audioPlayer}></audio>
         <audio muted={true} ref={localAudio}></audio>
         <audio autoPlay ref={remoteAudio}></audio>

@@ -45,32 +45,32 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
 
   return (
     latestAlert && (
-      <div className='pi-relative pi-rounded-md pi-w-full pi-flex'>
-        <div className='pi-flex pi-items-center'>
+      <div className='pi:relative pi:rounded-md pi:w-full pi:flex'>
+        <div className='pi:flex pi:items-center'>
           <div
-            className={`pi-flex pi-items-center pi-justify-center pi-flex-shrink-0 pi-mr-4 pi-rounded-full pi-h-10 pi-w-10 ${
+            className={`pi:flex pi:items-center pi:justify-center pi:shrink-0 pi:mr-4 pi:rounded-full pi:h-10 pi:w-10 ${
               latestAlert?.type === 'call_transfered'
-                ? 'pi-bg-green-200 dark:pi-bg-green-900'
-                : 'pi-bg-rose-200 dark:pi-bg-rose-900'
+                ? 'pi:bg-green-200 pi:dark:bg-green-900'
+                : 'pi:bg-rose-200 pi:dark:bg-rose-900'
             }`}
           >
             {/* Icon */}
             <FontAwesomeIcon
               icon={latestAlert?.type === 'call_transfered' ? faCircleCheck : faCircleXmark}
-              className={`pi-h-5 pi-w-10 ${
+              className={`pi:h-5 pi:w-10 ${
                 latestAlert?.type === 'call_transfered'
-                  ? 'pi-text-green-700 dark:pi-text-green-200'
-                  : 'pi-text-rose-700 dark:pi-text-rose-200'
+                  ? 'pi:text-green-700 pi:dark:text-green-200'
+                  : 'pi:text-rose-700 pi:dark:text-rose-200'
               }`}
               aria-hidden='true'
             />
           </div>
 
           <div className='ml-3'>
-            <h3 className='pi-text-lg pi-font-medium pi-text-gray-900 dark:pi-text-gray-50 pi-dark:text-rose-100 margin-block-property'>
+            <h3 className='pi:text-lg pi:font-medium pi:text-gray-900 pi:dark:text-gray-50 pi-dark:text-rose-100 margin-block-property'>
               {t(`Errors.${latestAlert?.type}`)}
             </h3>
-            <div className='pi-text-sm pi-font-normal pi-text-gray-700 dark:pi-text-gray-200 pi-dark:text-rose-200 pi-leading-5'>
+            <div className='pi:text-sm pi:font-normal pi:text-gray-700 pi:dark:text-gray-200 pi-dark:text-rose-200 pi:leading-5'>
               {t(`Errors.${latestAlert?.message}`)}
             </div>
           </div>
@@ -88,7 +88,7 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
               handleClearAllAlerts()
             }
           }}
-          className='pi-absolute pi--right-6 pi-transform pi--translate-y-1/2'
+          className='pi:absolute pi:-right-6 pi:transform pi:-translate-y-1/2'
           data-tooltip-id='tooltip-close-alert'
           data-tooltip-content={
             (default_device?.type === 'nethlink' && uaType === 'mobile' && latestAlert?.type !== 'call_transfered') ||
@@ -104,7 +104,7 @@ const AlertView: FC<AlertViewProp> = ({ uaType }) => {
                 ? faArrowRotateRight
                 : faTimes
             }
-            className='pi-text-gray-700 dark:pi-text-gray-50 pi-w-4 pi-h-4'
+            className='pi:text-gray-700 pi:dark:text-gray-50 pi:w-4 pi:h-4'
           />
         </Button>
         <CustomThemedTooltip id='tooltip-close-alert' place='left' />

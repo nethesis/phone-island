@@ -4,30 +4,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import url('https://rsms.me/inter/inter.css');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  html {
-    font-family: 'Poppins', system-ui, sans-serif;
-  }
-  button {
-    @apply pi-cursor-pointer;
-    touch-action: manipulation;
-  }
-  button[data-stop-propagation="true"] {
-    touch-action: auto;
-  }
-  .pi-phone-island-container *,
-  .pi-phone-island-container ::before,
-  .pi-phone-island-container ::after {
-    @apply pi-box-border pi-border-0 pi-border-solid pi-border-gray-800;
-  }
-  .pi-custom-scrollbar {
-    @apply pi-scrollbar-thin pi-scrollbar-thumb-gray-500 pi-scrollbar-track-black pi-scrollbar-thumb-rounded-full pi-scrollbar-track-rounded-full hover:pi-scrollbar-thumb-gray-400;
-  }
-}
+@import './styles/theme.css';
+@import './styles/widget-base.css';
+@import 'tailwindcss/utilities.css' source(none);
 
 .custom-circle-dot-wrapper {
   position: relative;

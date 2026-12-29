@@ -130,13 +130,13 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
           data-tooltip-content={t('Tooltip.Settings')}
         >
           <MenuButton
-            className='pi-bg-transparent dark:enabled:hover:pi-bg-gray-600/30 enabled:hover:pi-bg-gray-200/70  dark:focus:pi-ring-gray-500 focus:pi-ring-gray-400 pi-flex pi-font-light pi-content-center pi-items-center pi-justify-center pi-tracking-wide pi-duration-200 pi-transform pi-outline-none focus:pi-ring-2 focus:pi-z-20 focus:pi-ring-offset-2 disabled:pi-opacity-75 dark:pi-text-white pi-text-gray-600 pi-border pi-border-transparent focus:pi-ring-offset-gray-200 dark:focus:pi-ring-offset-black pi-rounded-full pi-text-sm pi-leading-4 pi-h-12 pi-w-12 pi-col-start-auto pi-transition-color pi-shrink-0'
+            className='pi:bg-transparent pi:dark:enabled:hover:bg-gray-600/30 pi:enabled:hover:bg-gray-200/70  pi:dark:focus:ring-gray-500 pi:focus:ring-gray-400 pi:flex pi:font-light pi:content-center pi:items-center pi:justify-center pi:tracking-wide pi:duration-200 pi:transform pi:outline-hidden pi:focus:ring-2 pi:focus:z-20 pi:focus:ring-offset-2 pi:disabled:opacity-75 pi:dark:text-white pi:text-gray-600 pi:border pi:border-transparent pi:focus:ring-offset-gray-200 pi:dark:focus:ring-offset-black pi:rounded-full pi:text-sm pi:leading-4 pi:h-12 pi:w-12 pi:col-start-auto pi-transition-color pi:shrink-0'
             data-stop-propagation={true}
           >
             <FontAwesomeIcon
               size='xl'
               icon={faEllipsis}
-              className='dark:pi-text-gray-200 pi-text-gray-700'
+              className='pi:dark:text-gray-200 pi:text-gray-700'
               data-stop-propagation={true}
             />
           </MenuButton>
@@ -151,13 +151,13 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
             leaveTo='transform opacity-0 scale-95'
           >
             <MenuItems
-              className={`${transferring ? 'pi-right-[1.5rem]' : 'pi-right-[4.5rem]'} 
+              className={`${transferring ? 'pi:right-[1.5rem]' : 'pi:right-[4.5rem]'} 
               ${
                 isListen
-                  ? 'pi-max-h-[9.125rem] pi-mt-[-8.5rem]'
-                  : 'pi-max-h-[13.125rem] pi-mt-[-12.5rem]'
+                  ? 'pi:max-h-[9.125rem] pi:mt-[-8.5rem]'
+                  : 'pi:max-h-[13.125rem] pi:mt-[-12.5rem]'
               }
-               pi-z-50 pi-absolute pi-w-56 pi-origin-top-right pi-rounded-md pi-shadow-lg pi-ring-1 dark:pi-bg-gray-950 pi-bg-gray-50 pi-bg-opacity-[0.99] dark:pi-bg-opacity-[0.99] pi-ring-black pi-ring-opacity-5 pi-focus:outline-none pi-cursor-auto pi-border-gray-300 dark:pi-border-gray-600 pi-border pi-py-2 pi-overflow-y-auto pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-dark:scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-dark:scrollbar-track-gray-900 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25`}
+               pi:z-50 pi:absolute pi:w-56 pi:origin-top-right pi:rounded-md pi:shadow-lg pi:ring-1 pi:dark:bg-gray-950/99 pi:bg-gray-50/99 pi:ring-black/5 pi-focus:outline-none pi:cursor-auto pi:border-gray-300 pi:dark:border-gray-600 pi:border pi:py-2 pi:overflow-y-auto pi:custom-scrollbar`}
               data-stop-propagation={true}
             >
               <div className='' data-stop-propagation={true}>
@@ -165,7 +165,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                   <>
                     {' '}
                     {/* Microphones */}
-                    <div className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'>
+                    <div className='pi:font-semibold pi:dark:text-gray-50 pi:text-gray-600 pi:py-1 pi:px-4'>
                       {t('DropdownContent.Microphones')}
                     </div>
                     {actualDevice
@@ -174,8 +174,8 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                         <MenuItem key={index}>
                           {({ active }: any) => (
                             <div
-                              className={`pi-flex pi-py-2 pi-px-2 ${
-                                active ? 'pi-bg-gray-200 dark:pi-bg-gray-700' : ''
+                              className={`pi:flex pi:py-2 pi:px-2 ${
+                                active ? 'pi:bg-gray-200 pi:dark:bg-gray-700' : ''
                               }`}
                               onClick={() => handleClickAudioInput(audioDevice.deviceId)}
                               data-stop-propagation={true}
@@ -185,7 +185,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                                 <FontAwesomeIcon
                                   size='lg'
                                   icon={faCheck}
-                                  className='pi-text-green-600 dark:pi-text-green-400 pi-mr-2'
+                                  className='pi:text-green-600 pi:dark:text-green-400 pi:mr-2'
                                 />
                               )}
 
@@ -194,7 +194,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                                 <FontAwesomeIcon
                                   size='lg'
                                   icon={faCheck}
-                                  className='pi-text-green-600 dark:pi-text-green-400 pi-mr-2'
+                                  className='pi:text-green-600 pi:dark:text-green-400 pi:mr-2'
                                 />
                               )}
 
@@ -205,22 +205,22 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                                   selectedAudioInput !== null &&
                                   selectedAudioInput !== '' &&
                                   selectedAudioInput !== audioDevice?.deviceId
-                                    ? 'pi-ml-6'
+                                    ? 'pi:ml-6'
                                     : selectedAudioInput !== '' &&
                                       selectedAudioInput !== null &&
                                       selectedAudioInput === audioDevice?.deviceId
                                     ? ''
                                     : selectedAudioInput === null &&
                                       audioDevice?.deviceId !== 'default'
-                                    ? 'pi-ml-6'
+                                    ? 'pi:ml-6'
                                     : ''
-                                } dark:pi-text-gray-100 pi-text-gray-600 pi-mr-1`}
+                                } pi:dark:text-gray-100 pi:text-gray-600 pi:mr-1`}
                               />
                               <div
                                 className={`${
                                   active
-                                    ? 'dark:pi-text-gray-50 pi-text-gray-900'
-                                    : 'dark:pi-text-gray-50 pi-text-gray-700'
+                                    ? 'pi:dark:text-gray-50 pi:text-gray-900'
+                                    : 'pi:dark:text-gray-50 pi:text-gray-700'
                                 }`}
                               >
                                 {audioDevice?.label || `Input device ${index + 1}`}
@@ -230,12 +230,12 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                         </MenuItem>
                       ))}
                     {/* Divider  */}
-                    <div className='pi-relative pi-py-2'>
+                    <div className='pi:relative pi:py-2'>
                       <div
-                        className='pi-absolute pi-inset-0 pi-flex pi-items-center'
+                        className='pi:absolute pi:inset-0 pi:flex pi:items-center'
                         aria-hidden='true'
                       >
-                        <div className='pi-w-full pi-border-t pi-border-gray-400 dark:pi-border-gray-600' />
+                        <div className='pi:w-full pi:border-t pi:border-gray-400 pi:dark:border-gray-600' />
                       </div>
                     </div>
                   </>
@@ -243,7 +243,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
 
                 {/* Speaker */}
                 <div
-                  className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
+                  className='pi:font-semibold pi:dark:text-gray-50 pi:text-gray-600 pi:py-1 pi:px-4'
                   data-stop-propagation={true}
                 >
                   {t('DropdownContent.Speakers')}
@@ -254,8 +254,8 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                     <MenuItem key={index}>
                       {({ active }: any) => (
                         <div
-                          className={`pi-flex pi-py-2 pi-px-2 ${
-                            active ? 'pi-bg-gray-200 dark:pi-bg-gray-700' : ''
+                          className={`pi:flex pi:py-2 pi:px-2 ${
+                            active ? 'pi:bg-gray-200 pi:dark:bg-gray-700' : ''
                           }`}
                           onClick={() => handleClickAudioOutput(audioDevice?.deviceId)}
                           data-stop-propagation={true}
@@ -265,7 +265,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                             <FontAwesomeIcon
                               size='lg'
                               icon={faCheck}
-                              className='pi-text-green-600 dark:pi-text-green-400 pi-mr-2'
+                              className='pi:text-green-600 pi:dark:text-green-400 pi:mr-2'
                             />
                           )}
 
@@ -274,7 +274,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                             <FontAwesomeIcon
                               size='lg'
                               icon={faCheck}
-                              className='pi-text-green-600 dark:pi-text-green-400 pi-mr-2'
+                              className='pi:text-green-600 pi:dark:text-green-400 pi:mr-2'
                             />
                           )}
 
@@ -285,23 +285,23 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                               selectedAudioOutput !== null &&
                               selectedAudioOutput !== '' &&
                               selectedAudioOutput !== audioDevice?.deviceId
-                                ? 'pi-ml-6'
+                                ? 'pi:ml-6'
                                 : selectedAudioOutput !== '' &&
                                   selectedAudioOutput !== null &&
                                   selectedAudioOutput === audioDevice?.deviceId
                                 ? ''
                                 : selectedAudioOutput === null &&
                                   audioDevice?.deviceId !== 'default'
-                                ? 'pi-ml-6'
+                                ? 'pi:ml-6'
                                 : ''
-                            } dark:pi-text-gray-100 pi-text-gray-600 pi-mr-1`}
+                            } pi:dark:text-gray-100 pi:text-gray-600 pi:mr-1`}
                           />
 
                           <div
                             className={`${
                               active
-                                ? 'dark:pi-text-gray-50 pi-text-gray-900'
-                                : 'dark:pi-text-gray-50 pi-text-gray-700'
+                                ? 'pi:dark:text-gray-50 pi:text-gray-900'
+                                : 'pi:dark:text-gray-50 pi:text-gray-700'
                             }`}
                           >
                             {audioDevice?.label || `Output device ${index + 1}`}
@@ -311,17 +311,17 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                     </MenuItem>
                   ))}
                 {/* Divider  */}
-                <div className='pi-relative pi-py-2'>
+                <div className='pi:relative pi:py-2'>
                   <div
-                    className='pi-absolute pi-inset-0 pi-flex pi-items-center'
+                    className='pi:absolute pi:inset-0 pi:flex pi:items-center'
                     aria-hidden='true'
                   >
-                    <div className='pi-w-full pi-border-t pi-border-gray-400 dark:pi-border-gray-600' />
+                    <div className='pi:w-full pi:border-t pi:border-gray-400 pi:dark:border-gray-600' />
                   </div>
                 </div>
                 {/* theme selection */}
                 <div
-                  className='pi-font-semibold dark:pi-text-gray-50 pi-text-gray-600 pi-py-1 pi-px-4'
+                  className='pi:font-semibold pi:dark:text-gray-50 pi:text-gray-600 pi:py-1 pi:px-4'
                   data-stop-propagation={true}
                 >
                   {t('DropdownContent.Theme')}
@@ -329,7 +329,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
 
                 {/* dark theme  */}
                 <div
-                  className={`pi-flex pi-py-2 pi-px-2 dark:hover:pi-text-gray-50 hover:pi-text-gray-900 dark:pi-text-gray-50 pi-text-gray-700 hover:pi-bg-gray-200 dark:hover:pi-bg-gray-700`}
+                  className={`pi:flex pi:py-2 pi:px-2 pi:dark:hover:text-gray-50 pi:hover:text-gray-900 pi:dark:text-gray-50 pi:text-gray-700 pi:hover:bg-gray-200 pi:dark:hover:bg-gray-700`}
                   onClick={() => handleSelectTheme('dark')}
                   data-stop-propagation={true}
                 >
@@ -337,15 +337,15 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                     <FontAwesomeIcon
                       size='lg'
                       icon={faCheck}
-                      className='pi-text-green-600 dark:pi-text-green-400 pi-mr-[0.57rem]'
+                      className='pi:text-green-600 pi:dark:text-green-400 pi:mr-[0.57rem]'
                     />
                   )}
                   <FontAwesomeIcon
                     size='lg'
                     icon={faMoon}
                     className={`${
-                      theme !== 'dark' ? 'pi-ml-[1.49rem] pi-mr-[0.42rem]' : 'pi-mr-[0.4rem]'
-                    } dark:pi-text-gray-100 pi-text-gray-600 `}
+                      theme !== 'dark' ? 'pi:ml-[1.49rem] pi:mr-[0.42rem]' : 'pi:mr-[0.4rem]'
+                    } pi:dark:text-gray-100 pi:text-gray-600 `}
                   />
 
                   <div>{t('DropdownContent.Dark')}</div>
@@ -353,7 +353,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
 
                 {/* light theme  */}
                 <div
-                  className={`pi-flex pi-py-2 pi-px-2 dark:hover:pi-text-gray-50 hover:pi-text-gray-900 dark:pi-text-gray-50 pi-text-gray-700 hover:pi-bg-gray-200 dark:hover:pi-bg-gray-700`}
+                  className={`pi:flex pi:py-2 pi:px-2 pi:dark:hover:text-gray-50 pi:hover:text-gray-900 pi:dark:text-gray-50 pi:text-gray-700 pi:hover:bg-gray-200 pi:dark:hover:bg-gray-700`}
                   onClick={() => handleSelectTheme('light')}
                   data-stop-propagation={true}
                 >
@@ -361,7 +361,7 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                     <FontAwesomeIcon
                       size='lg'
                       icon={faCheck}
-                      className='pi-text-green-600 dark:pi-text-green-400 pi-mr-[0.4rem]'
+                      className='pi:text-green-600 pi:dark:text-green-400 pi:mr-[0.4rem]'
                     />
                   )}
 
@@ -369,8 +369,8 @@ const DropdownContent: FC<DropdownContentProps> = ({ isTransferView }) => {
                     size='lg'
                     icon={faSun}
                     className={`${
-                      theme !== 'light' ? 'pi-ml-[1.4rem] pi-mr-[0.27rem]' : 'pi-mr-[0.28rem]'
-                    } dark:pi-text-gray-100 pi-text-gray-600 `}
+                      theme !== 'light' ? 'pi:ml-[1.4rem] pi:mr-[0.27rem]' : 'pi:mr-[0.28rem]'
+                    } pi:dark:text-gray-100 pi:text-gray-600 `}
                   />
                   <div>{t('DropdownContent.Light')}</div>
                 </div>

@@ -47,7 +47,7 @@ const Avatar: FC = () => {
 
   return (
     <motion.div
-      className={`pi-relative ${isOpen ? 'pi--mt-1' : ''}`}
+      className={`pi:relative ${isOpen ? 'pi:-mt-1' : ''}`}
       animate={isOpen ? 'open' : 'closed'}
       variants={iconVariants}
     >
@@ -56,11 +56,11 @@ const Avatar: FC = () => {
           style={{ animationDuration: '2s' }}
           animate={isOpen ? 'open' : 'closed'}
           variants={iconVariants}
-          className='pi-rounded-xl pi-bg-gray-600 pi-absolute pi-opacity-60 pi-top-0 pi-left-0 pi-animate-ping pi-h-12 pi-w-12'
+          className='pi:rounded-xl pi:bg-gray-600 pi:absolute pi:opacity-60 pi:top-0 pi:left-0 pi:animate-ping pi:h-12 pi:w-12'
         />
       )}
       <motion.div
-        className='pi-relative pi-z-30 pi-h-12 pi-w-12 pi-bg-secondaryNeutral dark:pi-bg-secondaryNeutralDark pi-rounded-sm pi-bg-cover pi-flex pi-items-center pi-justify-center'
+        className='pi:relative pi:z-30 pi:h-12 pi:w-12 pi:bg-secondaryNeutral pi:dark:bg-secondaryNeutralDark pi:rounded-xs pi:bg-cover pi:flex pi:items-center pi:justify-center'
         style={{
           backgroundImage: avatarUrl ? `url(${avatarUrl})` : 'none',
           backgroundRepeat: 'no-repeat',
@@ -73,8 +73,8 @@ const Avatar: FC = () => {
           <FontAwesomeIcon
             icon={faUser}
             className={`${
-              isOpen ? 'pi-h-8 pi-w-8' : 'pi-h-3.5 pi-w-3.5'
-            } pi-text-white dark:pi-text-gray-950`}
+              isOpen ? 'pi:h-8 pi:w-8' : 'pi:h-3.5 pi:w-3.5'
+            } pi:text-white pi:dark:text-gray-950`}
           />
         )}
       </motion.div>

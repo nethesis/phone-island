@@ -29,9 +29,9 @@ const Timer: FC<TimerProps> = ({
             durationFromNow
             className={`${
               isNotAlwaysWhite !== undefined && isNotAlwaysWhite
-                ? 'pi-text-gray-950 dark:pi-text-gray-50'
-                : 'pi-text-gray-50 dark:pi-text-gray-50'
-            } ${isInsideConference ? 'pi-font-mono' : ''}`}
+                ? 'pi:text-gray-950 pi:dark:text-gray-50'
+                : 'pi:text-gray-50 pi:dark:text-gray-50'
+            } ${isInsideConference ? 'pi:font-mono' : ''}`}
           />
         </StyledTimer>
       )}

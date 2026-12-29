@@ -32,15 +32,15 @@ const DisplayName: React.FC<DisplayNameProps> = () => {
 
   return (
     <div
-      className='pi-relative pi-block pi-w-full pi-min-w-0 pi-overflow-hidden pi-whitespace-nowrap pi-text-lg pi-font-medium'
+      className='pi:relative pi:block pi:w-full pi:min-w-0 pi:overflow-hidden pi:whitespace-nowrap pi:text-lg pi:font-medium'
       data-tooltip-id={displayText ? 'tooltip-display-name' : undefined}
       data-tooltip-content={displayText || ''}
     >
-      <div className={`${textClassName} pi-w-full pi-min-w-0`}>
+      <div className={`${textClassName} pi:w-full pi:min-w-0`}>
         {displayTextResult.type === 'scroll' ? (
           <TextScroll text={displayText} />
         ) : (
-          <span className='pi-block pi-max-w-full pi-truncate'>{displayText}</span>
+          <span className='pi:block pi:max-w-full pi:truncate'>{displayText}</span>
         )}
       </div>
     </div>

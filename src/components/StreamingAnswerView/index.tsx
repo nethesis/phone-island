@@ -139,23 +139,23 @@ export const StreamingAnswerView: FC<StreamingAnswerViewProps> = () => {
       {isOpen ? (
         <div
           ref={setStreamingAnswerView}
-          className={isFullscreen ? 'pi-h-screen pi-w-full' : 'pi-w-full'}
+          className={isFullscreen ? 'pi:h-screen pi:w-full' : 'pi:w-full'}
         >
-          <div className={`${isFullscreen ? `pi-h-[500px]` : ''} pi-flex pi-relative pi-justify-center pi-w-full pi-flex-col`}>
+          <div className={`${isFullscreen ? `pi:h-[500px]` : ''} pi:flex pi:relative pi:justify-center pi:w-full pi:flex-col`}>
             {/* Video container with rounded corners: the whole picture, letterboxed if needed */}
             <div
-              className={`pi-relative pi-bg-black pi-rounded-[20px] ${isFullscreen ? 'pi-flex-1' : ''}`}
+              className={`pi:relative pi:bg-black pi:rounded-[20px] ${isFullscreen ? 'pi:flex-1' : ''}`}
               style={isFullscreen ? undefined : { aspectRatio: previewBoxRatio }}
             >
               {/* Live video, streaming source image or placeholder */}
               {isLiveVideo && streamingSource ? (
-                <div className='pi-absolute pi-inset-0'>
+                <div className='pi:absolute pi:inset-0'>
                   <StreamingVideo
                     source={streamingSource}
                     videoRef={liveVideo}
-                    className='pi-w-full pi-h-full pi-rounded-[20px]'
-                    overlayClassName='pi-rounded-[20px]'
-                    reconnectingClassName='pi-bottom-24'
+                    className='pi:w-full pi:h-full pi:rounded-[20px]'
+                    overlayClassName='pi:rounded-[20px]'
+                    reconnectingClassName='pi:bottom-24'
                   />
                 </div>
               ) : streamingSourceData.image ? (
@@ -163,32 +163,32 @@ export const StreamingAnswerView: FC<StreamingAnswerViewProps> = () => {
                   sourceId={streamingSource?.id}
                   src={streamingSourceData.image}
                   alt={streamingSource?.description || t('VideoStreaming.Video source')}
-                  className='pi-absolute pi-inset-0 pi-rounded-[20px] pi-w-full pi-h-full'
+                  className='pi:absolute pi:inset-0 pi:rounded-[20px] pi:w-full pi:h-full'
                 />
               ) : (
-                <div className='pi-absolute pi-inset-0 pi-bg-gray-200 dark:pi-bg-gray-800 pi-flex pi-items-center pi-justify-center pi-rounded-tl-[20px] pi-rounded-tr-[20px] pi-rounded-bl-[20px] pi-rounded-br-[20px]'>
+                <div className='pi:absolute pi:inset-0 pi:bg-gray-200 pi:dark:bg-gray-800 pi:flex pi:items-center pi:justify-center pi:rounded-tl-[20px] pi:rounded-tr-[20px] pi:rounded-bl-[20px] pi:rounded-br-[20px]'>
                   <FontAwesomeIcon
                     icon={faVideoSlash}
-                    className='pi-w-24 pi-h-24 pi-text-gray-400 dark:pi-text-gray-600'
+                    className='pi:w-24 pi:h-24 pi:text-gray-400 pi:dark:text-gray-600'
                   />
                 </div>
               )}
 
               {/* Controls overlay (above the image with transparency) */}
-              <div className='pi-absolute pi-bottom-0 pi-left-0 pi-right-0 pi-bg-black/30 pi-p-4 pi-rounded-b-3xl'>
+              <div className='pi:absolute pi:bottom-0 pi:left-0 pi:right-0 pi:bg-black/30 pi:p-4 pi:rounded-b-3xl'>
                 <div>
-                  <div className='pi-flex pi-items-center pi-justify-center pi-gap-6'>
+                  <div className='pi:flex pi:items-center pi:justify-center pi:gap-6'>
                     {/* Mute button */}
                     <Button
                       variant='default'
-                      className='pi-flex-shrink-0'
+                      className='pi:shrink-0'
                       onClick={muted ? unmuteCurrentCall : muteCurrentCall}
                       data-tooltip-id='tooltip-mute-streaming'
                       aria-label={muted ? t('Tooltip.Unmute') : t('Tooltip.Mute')}
                       data-tooltip-content={muted ? t('Tooltip.Unmute') : t('Tooltip.Mute')}
                     >
                       <FontAwesomeIcon
-                        className='pi-h-6 pi-w-6'
+                        className='pi:h-6 pi:w-6'
                         icon={muted ? faMicrophoneSlash : faMicrophone}
                       />
                     </Button>
@@ -196,14 +196,14 @@ export const StreamingAnswerView: FC<StreamingAnswerViewProps> = () => {
                     {/* Screenshot button */}
                     <Button
                       variant='default'
-                      className='pi-flex-shrink-0'
+                      className='pi:shrink-0'
                       onClick={handleScreenshot}
                       data-tooltip-id='tooltip-screenshot-streaming'
                       aria-label={t('VideoStreaming.Take a screenshot')}
                       data-tooltip-content={t('VideoStreaming.Take a screenshot')}
                     >
                       <FontAwesomeIcon
-                        className='pi-h-6 pi-w-6'
+                        className='pi:h-6 pi:w-6'
                         icon={faCamera}
                       />
                     </Button>
@@ -224,7 +224,7 @@ export const StreamingAnswerView: FC<StreamingAnswerViewProps> = () => {
             </div>
 
             {/* Footer below the image */}
-            <div className='pi-bg-surfaceBackground dark:pi-bg-surfaceBackgroundDark pi-py-4 pi-rounded-bl-[20px] pi-rounded-br-[20px]'>
+            <div className='pi:bg-surfaceBackground pi:dark:bg-surfaceBackgroundDark pi:py-4 pi:rounded-bl-[20px] pi:rounded-br-[20px]'>
               <Hangup
                 buttonsVariant='default'
                 showFullscreenButton={true}
@@ -238,17 +238,17 @@ export const StreamingAnswerView: FC<StreamingAnswerViewProps> = () => {
           </div>
 
           {/* Tooltips */}
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-mute-streaming' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-screenshot-streaming' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-record-streaming' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-pause-streaming' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-screen-share-streaming' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-toggle-fullscreen' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-mute-streaming' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-screenshot-streaming' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-record-streaming' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-pause-streaming' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-screen-share-streaming' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-toggle-fullscreen' place='bottom' />
         </div>
       ) : (
         // Collapsed view
         <>
-          <div className='pi-flex pi-justify-between pi-items-center'>
+          <div className='pi:flex pi:justify-between pi:items-center'>
             <Avatar />
             <Timer startTime={startTime} isNotAlwaysWhite />
             {!isOpen && remoteAudioStream && !isPhysical() && (

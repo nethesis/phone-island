@@ -103,46 +103,46 @@ export const RecorderView: FC<RecorderViewProps> = () => {
       {isOpen ? (
         <>
           {' '}
-          <div className='pi-flex pi-items-center pi-justify-between pi-text-gray-900 dark:pi-text-gray-50'>
-            <h1 className='pi-text-lg pi-font-medium pi-leading-7'>{t('Common.Record message')}</h1>
+          <div className='pi:flex pi:items-center pi:justify-between pi:text-gray-900 pi:dark:text-gray-50'>
+            <h1 className='pi:text-lg pi:font-medium pi:leading-7'>{t('Common.Record message')}</h1>
             <Button
               onClick={() => playerClose()}
               variant='transparentSettings'
               data-tooltip-id='tooltip-close-settings'
               data-tooltip-content={t('Common.Close') || ''}
             >
-              <FontAwesomeIcon icon={faXmark} className='pi-w-5 pi-h-5' />
+              <FontAwesomeIcon icon={faXmark} className='pi:w-5 pi:h-5' />
             </Button>
           </div>
-          <div className='pi-pt-4'>
+          <div className='pi:pt-4'>
             <div
               className={`${
-                !recording || waiting || audioPlayerPlaying ? 'pi-mb-3' : ''
-              } pi-flex pi-w-full pi-justify-center pi-items-center`}
+                !recording || waiting || audioPlayerPlaying ? 'pi:mb-3' : ''
+              } pi:flex pi:w-full pi:justify-center pi:items-center`}
             >
-              <div className='pi-font-medium pi-text-4xl pi-w-fit pi-h-fit dark:pi-text-white'>
+              <div className='pi:font-medium pi:text-4xl pi:w-fit pi:h-fit pi:dark:text-white'>
                 <Timer />
               </div>
             </div>
             {/* Bars animation section  */}
             <div
-              className={`pi-relative pi-w-full pi-justify-center pi-overflow-hidden pi-flex pi-items-center`}
+              className={`pi:relative pi:w-full pi:justify-center pi:overflow-hidden pi:flex pi:items-center`}
               ref={visibleContainerRef}
             >
               {recorded ? (
                 <Progress />
               ) : recording && !waiting ? (
-                <div className='pi-flex pi-items-center pi-justify-between pi-w-full pi-pb-3 pi-overflow-hidden'>
+                <div className='pi:flex pi:items-center pi:justify-between pi:w-full pi:pb-3 pi:overflow-hidden'>
                   {/* Play button (disabled) on left */}
-                  <Button variant='transparent' disabled className='pi-flex pi-flex-none'>
+                  <Button variant='transparent' disabled className='pi:flex pi:flex-none'>
                     <FontAwesomeIcon
                       icon={faPlay}
-                      className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-200'
+                      className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-200'
                     />
                   </Button>
 
                   {/* Audio visualization in the middle */}
-                  <div className='pi-relative pi-overflow-hidden pi-flex pi-flex-grow pi-justify-center pi-h-4'>
+                  <div className='pi:relative pi:overflow-hidden pi:flex pi:grow pi:justify-center pi:h-4'>
                     {/* Create a custom numbers of bars groups */}
                     {Array.from({ length: BAR_GROUPS_COUNT }).map((_, i) => (
                       <BarsGroup
@@ -155,19 +155,19 @@ export const RecorderView: FC<RecorderViewProps> = () => {
                   </div>
 
                   {/* Trash button (disabled) on right */}
-                  <Button variant='transparent' disabled className='pi-flex pi-flex-none'>
+                  <Button variant='transparent' disabled className='pi:flex pi:flex-none'>
                     <FontAwesomeIcon
                       icon={faTrash}
-                      className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-200'
+                      className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-200'
                     />
                   </Button>
                 </div>
               ) : recording && waiting ? (
-                <div className='pi-sans pi-text-sm pi-w-fit pi-h-fit dark:pi-text-white pi-pb-7'>
+                <div className='pi-sans pi:text-sm pi:w-fit pi:h-fit pi:dark:text-white pi:pb-7'>
                   {t('Common.Start recording message after')}
                 </div>
               ) : (
-                <div className='pi-sans pi-text-sm pi-w-fit pi-h-fit dark:pi-text-white pi-pb-7'>
+                <div className='pi-sans pi:text-sm pi:w-fit pi:h-fit pi:dark:text-white pi:pb-7'>
                   {t('Common.Start recording message before')}
                 </div>
               )}
@@ -177,7 +177,7 @@ export const RecorderView: FC<RecorderViewProps> = () => {
           <Actions />
         </>
       ) : (
-        <div className='pi-font-medium pi-text-base'>Recorder</div>
+        <div className='pi:font-medium pi:text-base'>Recorder</div>
       )}
     </>
   )

@@ -1042,16 +1042,16 @@ export const VideoView: FC<VideoViewProps> = () => {
         <div
           ref={screenShareViewRef}
           onMouseMove={() => handleMouseMoveWithDebounce()}
-          className={isFullscreen ? 'pi-h-screen' : 'pi-h-[480px] pi-w-[600px]'}
+          className={isFullscreen ? 'pi:h-screen' : 'pi:h-[480px] pi:w-[600px]'}
         >
-          <div className={`pi-flex pi-relative pi-justify-center pi-w-full pi-h-full`}>
+          <div className={`pi:flex pi:relative pi:justify-center pi:w-full pi:h-full`}>
             {/* large remote screen */}
             <video
               autoPlay
               muted={true}
               ref={remoteScreen}
-              className={`pi-rounded-2xl pi-w-full pi-h-full ${
-                !screenShareActive || screenShareRole !== 'listener' ? 'pi-hidden' : ''
+              className={`pi:rounded-2xl pi:w-full pi:h-full ${
+                !screenShareActive || screenShareRole !== 'listener' ? 'pi:hidden' : ''
               }`}
             ></video>
             {/* large local screen */}
@@ -1059,8 +1059,8 @@ export const VideoView: FC<VideoViewProps> = () => {
               autoPlay
               muted={true}
               ref={localScreen}
-              className={`pi-rounded-2xl pi-w-full pi-h-full ${
-                !screenShareActive || screenShareRole !== 'publisher' ? 'pi-hidden' : ''
+              className={`pi:rounded-2xl pi:w-full pi:h-full ${
+                !screenShareActive || screenShareRole !== 'publisher' ? 'pi:hidden' : ''
               }`}
             ></video>
             {/* large remote video */}
@@ -1068,18 +1068,18 @@ export const VideoView: FC<VideoViewProps> = () => {
               autoPlay
               muted={true}
               ref={largeRemoteVideo}
-              className={`pi-rounded-2xl ${
-                screenShareActive || showRemoteVideoPlaceHolder ? 'pi-hidden' : ''
+              className={`pi:rounded-2xl ${
+                screenShareActive || showRemoteVideoPlaceHolder ? 'pi:hidden' : ''
               }`}
             ></video>
             {/* remote video placeholder */}
             <div
-              className={`pi-w-full pi-bg-gray-200 dark:pi-bg-gray-800 pi-flex pi-items-center pi-justify-center ${
-                screenShareActive || !showRemoteVideoPlaceHolder ? 'pi-hidden' : ''
+              className={`pi:w-full pi:bg-gray-200 pi:dark:bg-gray-800 pi:flex pi:items-center pi:justify-center ${
+                screenShareActive || !showRemoteVideoPlaceHolder ? 'pi:hidden' : ''
               }`}
             >
-              <div className='pi-rounded-full pi-bg-gray-700 dark:pi-bg-gray-200 pi-w-32 pi-h-32 pi-flex pi-items-center pi-justify-center'>
-                <span className='pi-text-4xl pi-text-gray-50 dark:pi-text-gray-900'>
+              <div className='pi:rounded-full pi:bg-gray-700 pi:dark:bg-gray-200 pi:w-32 pi:h-32 pi:flex pi:items-center pi:justify-center'>
+                <span className='pi:text-4xl pi:text-gray-50 pi:dark:text-gray-900'>
                   {getInitials(displayName)}
                 </span>
               </div>
@@ -1089,18 +1089,18 @@ export const VideoView: FC<VideoViewProps> = () => {
               muted={true}
               autoPlay
               ref={localVideo}
-              className={`pi-max-w-32 pi-max-h-32 pi-absolute pi-top-5 pi-right-5 pi-rounded-lg ${
-                !isLocalVideoEnabled ? 'pi-hidden' : ''
+              className={`pi:max-w-32 pi:max-h-32 pi:absolute pi:top-5 pi:right-5 pi:rounded-lg ${
+                !isLocalVideoEnabled ? 'pi:hidden' : ''
               }`}
             ></video>
             {/* small local video placeholder */}
             <div
-              className={`pi-w-32 pi-h-24 pi-absolute pi-top-5 pi-right-5 pi-rounded-lg pi-bg-gray-200 dark:pi-bg-gray-900 pi-flex pi-items-center pi-justify-center ${
-                isLocalVideoEnabled || !hasVideoTrackAdded ? 'pi-hidden' : ''
+              className={`pi:w-32 pi:h-24 pi:absolute pi:top-5 pi:right-5 pi:rounded-lg pi:bg-gray-200 pi:dark:bg-gray-900 pi:flex pi:items-center pi:justify-center ${
+                isLocalVideoEnabled || !hasVideoTrackAdded ? 'pi:hidden' : ''
               }`}
             >
-              <div className='pi-rounded-full pi-bg-gray-700 dark:pi-bg-gray-200 pi-w-12 pi-h-12 pi-flex pi-items-center pi-justify-center'>
-                <span className='pi-text-base pi-text-gray-50 dark:pi-text-gray-900'>
+              <div className='pi:rounded-full pi:bg-gray-700 pi:dark:bg-gray-200 pi:w-12 pi:h-12 pi:flex pi:items-center pi:justify-center'>
+                <span className='pi:text-base pi:text-gray-50 pi:dark:text-gray-900'>
                   {getInitials(userInfo.name || '-')}
                 </span>
               </div>
@@ -1110,20 +1110,20 @@ export const VideoView: FC<VideoViewProps> = () => {
               muted={true}
               autoPlay
               ref={smallRemoteVideo}
-              className={`pi-max-w-32 pi-max-h-32 pi-absolute pi-top-32 pi-right-5 pi-rounded-lg ${
-                !screenShareActive || showRemoteVideoPlaceHolder ? 'pi-hidden' : ''
+              className={`pi:max-w-32 pi:max-h-32 pi:absolute pi:top-32 pi:right-5 pi:rounded-lg ${
+                !screenShareActive || showRemoteVideoPlaceHolder ? 'pi:hidden' : ''
               }`}
             ></video>
             {/* small remote video placeholder */}
             <div
-              className={`pi-w-32 pi-h-24 pi-absolute pi-top-32 pi-right-5 pi-rounded-lg pi-bg-gray-200 dark:pi-bg-gray-900 pi-flex pi-items-center pi-justify-center ${
+              className={`pi:w-32 pi:h-24 pi:absolute pi:top-32 pi:right-5 pi:rounded-lg pi:bg-gray-200 pi:dark:bg-gray-900 pi:flex pi:items-center pi:justify-center ${
                 !screenShareActive || !showRemoteVideoPlaceHolder || !hasVideoTrackAdded
-                  ? 'pi-hidden'
+                  ? 'pi:hidden'
                   : ''
               }`}
             >
-              <div className='pi-rounded-full pi-bg-gray-700 dark:pi-bg-gray-200 pi-w-12 pi-h-12 pi-flex pi-items-center pi-justify-center'>
-                <span className='pi-text-base pi-text-gray-50 dark:pi-text-gray-900'>
+              <div className='pi:rounded-full pi:bg-gray-700 pi:dark:bg-gray-200 pi:w-12 pi:h-12 pi:flex pi:items-center pi:justify-center'>
+                <span className='pi:text-base pi:text-gray-50 pi:dark:text-gray-900'>
                   {getInitials(displayName)}
                 </span>
               </div>
@@ -1132,10 +1132,10 @@ export const VideoView: FC<VideoViewProps> = () => {
 
           <div
             className={`${
-              !isUiShown && 'pi-opacity-0 pi-pointer-events-none'
-            } pi-absolute pi-bottom-0 pi-bg-gray-950/65 pi-w-full pi-p-6 pi-rounded-bl-[20px] pi-rounded-br-[20px] pi-transition-all`}
+              !isUiShown && 'pi:opacity-0 pi:pointer-events-none'
+            } pi:absolute pi:bottom-0 pi:bg-gray-950/65 pi:w-full pi:p-6 pi:rounded-bl-[20px] pi:rounded-br-[20px] pi:transition-all`}
           >
-            <div className='pi-flex pi-items-center pi-justify-center pi-gap-6 pi-mb-5'>
+            <div className='pi:flex pi:items-center pi:justify-center pi:gap-6 pi:mb-5'>
               {/* mute button */}
               {!intrudeListenStatus?.isListen && (
                 <Button
@@ -1146,9 +1146,9 @@ export const VideoView: FC<VideoViewProps> = () => {
                   data-tooltip-content={muted ? `${t('Tooltip.Unmute')}` : `${t('Tooltip.Mute')}`}
                 >
                   {muted ? (
-                    <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faMicrophoneSlash} />
+                    <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faMicrophoneSlash} />
                   ) : (
-                    <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faMicrophone} />
+                    <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faMicrophone} />
                   )}
                 </Button>
               )}
@@ -1167,10 +1167,10 @@ export const VideoView: FC<VideoViewProps> = () => {
                       : t('Tooltip.Enable camera')
                   }`}
                   disabled={!isVideoCallButtonVisible}
-                  className={`${!isVideoCallButtonVisible ? 'pi-cursor-auto' : ''}`}
+                  className={`${!isVideoCallButtonVisible ? 'pi:cursor-auto' : ''}`}
                 >
                   <FontAwesomeIcon
-                    className='pi-h-6 pi-w-6'
+                    className='pi:h-6 pi:w-6'
                     icon={isLocalVideoEnabled ? faVideoSlash : faVideo}
                   />
                 </Button>
@@ -1187,7 +1187,7 @@ export const VideoView: FC<VideoViewProps> = () => {
                     data-tooltip-id='tooltip-start-screen-share'
                     data-tooltip-content={t('Tooltip.Share screen') || ''}
                   >
-                    <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faDisplay} />
+                    <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faDisplay} />
                   </Button>
                 )}
 
@@ -1199,7 +1199,7 @@ export const VideoView: FC<VideoViewProps> = () => {
                   data-tooltip-id='tooltip-stop-screen-share'
                   data-tooltip-content={t('Tooltip.Stop sharing')}
                 >
-                  <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faDisplaySlash} />
+                  <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faDisplaySlash} />
                 </Button>
               )}
 
@@ -1214,7 +1214,7 @@ export const VideoView: FC<VideoViewProps> = () => {
                   }
                 >
                   <FontAwesomeIcon
-                    className='pi-h-6 pi-w-6'
+                    className='pi:h-6 pi:w-6'
                     icon={isFullscreen ? faCompress : faExpand}
                   />
                 </Button>
@@ -1231,7 +1231,7 @@ export const VideoView: FC<VideoViewProps> = () => {
                   }
                 >
                   <FontAwesomeIcon
-                    className='pi-h-6 pi-w-6'
+                    className='pi:h-6 pi:w-6'
                     icon={isRecording ? faStop : faRecord}
                   />
                 </Button>
@@ -1245,25 +1245,25 @@ export const VideoView: FC<VideoViewProps> = () => {
                   data-tooltip-id='tooltip-pause-video-view'
                   data-tooltip-content={paused ? t('Tooltip.Play') : t('Tooltip.Pause')}
                 >
-                  <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={paused ? faPlay : faPause} />
+                  <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={paused ? faPlay : faPause} />
                 </Button>
               )}
             </div>
             <Hangup buttonsVariant='default' />
           </div>
           {/* Buttons tooltips */}
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-mute-video-view' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-toggle-video' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-toggle-fullscreen' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-start-screen-share' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-stop-screen-share' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-record-video-view' place='bottom' />
-          <CustomThemedTooltip className='pi-z-20' id='tooltip-pause-video-view' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-mute-video-view' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-toggle-video' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-toggle-fullscreen' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-start-screen-share' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-stop-screen-share' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-record-video-view' place='bottom' />
+          <CustomThemedTooltip className='pi:z-20' id='tooltip-pause-video-view' place='bottom' />
         </div>
       ) : (
         // collapsed view
         <>
-          <div className='pi-flex pi-justify-between pi-items-center'>
+          <div className='pi:flex pi:justify-between pi:items-center'>
             <Avatar />
             <Timer startTime={startTime} isNotAlwaysWhite />
             {!isOpen && remoteAudioStream && !isPhysical() && (

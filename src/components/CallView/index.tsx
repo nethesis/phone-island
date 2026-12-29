@@ -49,12 +49,12 @@ function isAnswerVisible(outgoing: boolean, accepted: boolean): boolean {
 const Details = memo(
   ({
     children,
-    className = 'pi-gap-1 pi-grid-rows-2',
+    className = 'pi:gap-1 pi:grid-rows-2',
   }: {
     children: React.ReactNode
     className?: string
   }) => (
-    <div className={`pi-grid pi-min-w-0 pi-self-center pi-grid-cols-1 ${className}`}>
+    <div className={`pi:grid pi:min-w-0 pi:self-center pi:grid-cols-1 ${className}`}>
       {children}
     </div>
   ),
@@ -75,11 +75,11 @@ const QueueBadge = memo(
 
     return (
       <span
-        className='pi-inline-flex pi-flex-none pi-items-center pi-justify-center pi-text-iconSecondary dark:pi-text-indigo-400'
+        className='pi:inline-flex pi:flex-none pi:items-center pi:justify-center pi:text-iconSecondary pi:dark:text-indigo-400'
         data-tooltip-id={tooltipContent ? 'tooltip-queue' : undefined}
         data-tooltip-content={tooltipContent || ''}
       >
-        <FontAwesomeIcon icon={faUsers} className='pi-h-5 pi-w-5' />
+        <FontAwesomeIcon icon={faUsers} className='pi:h-5 pi:w-5' />
       </span>
     )
   },
@@ -100,13 +100,13 @@ const IncomingQueueBadge = memo(
 
     return (
       <span
-        className='pi-inline-flex pi-w-fit pi-max-w-full pi-flex-none pi-items-center pi-gap-1.5 pi-self-start pi-rounded-full pi-bg-iconSecondary pi-px-2.5 pi-py-1 pi-text-xs pi-font-medium pi-leading-none pi-text-iconWhite dark:pi-bg-iconSecondaryDark'
+        className='pi:inline-flex pi:w-fit pi:max-w-full pi:flex-none pi:items-center pi:gap-1.5 pi:self-start pi:rounded-full pi:bg-iconSecondary pi:px-2.5 pi:py-1 pi:text-xs pi:font-medium pi:leading-none pi:text-iconWhite pi:dark:bg-iconSecondaryDark'
         data-tooltip-id={tooltipContent ? 'tooltip-queue' : undefined}
         data-tooltip-content={tooltipContent || ''}
         aria-label={tooltipContent || label}
       >
-        <FontAwesomeIcon icon={faUsers} className='pi-h-3 pi-w-3 pi-flex-none' />
-        <span className='pi-block pi-max-w-28 pi-truncate'>{label}</span>
+        <FontAwesomeIcon icon={faUsers} className='pi:h-3 pi:w-3 pi:flex-none' />
+        <span className='pi:block pi:max-w-28 pi:truncate'>{label}</span>
       </span>
     )
   },
@@ -199,9 +199,9 @@ const CallView: FC<CallViewProps> = () => {
 
   const renderLandlinePhoneDiv = useCallback(
     () => (
-      <div className='pi-text-gray-600 dark:pi-text-gray-300 pi-font-normal pi-text-sm pi-flex pi-items-center pi-truncate'>
-        <FontAwesomeIcon size='sm' icon={faOfficePhone} className='pi-mr-1' />
-        <span className='pi-max-w-16 pi-truncate'>
+      <div className='pi:text-gray-600 pi:dark:text-gray-300 pi:font-normal pi:text-sm pi:flex pi:items-center pi:truncate'>
+        <FontAwesomeIcon size='sm' icon={faOfficePhone} className='pi:mr-1' />
+        <span className='pi:max-w-16 pi:truncate'>
           {currentUser?.default_device?.description || t('Common.Physical phone')}
         </span>
       </div>
@@ -211,22 +211,22 @@ const CallView: FC<CallViewProps> = () => {
 
   const renderPulseIcon = useCallback(
     (color: string) => {
-      const sizeClasses = !isOpen ? 'pi-h-6 pi-w-6' : 'pi-h-12 pi-w-12'
-      const innerSizeClasses = !isOpen ? 'pi-h-4 pi-w-4 pi-rounded-full' : 'pi-h-8'
-      const animationSizeClasses = !isOpen ? 'pi-h-6 pi-w-6' : 'pi-w-8 pi-h-8'
-      const colorClasses = color === 'red' ? 'pi-bg-red-400' : 'pi-bg-green-400'
-      const textColorClasses = color === 'red' ? 'pi-text-red-500' : 'pi-text-green-500'
+      const sizeClasses = !isOpen ? 'pi:h-6 pi:w-6' : 'pi:h-12 pi:w-12'
+      const innerSizeClasses = !isOpen ? 'pi:h-4 pi:w-4 pi:rounded-full' : 'pi:h-8'
+      const animationSizeClasses = !isOpen ? 'pi:h-6 pi:w-6' : 'pi:w-8 pi:h-8'
+      const colorClasses = color === 'red' ? 'pi:bg-red-400' : 'pi:bg-green-400'
+      const textColorClasses = color === 'red' ? 'pi:text-red-500' : 'pi:text-green-500'
 
       return (
-        <div className={`${sizeClasses} pi-flex pi-justify-center pi-items-center`}>
+        <div className={`${sizeClasses} pi:flex pi:justify-center pi:items-center`}>
           <div
-            className={`${innerSizeClasses} pi-w-fit pi-flex pi-justify-center pi-items-center pi-gap-1 pi-overflow-hidden`}
+            className={`${innerSizeClasses} pi:w-fit pi:flex pi:justify-center pi:items-center pi:gap-1 pi:overflow-hidden`}
           >
             <span
-              className={`${animationSizeClasses} pi-animate-ping pi-absolute pi-inline-flex pi-rounded-full ${colorClasses} pi-opacity-75`}
+              className={`${animationSizeClasses} pi:animate-ping pi:absolute pi:inline-flex pi:rounded-full ${colorClasses} pi:opacity-75`}
             ></span>
             <FontAwesomeIcon
-              className={`pi-w-4 pi-h-6 pi-rotate-45 ${textColorClasses}`}
+              className={`pi:w-4 pi:h-6 pi:rotate-45 ${textColorClasses}`}
               icon={faCircle}
             />
           </div>
@@ -237,54 +237,54 @@ const CallView: FC<CallViewProps> = () => {
   )
 
   const callViewClasses = useMemo(() => {
-    let baseClasses = 'pi-grid pi-items-center'
+    let baseClasses = 'pi:grid pi:items-center'
 
     if (isOpen) {
-      baseClasses = shouldShowIncomingQueueBadge ? 'pi-grid pi-items-center' : 'pi-grid pi-items-start'
+      baseClasses = shouldShowIncomingQueueBadge ? 'pi:grid pi:items-center' : 'pi:grid pi:items-start'
 
       if (accepted) {
-        baseClasses += ' pi-grid-rows-[72px_1fr]'
+        baseClasses += ' pi:grid-rows-[72px_1fr]'
       } else if (incoming) {
-        baseClasses += ' pi-grid-cols-[256px_114px]'
+        baseClasses += ' pi:grid-cols-[256px_114px]'
       } else if (outgoing) {
-        baseClasses += ' pi-grid-cols-[1fr_84px]'
+        baseClasses += ' pi:grid-cols-[1fr_84px]'
       }
     }
 
-    return shouldShowStreamingImage ? 'pi-flex pi-flex-col' : baseClasses
+    return shouldShowStreamingImage ? 'pi:flex pi:flex-col' : baseClasses
   }, [isOpen, accepted, incoming, outgoing, shouldShowStreamingImage, shouldShowIncomingQueueBadge])
 
   const topContentClasses = useMemo(() => {
     let columns = ''
 
     if (isOpen && !accepted && outgoing) {
-      columns = 'pi-grid-cols-[48px_1fr]'
+      columns = 'pi:grid-cols-[48px_1fr]'
     } else if (isOpen && !accepted && incoming) {
-      columns = 'pi-grid-cols-[48px_1fr_1px]'
+      columns = 'pi:grid-cols-[48px_1fr_1px]'
     } else if (isOpen && accepted) {
-      columns = 'pi-grid-cols-[48px_164px_48px]'
+      columns = 'pi:grid-cols-[48px_164px_48px]'
     } else if (!isOpen && !accepted) {
-      columns = 'pi-grid-cols-[24px_102px]'
+      columns = 'pi:grid-cols-[24px_102px]'
     } else {
-      columns = 'pi-grid-cols-[24px_66px_24px]'
+      columns = 'pi:grid-cols-[24px_66px_24px]'
     }
 
-    const itemsAlign = isOpen && !shouldShowIncomingQueueBadge ? 'start' : 'center'
+    const itemsAlign = isOpen && !shouldShowIncomingQueueBadge ? 'pi:items-start' : 'pi:items-center'
 
-    return `pi-grid ${columns} pi-gap-${isOpen ? '5' : '3'} pi-items-${itemsAlign} pi-justify-center pi-w-full`
+    return `pi:grid ${columns} ${isOpen ? 'pi:gap-5' : 'pi:gap-3'} ${itemsAlign} pi:justify-center pi:w-full`
   }, [isOpen, accepted, incoming, outgoing, shouldShowIncomingQueueBadge])
 
   const getGridClasses = useMemo(() => {
-    if (shouldShowStreamingImage) return 'pi-grid-cols-3'
-    if (isAnswerVisible(outgoing, accepted)) return 'pi-grid-cols-2'
-    if (accepted) return 'pi-grid-cols-1 pi-justify-items-center'
-    return 'pi-grid-cols-1 pi-justify-items-end'
+    if (shouldShowStreamingImage) return 'pi:grid-cols-3'
+    if (isAnswerVisible(outgoing, accepted)) return 'pi:grid-cols-2'
+    if (accepted) return 'pi:grid-cols-1 pi:justify-items-center'
+    return 'pi:grid-cols-1 pi:justify-items-end'
   }, [shouldShowStreamingImage, outgoing, accepted])
 
   const renderStatusIcon = useCallback(() => {
     const iconSizeClass = isOpen
-      ? 'pi-relative pi-z-30 pi-h-12 pi-w-12 pi-rounded-sm pi-bg-cover'
-      : 'pi-relative pi-z-30 pi-h-6 pi-w-6 pi-rounded-sm pi-bg-cover'
+      ? 'pi:relative pi:z-30 pi:h-12 pi:w-12 pi:rounded-xs pi:bg-cover'
+      : 'pi:relative pi:z-30 pi:h-6 pi:w-6 pi:rounded-xs pi:bg-cover'
 
     if (isListen) {
       return <FontAwesomeIcon className={iconSizeClass} icon={faEarListen} />
@@ -300,7 +300,7 @@ const CallView: FC<CallViewProps> = () => {
   const renderWithDeviceIcon = useCallback(
     (content: React.ReactNode, forceRow: boolean) =>
       hasCounterpartDevice || forceRow ? (
-        <div className='pi-flex pi-min-w-0 pi-items-center pi-gap-2'>
+        <div className='pi:flex pi:min-w-0 pi:items-center pi:gap-2'>
           {hasCounterpartDevice && <DeviceIcon />}
           {content}
         </div>
@@ -316,7 +316,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isIntrude) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi:justify-center pi:w-fit pi:relative pi:inline-block pi:font-bold pi:text-base'>
             {t('Common.Intrude')}
             {isIntrudeExtension ? ` - ${isIntrudeExtension}` : ''}
           </span>
@@ -338,7 +338,7 @@ const CallView: FC<CallViewProps> = () => {
     if (isListen) {
       return (
         <Details>
-          <span className='pi-justify-center pi-w-fit pi-relative pi-inline-block pi-font-bold pi-text-base'>
+          <span className='pi:justify-center pi:w-fit pi:relative pi:inline-block pi:font-bold pi:text-base'>
             {t('Common.Listen')}
             {isListenExtension ? ` - ${isListenExtension}` : ''}
           </span>
@@ -362,8 +362,8 @@ const CallView: FC<CallViewProps> = () => {
         <Details
           className={
             isNameNumberOnly
-              ? 'pi-grid-rows-[20px_24px] pi-gap-0.5'
-              : 'pi-grid-rows-[20px_24px_24px] pi-gap-0.5'
+              ? 'pi:grid-rows-[20px_24px] pi:gap-0.5'
+              : 'pi:grid-rows-[20px_24px_24px] pi:gap-0.5'
           }
         >
           <IncomingQueueBadge label={queueLabel} tooltipContent={queueTooltipContent} />
@@ -376,8 +376,8 @@ const CallView: FC<CallViewProps> = () => {
     return (
       <Details>
         {accepted && throughQueue && queueLabel ? (
-          <div className='pi-flex pi-min-w-0 pi-items-center pi-gap-2'>
-            <div className='pi-min-w-0 pi-flex-1'>
+          <div className='pi:flex pi:min-w-0 pi:items-center pi:gap-2'>
+            <div className='pi:min-w-0 pi:flex-1'>
               <DisplayName />
             </div>
             <QueueBadge label={queueLabel} tooltipContent={queueTooltipContent} />
@@ -391,16 +391,16 @@ const CallView: FC<CallViewProps> = () => {
                 {isPhysical() ? (
                   renderLandlinePhoneDiv()
                 ) : canRevealNumber ? (
-                  <span className='pi-grid pi-items-center'>
+                  <span className='pi:grid pi:items-center'>
                     <StyledTimer
                       isOpen={isOpen}
                       size='large'
                       aria-hidden='true'
-                      className='pi-invisible pi-col-start-1 pi-row-start-1'
+                      className='pi:invisible pi:col-start-1 pi:row-start-1'
                     >
                       00:00:00
                     </StyledTimer>
-                    <span className='pi-col-start-1 pi-row-start-1'>
+                    <span className='pi:col-start-1 pi:row-start-1'>
                       <Timer startTime={startTime} isNotAlwaysWhite />
                     </span>
                   </span>
@@ -414,7 +414,7 @@ const CallView: FC<CallViewProps> = () => {
           : renderWithDeviceIcon(
               isNameNumberOnly && (outgoing || incoming) ? (
                 <StyledNumber isOpen={isOpen}>
-                  <span className='dark:pi-text-gray-50 pi-text-gray-600'>
+                  <span className='pi:dark:text-gray-50 pi:text-gray-600'>
                     {outgoing ? t('Call.Calling...') : t('Call.Incoming call')}
                   </span>
                 </StyledNumber>
@@ -479,13 +479,13 @@ const CallView: FC<CallViewProps> = () => {
     // the same box for every state (no jump when the picture arrives): the content fills it
     const previewBox = (content: React.ReactNode) => (
       <div
-        className='pi-relative pi-mt-4 pi-w-full pi-flex-shrink-0'
+        className='pi:relative pi:mt-4 pi:w-full pi:shrink-0'
         style={{ aspectRatio: previewBoxRatio }}
       >
         {content}
       </div>
     )
-    const fill = 'pi-absolute pi-inset-0'
+    const fill = 'pi:absolute pi:inset-0'
 
     // Show skeleton while videoSources are loading or if streaming source number is not set yet
     if (!videoSources || Object.keys(videoSources).length === 0 || !streamingSourceNumber) {
@@ -506,7 +506,7 @@ const CallView: FC<CallViewProps> = () => {
           <StreamingVideo
             source={source}
             active={isOpen}
-            className='pi-h-full pi-w-full pi-rounded-lg pi-border pi-border-gray-300 dark:pi-border-gray-700 pi-bg-black'
+            className='pi:h-full pi:w-full pi:rounded-lg pi:border pi:border-gray-300 pi:dark:border-gray-700 pi:bg-black'
           />
         </div>,
       )
@@ -538,20 +538,20 @@ const CallView: FC<CallViewProps> = () => {
   }
 
   return (
-    <div className='pi-bg-red pi-content-center pi-justify-center'>
+    <div className='pi-bg-red pi:content-center pi:justify-center'>
       <div className={callViewClasses} ref={shouldShowStreamingImage ? streamingContentRef : undefined}>
         {shouldShowStreamingImage ? (
           <>
-            <div className='pi-flex pi-items-center pi-justify-between pi-w-full pi-gap-2'>
-              <div className='pi-flex pi-items-center pi-gap-4 pi-flex-1 pi-min-w-0'>
+            <div className='pi:flex pi:items-center pi:justify-between pi:w-full pi:gap-2'>
+              <div className='pi:flex pi:items-center pi:gap-4 pi:flex-1 pi:min-w-0'>
                 {renderStatusIcon()}
-                <div className='pi-flex pi-flex-col pi-justify-center pi-space-y-2 pi-min-w-0'>
+                <div className='pi:flex pi:flex-col pi:justify-center pi:gap-2 pi:min-w-0'>
                   <DisplayName />
                   <Number />
                 </div>
               </div>
 
-              <div className='pi-flex pi-gap-2 pi-flex-shrink-0'>
+              <div className='pi:flex pi:gap-2 pi:shrink-0'>
                 <Hangup description={t('Tooltip.Hangup')} />
                 {!outgoing && (
                   <Button
@@ -560,7 +560,7 @@ const CallView: FC<CallViewProps> = () => {
                     data-tooltip-id='tooltip-answer'
                     data-tooltip-content={t('Tooltip.Answer') || ''}
                   >
-                    <FontAwesomeIcon className='pi-w-5 pi-h-5' icon={faPhone} />
+                    <FontAwesomeIcon className='pi:w-5 pi:h-5' icon={faPhone} />
                   </Button>
                 )}
                 {/* Open door button(s) - only shown when the source has gates */}
@@ -582,7 +582,7 @@ const CallView: FC<CallViewProps> = () => {
             {/* gates of the video source: the island grows by gatesHeight while it is shown */}
             <div
               ref={setGatesRow}
-              className={gateChooserOpen ? 'pi-mt-3 pi-flex pi-h-10 pi-w-full' : 'pi-hidden'}
+              className={gateChooserOpen ? 'pi:mt-3 pi:flex pi:h-10 pi:w-full' : 'pi:hidden'}
             />
 
             {renderStreamingContent()}
@@ -601,9 +601,9 @@ const CallView: FC<CallViewProps> = () => {
 
             {isOpen && (
               <>
-                <div className={`${!(isListen || isIntrude) ? 'pi-grid pi-gap-y-5' : ''}`}>
+                <div className={`${!(isListen || isIntrude) ? 'pi:grid pi:gap-y-5' : ''}`}>
                   {accepted && <Actions />}
-                  <div className={`pi-grid ${getGridClasses} pi-gap-3.5`}>
+                  <div className={`pi:grid ${getGridClasses} pi:gap-3.5`}>
                     <Hangup description={t('Tooltip.Hangup and transfer')} />
 
                     {isAnswerVisible(outgoing, accepted) && (
@@ -613,7 +613,7 @@ const CallView: FC<CallViewProps> = () => {
                         data-tooltip-id='tooltip-answer-left'
                         data-tooltip-content={t('Tooltip.Answer') || ''}
                       >
-                        <FontAwesomeIcon className='pi-w-6 pi-h-6' icon={faPhone} />
+                        <FontAwesomeIcon className='pi:w-6 pi:h-6' icon={faPhone} />
                       </Button>
                     )}
                   </div>

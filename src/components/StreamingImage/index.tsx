@@ -20,7 +20,7 @@ export const StreamingSourceImage: FC<
   return (
     <img
       {...props}
-      className={`pi-object-contain ${className}`}
+      className={`pi:object-contain ${className}`}
       onLoad={(event) => {
         const image = event.currentTarget
         if (sourceId && image.naturalWidth && image.naturalHeight) {
@@ -85,17 +85,17 @@ const StreamingImage: FC<StreamingImageProps> = ({ className = '' }) => {
 
   return (
     <div
-      className={`pi-overflow-hidden pi-rounded-lg pi-border pi-border-gray-300 dark:pi-border-gray-700 pi-bg-black ${className}`}
+      className={`pi:overflow-hidden pi:rounded-lg pi:border pi:border-gray-300 pi:dark:border-gray-700 pi:bg-black ${className}`}
     >
       {!imageLoaded && (
-        <VideoStreamingSkeleton className='pi-absolute pi-inset-0 pi-w-full pi-h-full' />
+        <VideoStreamingSkeleton className='pi:absolute pi:inset-0 pi:w-full pi:h-full' />
       )}
       <StreamingSourceImage
         key={refreshKey}
         sourceId={source?.id}
         src={imageUrl}
         alt={source?.description || t('VideoStreaming.Video source')}
-        className={`pi-absolute pi-inset-0 pi-w-full pi-h-full pi-transition-opacity pi-duration-300 ${imageLoaded ? 'pi-opacity-100' : 'pi-opacity-0'
+        className={`pi:absolute pi:inset-0 pi:w-full pi:h-full pi:transition-opacity pi:duration-300 ${imageLoaded ? 'pi:opacity-100' : 'pi:opacity-0'
           }`}
         onLoad={() => setImageLoaded(true)}
         onError={() => setImageLoaded(false)}

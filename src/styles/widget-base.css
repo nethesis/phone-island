@@ -1,0 +1,24 @@
+/* Copyright (C) 2026 Nethesis S.r.l. */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+html {
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button[data-stop-propagation='true'] {
+  touch-action: auto;
+}
+
+.pi-phone-island-container *,
+.pi-phone-island-container ::before,
+.pi-phone-island-container ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--pi-color-gray-800);
+}

@@ -110,14 +110,14 @@ export const Progress: FC<ProgressTypes> = ({ isPlayer }) => {
   }
 
   return (
-    <div className='pi-w-full pi-h-full pi-flex pi-flex-col pi-items-center pi-justify-between pi-px-2'>
+    <div className='pi:w-full pi:h-full pi:flex pi:flex-col pi:items-center pi:justify-between pi:px-2'>
       {/* Player controls with progress bar */}
-      <div className='pi-w-full pi-flex pi-items-center pi-justify-between pi-gap-2'>
+      <div className='pi:w-full pi:flex pi:items-center pi:justify-between pi:gap-2'>
         {isPlayer ? (
-          <div className='pi-cursor-pointer pi-flex-none' onClick={handleToggleMute}>
+          <div className='pi:cursor-pointer pi:flex-none' onClick={handleToggleMute}>
             <FontAwesomeIcon
               icon={isMuted ? faVolumeXmark : faVolumeHigh}
-              className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-300'
+              className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-300'
             />
           </div>
         ) : (
@@ -125,25 +125,25 @@ export const Progress: FC<ProgressTypes> = ({ isPlayer }) => {
             {audioPlayerPlaying ? (
               <div
                 onClick={handlePause}
-                className='pi-cursor-pointer pi-flex-none'
+                className='pi:cursor-pointer pi:flex-none'
                 data-tooltip-id='tooltip-pause-recorder-view'
                 data-tooltip-content={'Pause'}
               >
                 <FontAwesomeIcon
                   icon={faPause}
-                  className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-300'
+                  className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-300'
                 />
               </div>
             ) : (
               <div
                 onClick={handlePlay}
-                className='pi-cursor-pointer pi-flex-none'
+                className='pi:cursor-pointer pi:flex-none'
                 data-tooltip-id='tooltip-play-recorder-view'
                 data-tooltip-content={'Play'}
               >
                 <FontAwesomeIcon
                   icon={faPlay}
-                  className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-300'
+                  className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-300'
                 />
               </div>
             )}
@@ -151,7 +151,7 @@ export const Progress: FC<ProgressTypes> = ({ isPlayer }) => {
         )}
 
         <div
-          className='pi-w-full pi-flex-grow pi-mx-2'
+          className='pi:w-full pi:grow pi:mx-2'
           onClick={stopPropagation}
           onMouseDown={stopPropagation}
           onTouchStart={stopPropagation}
@@ -165,31 +165,31 @@ export const Progress: FC<ProgressTypes> = ({ isPlayer }) => {
             min='0'
             max={(trackDuration && trackDuration) || 0}
             onChange={handleProgressChange}
-            className='pi-text-green-600 dark:pi-text-green-500'
+            className='pi:text-green-600 pi:dark:text-green-500'
           />
         </div>
 
         {!isPlayer && (
           <div
             onClick={handleDelete}
-            className='pi-cursor-pointer pi-flex-none'
+            className='pi:cursor-pointer pi:flex-none'
             data-tooltip-id='tooltip-delete-recorder-view'
             data-tooltip-content={'Delete'}
           >
             <FontAwesomeIcon
               icon={faTrash}
-              className='pi-h-4 pi-w-4 pi-text-gray-700 dark:pi-text-gray-200'
+              className='pi:h-4 pi:w-4 pi:text-gray-700 pi:dark:text-gray-200'
             />
           </div>
         )}
       </div>
 
       {/* Time indicators */}
-      <div className='pi-flex pi-justify-between pi-w-full pi-text-xs pi-mt-2 pi-mb-1'>
-        <div className='pi-font-medium pi-text-gray-700 dark:pi-text-gray-200 pi-truncate pi-max-w-[45%]'>
+      <div className='pi:flex pi:justify-between pi:w-full pi:text-xs pi:mt-2 pi:mb-1'>
+        <div className='pi:font-medium pi:text-gray-700 pi:dark:text-gray-200 pi:truncate pi:max-w-[45%]'>
           {timeProgress}
         </div>
-        <div className='pi-font-medium pi-text-gray-700 dark:pi-text-gray-200 pi-truncate pi-max-w-[45%]'>
+        <div className='pi:font-medium pi:text-gray-700 pi:dark:text-gray-200 pi:truncate pi:max-w-[45%]'>
           {displayDuration}
         </div>
       </div>

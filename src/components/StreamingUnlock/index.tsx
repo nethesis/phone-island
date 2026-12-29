@@ -186,7 +186,7 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
     }
   }
 
-  const iconSize = size === 'large' ? 'pi-h-6 pi-w-6' : 'pi-h-5 pi-w-5'
+  const iconSize = size === 'large' ? 'pi:h-6 pi:w-6' : 'pi:h-5 pi:w-5'
   // the result is told by the icon shape (and by the message), in the colour of the button
   const gateIcon = (gateId: string) => {
     if (pendingGate === gateId) return faCircleNotch
@@ -195,7 +195,7 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
     }
     return faLockOpen
   }
-  const gateIconClass = (gateId: string) => (pendingGate === gateId ? 'pi-animate-spin' : '')
+  const gateIconClass = (gateId: string) => (pendingGate === gateId ? 'pi:animate-spin' : '')
   // gates without a name are "Door", numbered by position when there are several of them
   const unnamedGates = gates.filter((gate) => !gate.name)
   const unnamedNumber = (gate: VideoSourceGateType) =>
@@ -221,19 +221,19 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
       : openLabel(gate)
   const gatesTooltipId = `${tooltipId || 'tooltip-streaming-unlock'}-gates`
   // not the disabled attribute: the hint must still show on hover and on click
-  const waitingClasses = '!pi-opacity-40 !pi-cursor-not-allowed'
+  const waitingClasses = 'pi:opacity-40! pi:cursor-not-allowed!'
 
   // centred on the single button, not at the edge of the bar
-  const feedbackClasses = `pi-left-1/2 -pi-translate-x-1/2 ${
-    feedbackPlacement === 'above' ? 'pi-bottom-full pi-mb-2' : 'pi-top-full pi-mt-2'
+  const feedbackClasses = `pi:left-1/2 pi:-translate-x-1/2 ${
+    feedbackPlacement === 'above' ? 'pi:bottom-full pi:mb-2' : 'pi:top-full pi:mt-2'
   }`
   // Nebula Surface/Success and Surface/Error
   const feedbackColors = (shown: Feedback) =>
     shown.ok
-      ? 'pi-bg-green-700 pi-text-white dark:pi-bg-green-200 dark:pi-text-gray-950'
+      ? 'pi:bg-green-700 pi:text-white pi:dark:bg-green-200 pi:dark:text-gray-950'
       : shown.hint
-      ? 'pi-bg-gray-700 pi-text-white dark:pi-bg-gray-200 dark:pi-text-gray-950'
-      : 'pi-bg-rose-700 pi-text-white dark:pi-bg-rose-200 dark:pi-text-gray-950'
+      ? 'pi:bg-gray-700 pi:text-white pi:dark:bg-gray-200 pi:dark:text-gray-950'
+      : 'pi:bg-rose-700 pi:text-white pi:dark:bg-rose-200 pi:dark:text-gray-950'
   const feedbackIcon = (shown: Feedback) =>
     shown.ok ? faCircleCheck : shown.hint ? faCircleInfo : faCircleXmark
   const feedbackAttributes = (shown: Feedback) => ({
@@ -254,13 +254,13 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
   const gateButtons = (
     <div
       ref={gatesRef}
-      className={`pi-flex pi-min-w-0 pi-items-center pi-gap-1.5 ${
+      className={`pi:flex pi:min-w-0 pi:items-center pi:gap-1.5 ${
         rowMode
-          ? 'pi-w-full pi-overflow-x-auto pi-scrollbar-none'
+          ? 'pi:w-full pi:overflow-x-auto pi:hidden-scrollbar'
           : size === 'large'
           ? // answered call bar: the room left by the other buttons, more lines if needed
-            'pi-max-w-full pi-flex-wrap pi-justify-center'
-          : 'pi-max-w-72 pi-overflow-x-auto pi-scrollbar-none'
+            'pi:max-w-full pi:flex-wrap pi:justify-center'
+          : 'pi:max-w-72 pi:overflow-x-auto pi:hidden-scrollbar'
       }`}
     >
       {gates.map((gate) => {
@@ -286,28 +286,28 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
             }
             style={resultTooltip ? { minWidth: pressedWidth.current } : undefined}
             className={`${
-              needsAnswer(gate) ? (result ? '!pi-cursor-not-allowed' : waitingClasses) : ''
-            } pi-flex pi-flex-shrink-0 pi-items-center pi-justify-center pi-gap-1.5 pi-rounded-full pi-px-3 ${
-              size === 'large' ? 'pi-h-12' : 'pi-h-10'
-            } pi-text-xs pi-font-medium ${
+              needsAnswer(gate) ? (result ? 'pi:cursor-not-allowed!' : waitingClasses) : ''
+            } pi:flex pi:shrink-0 pi:items-center pi:justify-center pi:gap-1.5 pi:rounded-full pi:px-3 ${
+              size === 'large' ? 'pi:h-12' : 'pi:h-10'
+            } pi:text-xs pi:font-medium ${
               result
                 ? feedbackColors(result)
-                : 'pi-bg-phoneIslandActive dark:pi-bg-phoneIslandActiveDark hover:pi-bg-gray-500 dark:hover:pi-bg-gray-50 pi-text-primaryInvert dark:pi-text-primaryInvertDark'
-            } pi-transition-colors pi-duration-200 disabled:pi-cursor-not-allowed focus:pi-outline-none focus-visible:pi-ring-2 focus-visible:pi-ring-inset focus-visible:pi-ring-emerald-500 dark:focus-visible:pi-ring-emerald-300`}
+                : 'pi:bg-phoneIslandActive pi:dark:bg-phoneIslandActiveDark pi:hover:bg-gray-500 pi:dark:hover:bg-gray-50 pi:text-primaryInvert pi:dark:text-primaryInvertDark'
+            } pi:transition-colors pi:duration-200 pi:disabled:cursor-not-allowed pi:focus:outline-hidden pi:focus-visible:ring-2 pi:focus-visible:ring-inset pi:focus-visible:ring-emerald-500 pi:dark:focus-visible:ring-emerald-300`}
           >
             <FontAwesomeIcon
-              className={`pi-h-4 pi-w-4 ${result ? '' : gateIconClass(gate.id)}`}
+              className={`pi:h-4 pi:w-4 ${result ? '' : gateIconClass(gate.id)}`}
               icon={result?.hint ? faCircleInfo : gateIcon(gate.id)}
             />
             {result ? (
               <span
-                className={`${rowMode ? 'pi-max-w-64' : 'pi-max-w-36'} pi-truncate`}
+                className={`${rowMode ? 'pi:max-w-64' : 'pi:max-w-36'} pi:truncate`}
                 {...feedbackAttributes(result)}
               >
                 {result.message}
               </span>
             ) : (
-              <span className='pi-max-w-36 pi-truncate'>{gateName(gate)}</span>
+              <span className='pi:max-w-36 pi:truncate'>{gateName(gate)}</span>
             )}
           </button>
         )
@@ -318,7 +318,7 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
   return (
     <div
       ref={rootRef}
-      className='pi-relative pi-flex pi-min-w-0 pi-items-center pi-gap-1.5'
+      className='pi:relative pi:flex pi:min-w-0 pi:items-center pi:gap-1.5'
       data-stop-propagation={true}
       // also gets the keys of the gates in the gatesContainer row (React portal)
       onKeyDown={onKeyDown}
@@ -369,7 +369,7 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
           {/* a filled round button like the others: visible on any picture */}
           <Button
             variant='default'
-            className={`pi-flex-shrink-0 ${size === 'large' ? '' : '!pi-h-10 !pi-w-10'}`}
+            className={`pi:shrink-0 ${size === 'large' ? '' : 'pi:h-10! pi:w-10!'}`}
             onClick={closeChooser}
             aria-label={t('Common.Close')}
             data-streaming-unlock='close'
@@ -384,7 +384,7 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
       {feedback && !rowMode && !choosing && (
         <div
           {...feedbackAttributes(feedback)}
-          className={`pi-absolute ${feedbackClasses} pi-z-20 pi-max-w-64 pi-whitespace-nowrap pi-truncate pi-rounded-md pi-px-2.5 pi-py-1 pi-text-xs pi-font-medium pi-shadow-md ${feedbackColors(
+          className={`pi:absolute ${feedbackClasses} pi:z-20 pi:max-w-64 pi:whitespace-nowrap pi:truncate pi:rounded-md pi:px-2.5 pi:py-1 pi:text-xs pi:font-medium pi:shadow-md ${feedbackColors(
             feedback,
           )}`}
         >
@@ -395,31 +395,31 @@ export const StreamingUnlock: FC<StreamingUnlockProps> = ({
       {gatesContainer &&
         rowOpen &&
         createPortal(
-          <div className='pi-flex pi-w-full pi-min-w-0 pi-items-center' data-stop-propagation={true}>
+          <div className='pi:flex pi:w-full pi:min-w-0 pi:items-center' data-stop-propagation={true}>
             {choosing
               ? gateButtons
               : feedback && (
                   <div
                     {...feedbackAttributes(feedback)}
-                    className={`pi-ml-auto pi-flex pi-h-8 pi-max-w-full pi-items-center pi-gap-1.5 pi-rounded-full pi-px-3 pi-text-xs pi-font-medium ${feedbackColors(
+                    className={`pi:ml-auto pi:flex pi:h-8 pi:max-w-full pi:items-center pi:gap-1.5 pi:rounded-full pi:px-3 pi:text-xs pi:font-medium ${feedbackColors(
                       feedback,
                     )}`}
                   >
                     <FontAwesomeIcon
-                      className='pi-h-4 pi-w-4 pi-flex-shrink-0'
+                      className='pi:h-4 pi:w-4 pi:shrink-0'
                       icon={feedbackIcon(feedback)}
                     />
-                    <span className='pi-truncate'>{feedback.message}</span>
+                    <span className='pi:truncate'>{feedback.message}</span>
                   </div>
                 )}
           </div>,
           gatesContainer,
         )}
-      {tooltipId && <CustomThemedTooltip className='pi-z-20' id={tooltipId} place={tooltipPlace} />}
+      {tooltipId && <CustomThemedTooltip className='pi:z-20' id={tooltipId} place={tooltipPlace} />}
       {/* over the picture, never over the call buttons: below the gates row, above the bar */}
       {gates.length > 1 && (
         <CustomThemedTooltip
-          className='pi-z-20'
+          className='pi:z-20'
           id={gatesTooltipId}
           place={rowMode || feedbackPlacement === 'below' ? 'bottom' : 'top'}
           maxWidth='16rem'

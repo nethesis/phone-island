@@ -23,25 +23,25 @@ export const GenericAvatar: FC<GenericAvatarProps> = ({
   avatarUrl,
   size = 'open',
   showPulseEffect = false,
-  pulseColor = 'pi-bg-gray-600',
-  backgroundColorClass = 'pi-bg-gray-500 dark:pi-bg-gray-600',
-  borderRadius = 'pi-rounded-full',
+  pulseColor = 'pi:bg-gray-600',
+  backgroundColorClass = 'pi:bg-gray-500 pi:dark:bg-gray-600',
+  borderRadius = 'pi:rounded-full',
   fallbackIcon = faUser,
-  fallbackIconColor = 'pi-text-white pi-text-2xl',
+  fallbackIconColor = 'pi:text-white pi:text-2xl',
   className = '',
 }) => {
   return (
-    <motion.div className={`pi-relative ${className}`} animate={size} variants={iconVariants}>
+    <motion.div className={`pi:relative ${className}`} animate={size} variants={iconVariants}>
       {showPulseEffect && (
         <motion.div
           style={{ animationDuration: '2s' }}
           animate={size}
           variants={iconVariants}
-          className={`${borderRadius} ${pulseColor} pi-absolute pi-opacity-60 pi-top-0 pi-left-0 pi-animate-ping`}
+          className={`${borderRadius} ${pulseColor} pi:absolute pi:opacity-60 pi:top-0 pi:left-0 pi:animate-ping`}
         />
       )}
       <motion.div
-        className={`pi-relative pi-z-30 ${backgroundColorClass} ${borderRadius} pi-bg-cover pi-flex pi-items-center pi-justify-center`}
+        className={`pi:relative pi:z-30 ${backgroundColorClass} ${borderRadius} pi:bg-cover pi:flex pi:items-center pi:justify-center`}
         style={{
           backgroundImage: avatarUrl ? `url(${avatarUrl})` : 'none',
           backgroundRepeat: 'no-repeat',

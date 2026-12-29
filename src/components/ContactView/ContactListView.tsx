@@ -199,17 +199,17 @@ export const ContactListView: FC<ContactListViewProps> = () => {
   const { t } = useTranslation()
 
   const mainView = (
-    <div className='pi-relative pi-flex pi-flex-col'>
+    <div className='pi:relative pi:flex pi:flex-col'>
       {/* Top section */}
-      <div className='pi-relative pi-z-50'>
-        <div className='pi-flex pi-gap-4'>
+      <div className='pi:relative pi:z-50'>
+        <div className='pi:flex pi:gap-4'>
           <Button
             variant='transparent'
             onClick={handleBackClick}
             data-tooltip-id='contact-list-tooltip-back-to-call'
             data-tooltip-content={t('Tooltip.Back to call') || ''}
           >
-            <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faArrowLeft} />
+            <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faArrowLeft} />
           </Button>
           <input
             data-stop-propagation={true}
@@ -219,27 +219,27 @@ export const ContactListView: FC<ContactListViewProps> = () => {
             placeholder={t('Common.Search contact or phone number') || ''}
             autoFocus
             spellCheck={false}
-            className='pi-w-full pi-rounded-full dark:pi-bg-gray-950 pi-bg-gray-50 pi-border-2 pi-border-emerald-500 dark:pi-border-emerald-200 active:pi-border-emerald-500 dark:active:pi-border-emerald-200 focus:pi-border-emerald-500 dark:focus:pi-border-emerald-200 pi-text-gray-900 dark:pi-text-gray-50 pi-font-light pi-text-sm pi-px-5 focus:pi-outline-0 focus:pi-ring-0 pi-placeholder-gray-400 dark:pi-placeholder-gray-500 pi-font-[inherit]'
+            className='pi:w-full pi:rounded-full pi:dark:bg-gray-950 pi:bg-gray-50 pi:border-2 pi:border-emerald-500 pi:dark:border-emerald-200 pi:active:border-emerald-500 pi:dark:active:border-emerald-200 pi:focus:border-emerald-500 pi:dark:focus:border-emerald-200 pi:text-gray-900 pi:dark:text-gray-50 pi:font-light pi:text-sm pi:px-5 pi:focus:[outline-width:0] pi:focus:ring-0 pi:placeholder-gray-400 pi:dark:placeholder-gray-500 pi:font-[inherit]'
           />
         </div>
       </div>
       {/* skeleton loader */}
       {!loaded && (
-        <div className='pi-mt-6'>
+        <div className='pi:mt-6'>
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={i}
-              className='pi-animate-pulse pi-flex pi-items-center pi-space-x-4 pi-px-3 pi-py-1'
+              className='pi:animate-pulse pi:flex pi:items-center pi:gap-4 pi:px-3 pi:py-1'
             >
-              <div className='pi-flex pi-items-center pi-justify-center'>
-                <div className='pi-rounded-full pi-h-12 pi-w-12 pi-bg-gray-300 dark:pi-bg-gray-700'></div>
+              <div className='pi:flex pi:items-center pi:justify-center'>
+                <div className='pi:rounded-full pi:h-12 pi:w-12 pi:bg-gray-300 pi:dark:bg-gray-700'></div>
               </div>
-              <div className='pi-flex pi-flex-col pi-gap-2 pi-w-full'>
-                <div className='pi-h-3 pi-w-4/5 pi-rounded pi-bg-gray-300 dark:pi-bg-gray-700'></div>
-                <div className='pi-h-3 pi-w-1/2 pi-rounded pi-bg-gray-300 dark:pi-bg-gray-700'></div>
+              <div className='pi:flex pi:flex-col pi:gap-2 pi:w-full'>
+                <div className='pi:h-3 pi:w-4/5 pi:rounded-sm pi:bg-gray-300 pi:dark:bg-gray-700'></div>
+                <div className='pi:h-3 pi:w-1/2 pi:rounded-sm pi:bg-gray-300 pi:dark:bg-gray-700'></div>
               </div>
-              <div className='pi-flex pi-items-center pi-justify-center pi-pr-2'>
-                <div className='pi-rounded-full pi-h-12 pi-w-12 pi-bg-gray-300 dark:pi-bg-gray-700'></div>
+              <div className='pi:flex pi:items-center pi:justify-center pi:pr-2'>
+                <div className='pi:rounded-full pi:h-12 pi:w-12 pi:bg-gray-300 pi:dark:bg-gray-700'></div>
               </div>
             </div>
           ))}
@@ -247,35 +247,35 @@ export const ContactListView: FC<ContactListViewProps> = () => {
       )}
 
       {/* contact list */}
-      <div className={!loaded ? 'pi-hidden' : ''}>
+      <div className={!loaded ? 'pi:hidden' : ''}>
         {/* List shadow */}
-        <div className='pi-z-30 pi-h-6 pi-pointer-events-none pi-bg-transparent pi-mt-7 pi-pr-4'>
+        <div className='pi:z-30 pi:h-6 pi:pointer-events-none pi:bg-transparent pi:mt-7 pi:pr-4'>
           {showGradient && (
-            <div className='pi-h-6 pi-w-full pi-bg-gradient-to-b dark:pi-from-black pi-from-gray-100 pi-to-transparent pi-z-100'></div>
+            <div className='pi:h-6 pi:w-full pi:bg-[linear-gradient(to_bottom,var(--pi-color-gray-100),transparent)] pi:dark:bg-[linear-gradient(to_bottom,var(--pi-color-black),transparent)] pi-z-100'></div>
           )}
         </div>
-        <div style={{ marginTop: '-22px' }} className='pi-flex pi-flex-col pi-gap-7'>
+        <div style={{ marginTop: '-22px' }} className='pi:flex pi:flex-col pi:gap-7'>
           {/* List section */}
           <div
             style={{ height: '17rem' }}
             ref={relativeRef}
-            className='pi-relative pi-w-full pi-flex pi-flex-col pi-gap-1 pi-overflow-y-auto pi-overflow-x-hidden pi-scrollbar-thin pi-scrollbar-thumb-gray-400 pi-scrollbar-thumb-rounded-full pi-scrollbar-thumb-opacity-50 dark:pi-scrollbar-track-gray-900 pi-scrollbar-track-gray-200 pi-scrollbar-track-rounded-full pi-scrollbar-track-opacity-25'
+            className='pi:relative pi:w-full pi:flex pi:flex-col pi:gap-1 pi:overflow-y-auto pi:overflow-x-hidden pi:custom-scrollbar'
           >
             {/* The custom searched number */}
             {showPhoneNumberTyped && (
-              <div className='pi-flex pi-items-center pi-w-full pi-justify-between pi-px-3 pi-py-1 pi-rounded-md hover:pi-bg-gray-200 hover:dark:pi-bg-gray-800'>
-                <div className='pi-flex pi-items-center pi-gap-4'>
+              <div className='pi:flex pi:items-center pi:w-full pi:justify-between pi:px-3 pi:py-1 pi:rounded-md pi:hover:bg-gray-200 pi:hover:dark:bg-gray-800'>
+                <div className='pi:flex pi:items-center pi:gap-4'>
                   <ListAvatar placeHolderIcon={faUser} />
                   <div>
-                    <div className='pi-h-fit pi-max-w-48 pi-truncate pi-text-sm pi-font-medium'>
+                    <div className='pi:h-fit pi:max-w-48 pi:truncate pi:text-sm pi:font-medium'>
                       {t('Common.Phone number entered')}
                     </div>
-                    <div className='pi-text-sm pi-max-w-48 pi-text-gray-700 dark:pi-text-gray-300'>
+                    <div className='pi:text-sm pi:max-w-48 pi:text-gray-700 pi:dark:text-gray-300'>
                       {searchQuery}
                     </div>
                   </div>
                 </div>
-                <div className='pi-flex pi-gap-3.5'>
+                <div className='pi:flex pi:gap-3.5'>
                   <Button
                     onClick={() => clickTransferOrConference(searchQuery, dispatch)}
                     variant='green'
@@ -286,7 +286,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                         : t('Tooltip.Transfer call')
                     }
                   >
-                    <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faPhone} />
+                    <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faPhone} />
                   </Button>
                 </div>
               </div>
@@ -296,9 +296,9 @@ export const ContactListView: FC<ContactListViewProps> = () => {
               filteredContacts.slice(0, showingUsers).map((filteredContact, i) => (
                 <div
                   key={i}
-                  className='pi-flex pi-items-center pi-w-full pi-justify-between pi-px-3 pi-py-1 pi-rounded-md hover:pi-bg-gray-200 hover:dark:pi-bg-gray-800'
+                  className='pi:flex pi:items-center pi:w-full pi:justify-between pi:px-3 pi:py-1 pi:rounded-md pi:hover:bg-gray-200 pi:hover:dark:bg-gray-800'
                 >
-                  <div className='pi-flex pi-items-center pi-gap-4'>
+                  <div className='pi:flex pi:items-center pi:gap-4'>
                     {(() => {
                       if (isUserEndpointsType(filteredContact)) {
                         return (
@@ -311,11 +311,11 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                             <div>
                               <div
                                 data-stop-propagation={true}
-                                className={`pi-h-fit pi-max-w-48 pi-truncate pi-text-sm pi-font-medium`}
+                                className={`pi:h-fit pi:max-w-48 pi:truncate pi:text-sm pi:font-medium`}
                               >
                                 {filteredContact.name}
                               </div>
-                              <div className='pi-text-sm pi-max-w-48 pi-text-gray-700 dark:pi-text-gray-300'>
+                              <div className='pi:text-sm pi:max-w-48 pi:text-gray-700 pi:dark:text-gray-300'>
                                 {filteredContact?.endpoints?.mainextension[0]?.id}
                               </div>
                             </div>
@@ -332,14 +332,14 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                             <div>
                               <div
                                 data-stop-propagation={true}
-                                className='pi-h-fit pi-max-w-48 pi-truncate pi-text-sm pi-font-medium'
+                                className='pi:h-fit pi:max-w-48 pi:truncate pi:text-sm pi:font-medium'
                               >
                                 {filteredContact?.displayName || '-'}
                               </div>
-                              <div className='pi-text-sm pi-max-w-48 pi-text-gray-700 dark:pi-text-gray-300'>
+                              <div className='pi:text-sm pi:max-w-48 pi:text-gray-700 pi:dark:text-gray-300'>
                                 <span>{getMainPhoneNumber(filteredContact) || '-'}</span>
                                 {getTotalPhoneNumbers(filteredContact) > 1 && (
-                                  <span className='pi-ml-2'>
+                                  <span className='pi:ml-2'>
                                     {t('Common.plus_x_others', {
                                       count: getTotalPhoneNumbers(filteredContact) - 1,
                                     })}
@@ -352,7 +352,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                       }
                     })()}
                   </div>
-                  <div className='pi-flex pi-gap-3.5'>
+                  <div className='pi:flex pi:gap-3.5'>
                     {(() => {
                       if (isUserEndpointsType(filteredContact)) {
                         return (
@@ -377,7 +377,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                                 : t('Tooltip.Transfer call')
                             }
                           >
-                            <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faPhone} />
+                            <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faPhone} />
                           </Button>
                         )
                       } else if (isPhonebookContact(filteredContact)) {
@@ -403,7 +403,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                                   : t('Tooltip.Transfer call')
                               }
                             >
-                              <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faPhone} />
+                              <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faPhone} />
                             </Button>
                           )
                         } else {
@@ -415,7 +415,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                               data-tooltip-id={'contact-list-tooltip-left'}
                               data-tooltip-content={t('Tooltip.Select phone number')}
                             >
-                              <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faAngleRight} />
+                              <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faAngleRight} />
                             </Button>
                           )
                         }
@@ -425,7 +425,7 @@ export const ContactListView: FC<ContactListViewProps> = () => {
                 </div>
               ))}
             {filteredContacts.length === 0 && !showPhoneNumberTyped && (
-              <p className=' pi-font-medium pi-w-full pi-flex pi-justify-center pi-text-sm'>
+              <p className=' pi:font-medium pi:w-full pi:flex pi:justify-center pi:text-sm'>
                 {t('No contacts found')}
               </p>
             )}
@@ -447,14 +447,14 @@ export const ContactListView: FC<ContactListViewProps> = () => {
             return mainView
         }
       })()}
-      <CustomThemedTooltip className='pi-z-1000' id='contact-list-tooltip-left' place='left' />
+      <CustomThemedTooltip className='pi:z-1000' id='contact-list-tooltip-left' place='left' />
       <CustomThemedTooltip
-        className='pi-z-1000'
+        className='pi:z-1000'
         id='contact-list-tooltip-back-to-call'
         place='right'
       />
       <CustomThemedTooltip
-        className='pi-z-1000'
+        className='pi:z-1000'
         id='contact-list-tooltip-call-to-transfer'
         place='left'
       />

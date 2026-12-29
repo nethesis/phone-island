@@ -36,15 +36,15 @@ export const KeypadView: FC<KeypadViewTypes> = () => {
   }
 
   return (
-    <div className='pi-flex pi-gap-7 pi-flex-col'>
-      <div className='pi-flex pi-gap-4'>
+    <div className='pi:flex pi:gap-7 pi:flex-col'>
+      <div className='pi:flex pi:gap-4'>
         <Avatar type={audioPlayerTrackType} />
-        <div className='pi-flex pi-items-center pi-w-full'>
+        <div className='pi:flex pi:items-center pi:w-full'>
           <div
             style={{
               width: isOpen ? '202px' : '60px',
             }}
-            className={`pi-text-base pi-overflow-hidden pi-text-ellipsis pi-whitespace-nowrap pi-inline-block`}
+            className={`pi:text-base pi:overflow-hidden pi:text-ellipsis pi:whitespace-nowrap pi:inline-block`}
           >
             {audioPlayerTrackName}
           </div>
@@ -55,7 +55,7 @@ export const KeypadView: FC<KeypadViewTypes> = () => {
           data-tooltip-id='tooltip-close-settings'
           data-tooltip-content={t('Common.Close') || ''}
         >
-          <FontAwesomeIcon icon={faXmark} className='pi-w-5 pi-h-5' />
+          <FontAwesomeIcon icon={faXmark} className='pi:w-5 pi:h-5' />
         </Button>
       </div>
       {isOpen && (

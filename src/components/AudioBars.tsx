@@ -199,14 +199,14 @@ export const AudioBars: FC<AudioBarsProps> = ({
   return (
     <div
       className={`${
-        size === 'small' ? 'pi-h-6 pi-w-6' : 'pi-h-12 pi-w-12'
-      } pi-flex pi-justify-center pi-items-center`}
+        size === 'small' ? 'pi:h-6 pi:w-6' : 'pi:h-12 pi:w-12'
+      } pi:flex pi:justify-center pi:items-center`}
     >
       {/* The bars container  */}
       <div
         className={`${
-          size === 'small' ? 'pi-h-6' : 'pi-h-8'
-        } pi-w-fit pi-flex pi-justify-center pi-items-center pi-gap-1 pi-overflow-hidden`}
+          size === 'small' ? 'pi:h-6' : 'pi:h-8'
+        } pi:w-fit pi:flex pi:justify-center pi:items-center pi:gap-1 pi:overflow-hidden`}
         ref={containerElement}
       >
         {/* Every single bar */}
@@ -214,7 +214,7 @@ export const AudioBars: FC<AudioBarsProps> = ({
           Object.keys(barsMap).map((key) => (
             <span
               key={key}
-              className='pi-bg-emerald-700 dark:pi-bg-emerald-600 pi-w-0.5 pi-rounded-sm'
+              className='pi:bg-emerald-700 pi:dark:bg-emerald-600 pi:w-0.5 pi:rounded-xs'
             ></span>
           ))}
       </div>

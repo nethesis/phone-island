@@ -69,10 +69,10 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
     <>
       {isOpen ? (
         <>
-          <div className='pi-flex pi-flex-col pi-w-full'>
+          <div className='pi:flex pi:flex-col pi:w-full'>
             {/* Header */}
-            <div className='pi-flex pi-items-center pi-justify-between pi-text-gray-900 dark:pi-text-gray-50'>
-              <h1 className='pi-text-lg pi-font-medium pi-leading-7 pi-w-full'>
+            <div className='pi:flex pi:items-center pi:justify-between pi:text-gray-900 pi:dark:text-gray-50'>
+              <h1 className='pi:text-lg pi:font-medium pi:leading-7 pi:w-full'>
                 {isOwnerInside
                   ? t('Conference.Conference')
                   : t('Conference.Waiting for the conference')}
@@ -89,16 +89,16 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
 
             {/* User waiting list */}
             <ConferenceUsersList />
-            <div className='pi-flex pi-justify-center pi-space-x-6 pi-mt-4'>
+            <div className='pi:flex pi:justify-center pi:gap-6 pi:mt-4'>
               {!isOwnerInside ? (
                 <>
                   <Button
                     variant='default'
-                    className='pi-w-52 pi-font-medium pi-leading-5'
+                    className='pi:w-52 pi:font-medium pi:leading-5'
                     conference
                     onClick={() => joinOwnerToConference()}
                   >
-                    <FontAwesomeIcon icon={faArrowRightToBracket} className='pi-mr-3' />
+                    <FontAwesomeIcon icon={faArrowRightToBracket} className='pi:mr-3' />
                     {t('Conference.Start conference')}
                   </Button>
                   <Button
@@ -107,7 +107,7 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
                     onClick={() => openAddUserListToAddConference()}
                     data-tooltip-id='tooltip-add-user-to-conference-before-started'
                     data-tooltip-content={t('Conference.Add participant') || ''}
-                    className='pi-font-medium'
+                    className='pi:font-medium'
                   >
                     <FontAwesomeIcon icon={faUserPlus} />
                   </Button>
@@ -122,9 +122,9 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
                     data-tooltip-content={muted ? t('Tooltip.Unmute') : t('Tooltip.Mute')}
                   >
                     {muted ? (
-                      <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faMicrophoneSlash} />
+                      <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faMicrophoneSlash} />
                     ) : (
-                      <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faMicrophone} />
+                      <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faMicrophone} />
                     )}
                   </Button>
                   <Button
@@ -139,9 +139,9 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
                     }
                   >
                     {isConferenceMuted ? (
-                      <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faVolumeXmark} />
+                      <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faVolumeXmark} />
                     ) : (
-                      <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faVolumeHigh} />
+                      <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faVolumeHigh} />
                     )}
                   </Button>
                   <Button
@@ -151,31 +151,31 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
                     data-tooltip-id='tooltip-add-user-to-conference'
                     data-tooltip-content={t('Conference.Add participant') || ''}
                   >
-                    <FontAwesomeIcon icon={faUserPlus} className='pi-h-6 pi-w-6' />
+                    <FontAwesomeIcon icon={faUserPlus} className='pi:h-6 pi:w-6' />
                   </Button>
                 </>
               )}
             </div>
           </div>
-          <div className={`pi-absolute pi-bottom-4 pi-right-0 pi-w-full pi-pb-2`}>
+          <div className={`pi:absolute pi:bottom-4 pi:right-0 pi:w-full pi:pb-2`}>
             <Hangup />
           </div>
           <CustomThemedTooltip
-            className='pi-z-1000'
+            className='pi:z-1000'
             id='tooltip-add-user-to-conference'
             place='top'
           />
           <CustomThemedTooltip
-            className='pi-z-1000'
+            className='pi:z-1000'
             id='tooltip-add-user-to-conference-before-started'
             place='left'
           />
-          <CustomThemedTooltip className='pi-z-1000' id='tooltip-all-user-muted' place='top' />
+          <CustomThemedTooltip className='pi:z-1000' id='tooltip-all-user-muted' place='top' />
         </>
       ) : (
-        <div className='pi-flex-col'>
-          <div className='pi-flex pi-items-center pi-justify-between pi-space-x-1'>
-            <FontAwesomeIcon icon={faUsers} className='pi-h-4 pi-w-4' />
+        <div className='pi:flex-col'>
+          <div className='pi:flex pi:items-center pi:justify-between pi:gap-1'>
+            <FontAwesomeIcon icon={faUsers} className='pi:h-4 pi:w-4' />
             <Timer
               size='small'
               startTime={String(Math?.floor(conferenceStartTime / 1000))}
@@ -188,7 +188,7 @@ export const WaitingConferenceView: FC<WaitingConferenceViewProps> = () => {
               size={isOpen ? 'large' : 'small'}
             />
           </div>
-          <div className='pi-flex pi-justify-center pi-items-center pi-pt-1'>
+          <div className='pi:flex pi:justify-center pi:items-center pi:pt-1'>
             <AvatarGroup usersList={usersList || {}} maxAvatars={5} />
           </div>
         </div>

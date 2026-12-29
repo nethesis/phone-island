@@ -87,15 +87,15 @@ export const TransferButton: FC<TransferButtonProps> = ({ tooltipPlace = 'bottom
             }
           >
             {transferring ? (
-              <FontAwesomeIcon className='pi-h-6 pi-w-6' icon={faArrowDownUpAcrossLine} />
+              <FontAwesomeIcon className='pi:h-6 pi:w-6' icon={faArrowDownUpAcrossLine} />
             ) : (
               <FontAwesomeIcon
-                className='pi-rotate-90 pi-h-6 pi-w-6'
+                className='pi:rotate-90 pi:h-6 pi:w-6'
                 icon={faArrowRightArrowLeft}
               />
             )}
           </Button>
-          <Tooltip className='pi-z-20' id='tooltip-transfer' place={tooltipPlace} />
+          <Tooltip className='pi:z-20' id='tooltip-transfer' place={tooltipPlace} />
         </>
       )}
     </>

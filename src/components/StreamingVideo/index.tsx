@@ -23,8 +23,8 @@ const StreamingVideo: FC<StreamingVideoProps> = ({
   active = true,
   className = '',
   videoClassName = '',
-  overlayClassName = 'pi-rounded-lg',
-  reconnectingClassName = 'pi-bottom-3',
+  overlayClassName = 'pi:rounded-lg',
+  reconnectingClassName = 'pi:bottom-3',
   videoRef,
 }) => {
   const { t } = useTranslation()
@@ -92,7 +92,7 @@ const StreamingVideo: FC<StreamingVideoProps> = ({
 
   return (
     <div
-      className={`pi-relative pi-overflow-hidden ${className}`}
+      className={`pi:relative pi:overflow-hidden ${className}`}
       data-streaming-video={state.status}
     >
       <video
@@ -104,13 +104,13 @@ const StreamingVideo: FC<StreamingVideoProps> = ({
         disablePictureInPicture
         onLoadedMetadata={storeAspectRatio}
         onResize={storeAspectRatio}
-        className={`pi-w-full pi-h-full pi-object-contain pi-bg-black pi-transition-opacity pi-duration-300 ${
-          showVideo ? 'pi-opacity-100' : 'pi-opacity-0'
+        className={`pi:w-full pi:h-full pi:object-contain pi:bg-black pi:transition-opacity pi:duration-300 ${
+          showVideo ? 'pi:opacity-100' : 'pi:opacity-0'
         } ${videoClassName}`}
       />
       {(state.status === 'connecting' || (state.status === 'waiting' && !state.hasPicture)) && (
         <VideoStreamingSkeleton
-          className={`pi-absolute pi-inset-0 pi-w-full pi-h-full ${overlayClassName}`}
+          className={`pi:absolute pi:inset-0 pi:w-full pi:h-full ${overlayClassName}`}
           message={
             state.status === 'waiting' ? t('VideoStreaming.Waiting for the picture') : undefined
           }
@@ -118,7 +118,7 @@ const StreamingVideo: FC<StreamingVideoProps> = ({
       )}
       {state.status === 'unavailable' && (
         <VideoStreamingEmptyState
-          className={`pi-absolute pi-inset-0 pi-w-full pi-h-full ${overlayClassName}`}
+          className={`pi:absolute pi:inset-0 pi:w-full pi:h-full ${overlayClassName}`}
           message={unavailableMessage}
         />
       )}
@@ -126,16 +126,16 @@ const StreamingVideo: FC<StreamingVideoProps> = ({
         <img
           src={frozenFrame}
           alt=''
-          className={`pi-absolute pi-inset-0 pi-w-full pi-h-full pi-object-contain ${videoClassName}`}
+          className={`pi:absolute pi:inset-0 pi:w-full pi:h-full pi:object-contain ${videoClassName}`}
         />
       )}
       {(state.status === 'reconnecting' || (state.status === 'waiting' && state.hasPicture)) && (
         // bottom centre: devices often print the time in the top corners
         <div
           role='status'
-          className={`pi-absolute ${reconnectingClassName} pi-left-1/2 -pi-translate-x-1/2 pi-flex pi-items-center pi-whitespace-nowrap pi-gap-1.5 pi-rounded-full pi-bg-black/60 pi-px-2.5 pi-py-1 pi-text-xs pi-font-medium pi-text-white`}
+          className={`pi:absolute ${reconnectingClassName} pi:left-1/2 pi:-translate-x-1/2 pi:flex pi:items-center pi:whitespace-nowrap pi:gap-1.5 pi:rounded-full pi:bg-black/60 pi:px-2.5 pi:py-1 pi:text-xs pi:font-medium pi:text-white`}
         >
-          <FontAwesomeIcon icon={faCircleNotch} className='pi-h-3 pi-w-3 pi-animate-spin' />
+          <FontAwesomeIcon icon={faCircleNotch} className='pi:h-3 pi:w-3 pi:animate-spin' />
           {state.status === 'waiting'
             ? t('VideoStreaming.Waiting for the picture')
             : t('VideoStreaming.Reconnecting')}

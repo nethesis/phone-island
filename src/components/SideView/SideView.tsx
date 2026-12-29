@@ -139,7 +139,7 @@ const SideView: FC<SideViewTypes> = memo(({ isVisible, uaType }) => {
 
   const containerClassName = useMemo(
     () =>
-      `pi-absolute pi-h-full pi-bg-surfaceSidebar dark:pi-bg-surfaceSidebarDark pi-flex pi-flex-col pi-items-center pi-text-iconWhite dark:pi-text-iconWhiteDark -pi-mr-10 pi-right-0 -pi-z-10 pi-pointer-events-auto ${isOpen ? 'pi-py-6' : 'pi-py-4'
+      `pi:absolute pi:h-full pi:bg-surfaceSidebar pi:dark:bg-surfaceSidebarDark pi:flex pi:flex-col pi:items-center pi:text-iconWhite pi:dark:text-iconWhiteDark pi:-mr-10 pi:right-0 pi:-z-10 pi:pointer-events-auto ${isOpen ? 'pi:py-6' : 'pi:py-4'
       }`,
     [isOpen],
   )
@@ -149,7 +149,7 @@ const SideView: FC<SideViewTypes> = memo(({ isVisible, uaType }) => {
       <AnimatePresence>
         {isVisible && (
           <motion.div className={containerClassName} style={STYLE_CONFIG} {...ANIMATION_CONFIG}>
-            <div className='pi-flex pi-flex-col pi-items-center pi-gap-3.5 pi-flex-1 pi-ml-9'>
+            <div className='pi:flex pi:flex-col pi:items-center pi:gap-3.5 pi:flex-1 pi:ml-9'>
               {buttonConfigs.map(({ key, ...config }) => (
                 <SideViewButton key={key} {...config} />
               ))}
